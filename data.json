@@ -1,5 +1,28 @@
 {
-  "classes": [],
+  "classes": [
+    {
+      "id": "cls_1798239919416",
+      "name": "10-\"B\"",
+      "gradeGroup": "9-10",
+      "captain": "Jo'rayev Nurislom",
+      "zone": {
+        "uz": "ECO PATROLS",
+        "en": "ECO PATROLS"
+      },
+      "totalArea": 20,
+      "trees": 10,
+      "activityScore": 61,
+      "weeklyProgress": 80,
+      "badge": {
+        "uz": "Faol jamoa",
+        "en": "Active Team"
+      },
+      "summary": {
+        "uz": "10-\"B\" sinfi ECO PATROLS hududining 20 m² qismini obodonlashtirdi.",
+        "en": "Class 10-\"B\" maintained 20 m² of ECO PATROLS."
+      }
+    }
+  ],
   "events": [
     {
       "id": "ev_1798232562699",
@@ -49,5 +72,9 @@
         "en": "Planting"
       }
     }
-  ]
+  ],
+  "supabaseConfig": {
+    "url": "https://lfjrndnfmmuneglemscx.supabase.co",
+    "anonKey": "sb_publishable_wnfAnfk_h1gwyaubbFrvfQ_ldDUdTGE"
+  }
 }
