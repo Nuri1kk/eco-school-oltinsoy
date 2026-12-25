@@ -808,9 +808,27 @@
                 <label class="block text-[11px] font-bold text-eco-muted mb-1">Mobil telefon raqam</label>
                 <input id="cab-edit-phone" type="tel" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
               </div>
-              <div id="cab-edit-class-wrap" class="hidden">
+              <div id="cab-edit-class-wrap" class="hidden space-y-2">
                 <label class="block text-[11px] font-bold text-eco-muted mb-1">Sinfingiz (12–18 yosh a’zolar uchun)</label>
-                <select id="cab-edit-class" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald"></select>
+                <select id="cab-edit-class" onchange="toggleCustomClassInput('cab')" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-eco-border text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-eco-emerald">
+                  <option value="">— Sinfingizni tanlang —</option>
+                  <option value='5-"A"'>5-"A" sinf</option>
+                  <option value='5-"B"'>5-"B" sinf</option>
+                  <option value='6-"A"'>6-"A" sinf</option>
+                  <option value='6-"B"'>6-"B" sinf</option>
+                  <option value='7-"A"'>7-"A" sinf</option>
+                  <option value='7-"B"'>7-"B" sinf</option>
+                  <option value='8-"A"'>8-"A" sinf</option>
+                  <option value='8-"B"'>8-"B" sinf</option>
+                  <option value='9-"A"'>9-"A" sinf</option>
+                  <option value='9-"B"'>9-"B" sinf</option>
+                  <option value='10-"A"'>10-"A" sinf</option>
+                  <option value='10-"B"'>10-"B" sinf</option>
+                  <option value='11-"A"'>11-"A" sinf</option>
+                  <option value='11-"B"'>11-"B" sinf</option>
+                  <option value="__custom__">✏️ Boshqa sinf / maktab (qo‘lda yozish)...</option>
+                </select>
+                <input id="cab-custom-class" type="text" placeholder='Masalan: 9-"D" yoki 4-maktab 10-"A"' class="hidden w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm text-eco-ink focus:outline-none focus:border-eco-emerald" />
               </div>
               <button type="submit" class="btn-shimmer w-full py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm">
                 Saqlash
@@ -1540,9 +1558,27 @@
         </div>
 
         <!-- Class Selector (Shown ONLY for 12-18 age) -->
-        <div id="reg-class-wrap" class="hidden">
-          <label class="block text-[11px] font-bold text-eco-deep mb-1">Sinfingizni tanlang (12–18 yosh)</label>
-          <select id="reg-class" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald"></select>
+        <div id="reg-class-wrap" class="hidden space-y-2">
+          <label for="reg-class" class="block text-[11px] font-bold text-eco-deep mb-1">Sinfingizni tanlang (12–18 yosh)</label>
+          <select id="reg-class" onchange="toggleCustomClassInput('reg')" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-eco-border text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-eco-emerald">
+            <option value="">— Sinfingizni tanlang —</option>
+            <option value='5-"A"'>5-"A" sinf</option>
+            <option value='5-"B"'>5-"B" sinf</option>
+            <option value='6-"A"'>6-"A" sinf</option>
+            <option value='6-"B"'>6-"B" sinf</option>
+            <option value='7-"A"'>7-"A" sinf</option>
+            <option value='7-"B"'>7-"B" sinf</option>
+            <option value='8-"A"'>8-"A" sinf</option>
+            <option value='8-"B"'>8-"B" sinf</option>
+            <option value='9-"A"'>9-"A" sinf</option>
+            <option value='9-"B"'>9-"B" sinf</option>
+            <option value='10-"A"'>10-"A" sinf</option>
+            <option value='10-"B"'>10-"B" sinf</option>
+            <option value='11-"A"'>11-"A" sinf</option>
+            <option value='11-"B"'>11-"B" sinf</option>
+            <option value="__custom__">✏️ Boshqa sinf / maktab (qo‘lda yozish)...</option>
+          </select>
+          <input id="reg-custom-class" type="text" placeholder='Masalan: 9-"D" yoki 4-maktab 10-"A"' class="hidden w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm text-eco-ink focus:outline-none focus:border-eco-emerald" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1591,7 +1627,11 @@
         <div id="otp-error-box" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-200 text-xs font-semibold text-red-700 text-center"></div>
 
         <button type="submit" id="otp-submit-btn" class="btn-shimmer w-full py-3 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-extrabold text-sm">
-          Tasdiqlash va Kabinetni ochish
+          Kodni tasdiqlash
+        </button>
+
+        <button type="button" onclick="checkLinkConfirmedAndSignIn()" class="w-full py-2.5 px-3 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep border border-eco-border font-bold text-xs transition-colors">
+          ✓ Xatdagi “Confirm email address” tugmasini bosdim → Kirish
         </button>
 
         <div class="flex items-center justify-between text-xs font-bold pt-1">
@@ -4283,15 +4323,53 @@
       };
     }
 
+    const STANDARD_SCHOOL_CLASSES = [
+      '5-"A"', '5-"B"', '5-"D"',
+      '6-"A"', '6-"B"', '6-"D"',
+      '7-"A"', '7-"B"', '7-"D"',
+      '8-"A"', '8-"B"', '8-"D"',
+      '9-"A"', '9-"B"', '9-"D"',
+      '10-"A"', '10-"B"', '10-"D"',
+      '11-"A"', '11-"B"', '11-"D"'
+    ];
+
+    function toggleCustomClassInput(prefix) {
+      const sel = document.getElementById(`${prefix}-class`) || document.getElementById(`${prefix}-edit-class`);
+      const inp = document.getElementById(`${prefix}-custom-class`);
+      if (!sel || !inp) return;
+      const isCustom = sel.value === '__custom__';
+      inp.classList.toggle('hidden', !isCustom);
+      if (isCustom) inp.focus();
+    }
+
     function populateClassDropdowns() {
+      const customFromAdmin = Array.isArray(classesData)
+        ? classesData.map((c) => String(c.name || '').trim()).filter(Boolean)
+        : [];
+      const mergedNames = Array.from(new Set([...customFromAdmin, ...STANDARD_SCHOOL_CLASSES]));
+
       const optionsHtml = [
-        ...classesData.map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} sinf</option>`),
-        `<option value="Boshqa sinf / maktab">Boshqa sinf / maktab</option>`
+        `<option value="" class="bg-white text-slate-500">— Sinfingizni tanlang —</option>`,
+        ...mergedNames.map((name) => `<option value="${escapeHtml(name)}" class="bg-white text-slate-900">${escapeHtml(name)} sinf</option>`),
+        `<option value="__custom__" class="bg-white text-emerald-800 font-bold">✏️ Boshqa sinf / maktab (qo‘lda yozish)...</option>`
       ].join('');
+
       const regSel = document.getElementById('reg-class');
       const cabSel = document.getElementById('cab-edit-class');
-      if (regSel) regSel.innerHTML = optionsHtml;
-      if (cabSel) cabSel.innerHTML = optionsHtml;
+      if (regSel) {
+        const prev = regSel.value;
+        regSel.innerHTML = optionsHtml;
+        if (prev && [...regSel.options].some((o) => o.value === prev)) {
+          regSel.value = prev;
+        }
+      }
+      if (cabSel) {
+        const prev = cabSel.value;
+        cabSel.innerHTML = optionsHtml;
+        if (prev && [...cabSel.options].some((o) => o.value === prev)) {
+          cabSel.value = prev;
+        }
+      }
     }
 
     function updateRegisterAgePreview() {
@@ -4534,9 +4612,18 @@
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const phone = document.getElementById('reg-phone').value.trim();
       const role = computeAgeRole(age);
-      const className = role === 'member' ? (document.getElementById('reg-class')?.value || '') : '';
+      const selectedCls = document.getElementById('reg-class')?.value || '';
+      const customCls = document.getElementById('reg-custom-class')?.value.trim() || '';
+      const className = role === 'member'
+        ? (selectedCls === '__custom__' ? customCls : selectedCls)
+        : '';
 
       document.getElementById('reg-error-box').classList.add('hidden');
+
+      if (role === 'member' && !className) {
+        showAuthError('reg-error-box', 'Iltimos, ro‘yxatdan sinfingizni tanlang (yoki boshqa sinfni kiriting).');
+        return;
+      }
 
       if (!/^[a-z0-9_]{3,24}$/.test(rawUsername)) {
         showAuthError('reg-error-box', 'Username 3–24 belgidan iborat bo‘lishi va faqat lotin harflari, raqam hamda _ ishtirok etishi kerak.');
@@ -4554,10 +4641,15 @@
           return;
         }
 
+        const redirectUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+          ? (window.location.origin + window.location.pathname)
+          : undefined;
+
         const { data, error } = await supabaseClient.auth.signUp({
           email,
           password,
           options: {
+            ...(redirectUrl ? { emailRedirectTo: redirectUrl } : {}),
             data: {
               username: rawUsername,
               full_name: fullName,
@@ -4631,6 +4723,30 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Tasdiqlash va Kabinetni ochish';
+      }
+    }
+
+    async function checkLinkConfirmedAndSignIn() {
+      if (!supabaseClient || !pendingOtpRegistration) return;
+      document.getElementById('otp-error-box').classList.add('hidden');
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: pendingOtpRegistration.email,
+          password: pendingOtpRegistration.password
+        });
+        if (error) {
+          showAuthError('otp-error-box', 'Email hali tasdiqlanmagan. Pochtangizga kirib xatdagi “Confirm email address” tugmasini bosing yoki kodni kiriting.');
+          return;
+        }
+        if (data && data.user) {
+          await loadOrEnsureUserProfile(data.user);
+          pendingOtpRegistration = null;
+          closeAuthModal();
+          navigateTo('cabinet');
+          showToast('Email tasdiqlandi! Shaxsiy kabinetingiz tayyor.', '🎉');
+        }
+      } catch (e) {
+        showAuthError('otp-error-box', 'Tekshirishda xatolik yuz berdi.');
       }
     }
 
@@ -4721,10 +4837,24 @@
       document.getElementById('cab-edit-fullname').value = p.full_name || '';
       document.getElementById('cab-edit-phone').value = p.phone || '';
       const clsWrap = document.getElementById('cab-edit-class-wrap');
+      const cabCustomInp = document.getElementById('cab-custom-class');
       if (p.role === 'member') {
         populateClassDropdowns();
         clsWrap.classList.remove('hidden');
-        if (p.class_name) document.getElementById('cab-edit-class').value = p.class_name;
+        const cabSel = document.getElementById('cab-edit-class');
+        if (p.class_name && cabSel) {
+          const existsInList = [...cabSel.options].some((o) => o.value === p.class_name);
+          if (existsInList) {
+            cabSel.value = p.class_name;
+            cabCustomInp?.classList.add('hidden');
+          } else {
+            cabSel.value = '__custom__';
+            if (cabCustomInp) {
+              cabCustomInp.value = p.class_name;
+              cabCustomInp.classList.remove('hidden');
+            }
+          }
+        }
       } else {
         clsWrap.classList.add('hidden');
       }
@@ -4770,8 +4900,10 @@
       if (!supabaseClient || !currentUserProfile) return;
       const fullName = document.getElementById('cab-edit-fullname').value.trim();
       const phone = document.getElementById('cab-edit-phone').value.trim();
+      const selVal = document.getElementById('cab-edit-class')?.value || '';
+      const customVal = document.getElementById('cab-custom-class')?.value.trim() || '';
       const className = currentUserProfile.role === 'member'
-        ? (document.getElementById('cab-edit-class')?.value || '')
+        ? (selVal === '__custom__' ? customVal : selVal)
         : '';
 
       try {
