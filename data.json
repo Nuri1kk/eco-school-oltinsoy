@@ -1,0 +1,270 @@
+{
+  "classes": [
+    {
+      "id": "10b",
+      "name": "10-\"B\"",
+      "gradeGroup": "9-10",
+      "captain": "Nurislom Jo‘rayev",
+      "zone": {
+        "uz": "Markaziy archa xiyoboni",
+        "en": "Central Pine Alley"
+      },
+      "totalArea": 540,
+      "trees": 42,
+      "activityScore": 98,
+      "weeklyProgress": 96,
+      "badge": {
+        "uz": "Oy yetakchisi",
+        "en": "Monthly Leader"
+      },
+      "summary": {
+        "uz": "10-\"B\" sinfi markaziy archa xiyobonini to‘liq tozalab, 42 dona yangi ko‘chat ekdi va sug‘orish jadvalini yo‘lga qo‘ydi.",
+        "en": "Class 10-\"B\" completely cleaned the Central Pine Alley, planted 42 saplings, and set up a weekly watering schedule."
+      }
+    },
+    {
+      "id": "11a",
+      "name": "11-\"A\"",
+      "gradeGroup": "11",
+      "captain": "Aziza Karimova",
+      "zone": {
+        "uz": "Maktab oldi gulzori",
+        "en": "Front School Flowerbed"
+      },
+      "totalArea": 480,
+      "trees": 36,
+      "activityScore": 94,
+      "weeklyProgress": 92,
+      "badge": {
+        "uz": "Yashil jamoa",
+        "en": "Green Squad"
+      },
+      "summary": {
+        "uz": "11-\"A\" sinfi maktab kirish qismidagi gulzorlarni obodonlashtirib, yangi mavsumiy gullar ekishda faol qatnashdi.",
+        "en": "Class 11-\"A\" revitalized the front entrance flowerbeds and planted seasonal flowers."
+      }
+    },
+    {
+      "id": "9a",
+      "name": "9-\"A\"",
+      "gradeGroup": "9-10",
+      "captain": "Sardorbek Alimov",
+      "zone": {
+        "uz": "Sport maydonchasi atrofi",
+        "en": "Sports Ground Perimeter"
+      },
+      "totalArea": 430,
+      "trees": 31,
+      "activityScore": 90,
+      "weeklyProgress": 88,
+      "badge": {
+        "uz": "Faol ishtirokchi",
+        "en": "Top Contributor"
+      },
+      "summary": {
+        "uz": "9-\"A\" sinfi sport maydonchasi atrofidagi yo‘laklarni tartibga keltirdi va 31 dona manzarali daraxt ekdi.",
+        "en": "Class 9-\"A\" tidied the walkways around the sports field and planted 31 ornamental trees."
+      }
+    },
+    {
+      "id": "8b",
+      "name": "8-\"B\"",
+      "gradeGroup": "7-8",
+      "captain": "Madina Toshpo‘latova",
+      "zone": {
+        "uz": "Kutubxona bog‘chasi",
+        "en": "Library Courtyard Garden"
+      },
+      "totalArea": 375,
+      "trees": 28,
+      "activityScore": 86,
+      "weeklyProgress": 84,
+      "badge": {
+        "uz": "Barqaror o‘sish",
+        "en": "Steady Growth"
+      },
+      "summary": {
+        "uz": "8-\"B\" sinfi kutubxona yonidagi dam olish bog‘chasini doimiy toza va yashil holda saqlab kelmoqda.",
+        "en": "Class 8-\"B\" keeps the quiet courtyard garden next to the library clean and blooming."
+      }
+    },
+    {
+      "id": "7a",
+      "name": "7-\"A\"",
+      "gradeGroup": "7-8",
+      "captain": "Jasur Rahmonov",
+      "zone": {
+        "uz": "Sharqiy daraxtlar qatori",
+        "en": "East Tree Row"
+      },
+      "totalArea": 335,
+      "trees": 25,
+      "activityScore": 82,
+      "weeklyProgress": 80,
+      "badge": {
+        "uz": "Yosh ekologlar",
+        "en": "Young Ecologists"
+      },
+      "summary": {
+        "uz": "7-\"A\" sinfi maktabning sharqiy qismidagi yosh ko‘chatlarni parvarishlash va xazonlardan tozalashga mas’ul.",
+        "en": "Class 7-\"A\" cares for the young saplings and clears fallen leaves along the eastern campus edge."
+      }
+    },
+    {
+      "id": "11b",
+      "name": "11-\"B\"",
+      "gradeGroup": "11",
+      "captain": "Dilshod Xolmatov",
+      "zone": {
+        "uz": "Orqa hovli bog‘i",
+        "en": "Backyard Orchard"
+      },
+      "totalArea": 290,
+      "trees": 23,
+      "activityScore": 79,
+      "weeklyProgress": 76,
+      "badge": {
+        "uz": "Eko-hamkor",
+        "en": "Eco Partner"
+      },
+      "summary": {
+        "uz": "11-\"B\" sinfi maktab orqa hovlisidagi mevali daraxtlar atrofini yumshatish va obodonlashtirish ishlarini olib bordi.",
+        "en": "Class 11-\"B\" tended the fruit trees and cleaned the backyard orchard area."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_1",
+      "day": "28",
+      "month": {
+        "uz": "DEK",
+        "en": "DEC"
+      },
+      "time": "14:00",
+      "targetArea": 400,
+      "participants": 46,
+      "location": {
+        "uz": "Markaziy archa xiyoboni",
+        "en": "Central Pine Alley"
+      },
+      "title": {
+        "uz": "Yil yakuni “Yashil xiyobon” hashari",
+        "en": "Year-End “Green Alley” Cleanup"
+      },
+      "desc": {
+        "uz": "Yangi yil oldidan maktab kirish xiyobonini tozalash va qishki parvarish ishlarini bajarish.",
+        "en": "Pre-New Year campus entrance cleanup and winter care for our evergreen pines."
+      }
+    },
+    {
+      "id": "ev_2",
+      "day": "10",
+      "month": {
+        "uz": "YAN",
+        "en": "JAN"
+      },
+      "time": "13:30",
+      "targetArea": 300,
+      "participants": 34,
+      "location": {
+        "uz": "Sport maydonchasi atrofi",
+        "en": "Sports Ground Perimeter"
+      },
+      "title": {
+        "uz": "Sinflararo “Toza hudud” musobaqasi",
+        "en": "Inter-Class “Clean Zone” Challenge"
+      },
+      "desc": {
+        "uz": "Har bir sinf o‘ziga biriktirilgan hududni eng sifatli tozalash bo‘yicha bellashadi.",
+        "en": "Classes compete to achieve the cleanest and best-maintained campus eco-zone."
+      }
+    },
+    {
+      "id": "ev_3",
+      "day": "22",
+      "month": {
+        "uz": "YAN",
+        "en": "JAN"
+      },
+      "time": "14:30",
+      "targetArea": 250,
+      "participants": 29,
+      "location": {
+        "uz": "Kutubxona bog‘chasi",
+        "en": "Library Courtyard Garden"
+      },
+      "title": {
+        "uz": "Archa ko‘chatlarini ekish aksiyasi",
+        "en": "Evergreen Sapling Planting Drive"
+      },
+      "desc": {
+        "uz": "Maktab hovlisiga 30 dona yangi archa ko‘chati ekish va ularga nomli yorliqlar o‘rnatish.",
+        "en": "Planting 30 new pine saplings across the campus with dedicated class name plaques."
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "id": 101,
+      "type": "photo",
+      "date": "18.12.2026",
+      "classTag": "10-\"B\"",
+      "scene": "pine",
+      "title": {
+        "uz": "Markaziy archa xiyobonida hashar",
+        "en": "Cleanup at Central Pine Alley"
+      },
+      "caption": {
+        "uz": "10-\"B\" sinfi o‘quvchilari 200 m² maydonni tozalab, yangi archa ko‘chatlari ekishdi.",
+        "en": "Class 10-\"B\" students cleaned 200 m² and planted fresh pine saplings."
+      }
+    },
+    {
+      "id": 102,
+      "type": "photo",
+      "date": "14.12.2026",
+      "classTag": "11-\"A\"",
+      "scene": "garden",
+      "title": {
+        "uz": "Maktab oldi gulzorini bezash",
+        "en": "Front School Flowerbed Care"
+      },
+      "caption": {
+        "uz": "11-\"A\" sinfi jamoasi kirish qismidagi gulzorlarni tartibga keltirdi.",
+        "en": "Class 11-\"A\" refreshed the front entrance flowerbeds with great teamwork."
+      }
+    },
+    {
+      "id": 103,
+      "type": "video",
+      "date": "10.12.2026",
+      "classTag": "9-\"A\"",
+      "duration": "02:15",
+      "scene": "campus",
+      "title": {
+        "uz": "Sport maydonchasi eko-aksiyasi",
+        "en": "Sports Ground Eco-Action"
+      },
+      "caption": {
+        "uz": "9-\"A\" sinfining bir kunlik obodonlashtirish jarayonidan qisqa videolavha.",
+        "en": "Short highlight reel from Class 9-\"A\"’s campus cleanup afternoon."
+      }
+    },
+    {
+      "id": 104,
+      "type": "photo",
+      "date": "05.12.2026",
+      "classTag": "8-\"B\"",
+      "scene": "saplings",
+      "title": {
+        "uz": "Yangi ko‘chatlarni sug‘orish kuni",
+        "en": "Young Saplings Watering Day"
+      },
+      "caption": {
+        "uz": "8-\"B\" sinfi o‘quvchilari kutubxona yonidagi yosh daraxtlarni parvarishlamoqda.",
+        "en": "Class 8-\"B\" students caring for young trees near the school library."
+      }
+    }
+  ]
+}
