@@ -3,7 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECO school OLTINSOY</title>
+  <title>ECO school OLTINSOY — Yashil Maktab va Eko-Loyihalar Tashabbusi</title>
+
+  <!-- Google SEO & Open Graph Meta Tags -->
+  <meta name="description" content="ECO school OLTINSOY — Oltinsoy tumani maktab o‘quvchilarining ekologik loyihalari, FXB Climate Advocates, eko-darslar rejasi, fotolavhalar va sinflar reytingi platformasi. Founder: Nurislom Jo'rayev." />
+  <meta name="keywords" content="ECO school OLTINSOY, eco school oltinsoy, Oltinsoy eko maktab, yashil maktab Oltinsoy, Nurislom Jo'rayev, FXB Climate Advocates Uzbekistan, ekologik ta'lim" />
+  <meta name="author" content="NURISLOM JO'RAYEV" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ECO school OLTINSOY" />
+  <meta property="og:title" content="ECO school OLTINSOY — Yashil Maktab Tashabbusi" />
+  <meta property="og:description" content="Eko-loyihalar, ustozlar o‘tadigan eko-darslar rejasi, fotolavhalar va sinflar reytingi. Founder: Nurislom Jo'rayev." />
+  <meta property="og:image" content="./icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ECO school OLTINSOY" />
+  <meta name="twitter:description" content="Oltinsoy yashil maktab tashabbusi — eko-loyihalar, darslar va sinflar reytingi." />
+
+  <!-- Schema.org Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "ECO school OLTINSOY",
+    "alternateName": ["Eco School Oltinsoy", "Oltinsoy Yashil Maktab"],
+    "description": "Oltinsoy tumani maktab hududini ko'kalamzorlashtirish, eko-loyihalar va atrof-muhit darslari platformasi.",
+    "founder": {
+      "@type": "Person",
+      "name": "NURISLOM JO'RAYEV",
+      "email": "njorayev910@gmail.com"
+    },
+    "email": "njorayev910@gmail.com"
+  }
+  </script>
 
   <!-- PWA App Manifest & Mobile App Meta -->
   <meta name="theme-color" content="#164A20" />
@@ -21,6 +52,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -280,8 +313,14 @@
         </button>
       </nav>
 
-      <!-- Right Controls: Install App, Notifications, Language Switcher & Mobile Menu -->
+      <!-- Right Controls: Cabinet, Install App, Notifications, Language Switcher & Mobile Menu -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Personal Cabinet / Login Button -->
+        <button type="button" id="header-auth-btn" onclick="handleHeaderAuthClick()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white text-xs font-extrabold shadow-eco-sm transition-colors">
+          <span id="header-auth-icon">👤</span>
+          <span id="header-auth-label" data-i18n="btn_login_nav" class="max-w-[105px] truncate">Kirish</span>
+        </button>
+
         <!-- Install Web App Button -->
         <button type="button" id="header-install-btn" onclick="handleInstallAppClick()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-extrabold shadow-eco-sm transition-colors" title="Ilovani yuklab olish">
           <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
@@ -329,6 +368,9 @@
       </button>
       <button type="button" data-nav="footages" onclick="navigateTo('footages'); toggleMobileMenu(false);" data-i18n="nav_footages" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
         Fotolavhalar
+      </button>
+      <button type="button" id="mobile-cabinet-btn" onclick="toggleMobileMenu(false); handleHeaderAuthClick();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-eco-emerald bg-eco-moss/70 hover:bg-eco-moss">
+        👤 <span id="mobile-auth-label" data-i18n="nav_cabinet">Shaxsiy kabinet / Kirish</span>
       </button>
       <div class="pt-1.5 border-t border-eco-border flex gap-2">
         <button type="button" onclick="toggleMobileMenu(false); handleInstallAppClick();" class="flex-1 px-3.5 py-2.5 rounded-xl bg-eco-deep text-white text-xs font-extrabold text-center">
@@ -668,6 +710,131 @@
     </section>
 
     <!-- ====================================================================== -->
+    <!-- PAGE 4B: PERSONAL CABINET (#cabinet)                                   -->
+    <!-- ====================================================================== -->
+    <section id="page-cabinet" class="page-view">
+      <div class="hero-eco-mesh text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div id="cab-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/15 border border-white/25 backdrop-blur-md flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl text-emerald-200 shadow-eco-md">
+              👤
+            </div>
+            <div>
+              <div id="cab-role-badge" class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-white/15 border border-white/25 text-emerald-200 mb-2">
+                ECO Hamjamiyat
+              </div>
+              <h1 id="cab-fullname" class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+                Shaxsiy kabinet
+              </h1>
+              <div id="cab-username-sub" class="text-xs sm:text-sm text-emerald-100/85 font-semibold mt-0.5">
+                ECO school OLTINSOY hamjamiyati
+              </div>
+            </div>
+          </div>
+
+          <div id="cab-header-actions" class="hidden flex-wrap items-center gap-2.5">
+            <button type="button" onclick="navigateTo('events')" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-leaf hover:bg-emerald-400 text-eco-deep font-extrabold text-xs shadow-sm">
+              🌍 Tadbirlarda qatnashish
+            </button>
+            <button type="button" onclick="logoutEcoUser()" class="px-4 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-bold text-xs transition-colors">
+              Chiqish
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guest Prompt (if not logged in) -->
+      <div id="cabinet-guest-box" class="max-w-xl mx-auto px-4 py-14 sm:py-20">
+        <div class="bg-eco-card rounded-3xl p-7 sm:p-9 border border-eco-border shadow-eco-md text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-eco-moss border border-eco-border flex items-center justify-center text-3xl">
+            🌿
+          </div>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
+            ECO school OLTINSOY hamjamiyatiga qo‘shiling!
+          </h2>
+          <p class="text-xs sm:text-sm text-eco-muted leading-relaxed">
+            <strong>12–18 yoshli o‘quvchilar</strong> faol a’zo sifatida o‘z sinfi nomidan eko-ball yig‘adi, <strong>18 yoshdan yuqorilar (va 12 yoshgacha bo‘lganlar)</strong> esa <strong>Kuzatuvchi</strong> maqomida hamjamiyat a’zosi bo‘lib, barcha loyiha va tadbirlarda qatnasha oladilar.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="openAuthModal('login')" class="btn-shimmer px-6 py-3 rounded-2xl bg-eco-deep hover:bg-eco-emerald text-white font-extrabold text-xs sm:text-sm">
+              Kirish (Username va Parol)
+            </button>
+            <button type="button" onclick="openAuthModal('register')" class="btn-shimmer px-6 py-3 rounded-2xl bg-eco-moss hover:bg-eco-border text-eco-deep border border-eco-border font-extrabold text-xs sm:text-sm">
+              Ro‘yxatdan o‘tish
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticated Cabinet Workspace -->
+      <div id="cabinet-member-box" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+        <!-- Top Status Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="eco-card bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+            <div class="text-xs font-bold text-eco-muted">Maqom va Yosh toifasi</div>
+            <div id="cab-stat-role" class="font-display font-extrabold text-lg sm:text-xl text-eco-deep mt-1">—</div>
+            <div id="cab-stat-role-note" class="text-[11px] text-eco-muted mt-1 leading-relaxed"></div>
+          </div>
+          <div class="eco-card bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+            <div id="cab-stat-mid-label" class="text-xs font-bold text-eco-muted">Sinf / Hamjamiyat</div>
+            <div id="cab-stat-class" class="font-display font-extrabold text-lg sm:text-xl text-eco-emerald mt-1">—</div>
+            <div id="cab-stat-points" class="text-[11px] font-bold text-eco-gold mt-1"></div>
+          </div>
+          <div class="eco-card bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+            <div class="text-xs font-bold text-eco-muted">Qatnashayotgan tadbirlarim</div>
+            <div id="cab-stat-events-count" class="font-display font-extrabold text-2xl text-eco-deep mt-1">0</div>
+            <div class="text-[11px] text-eco-muted mt-1">Loyiha, eko-dars va aksiyalar</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Profile Details & Edit -->
+          <div class="lg:col-span-5 bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm space-y-4">
+            <h3 class="font-display font-extrabold text-lg text-eco-ink">Shaxsiy ma’lumotlar</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm bg-eco-canvas rounded-2xl p-4 border border-eco-border">
+              <div class="flex justify-between gap-2"><span class="text-eco-muted font-semibold">Username:</span> <span id="cab-info-username" class="font-bold text-eco-deep"></span></div>
+              <div class="flex justify-between gap-2"><span class="text-eco-muted font-semibold">Email:</span> <span id="cab-info-email" class="font-semibold text-eco-ink truncate"></span></div>
+              <div class="flex justify-between gap-2"><span class="text-eco-muted font-semibold">Telefon:</span> <span id="cab-info-phone" class="font-semibold text-eco-ink"></span></div>
+              <div class="flex justify-between gap-2"><span class="text-eco-muted font-semibold">Yosh:</span> <span id="cab-info-age" class="font-semibold text-eco-ink"></span></div>
+            </div>
+
+            <form onsubmit="saveCabinetProfileUpdate(event)" class="space-y-3 pt-2 border-t border-eco-border">
+              <div class="text-xs font-extrabold text-eco-deep">Ma’lumotlarni tahrirlash</div>
+              <div>
+                <label class="block text-[11px] font-bold text-eco-muted mb-1">Ism va familiya</label>
+                <input id="cab-edit-fullname" type="text" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" required />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-eco-muted mb-1">Mobil telefon raqam</label>
+                <input id="cab-edit-phone" type="tel" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div id="cab-edit-class-wrap" class="hidden">
+                <label class="block text-[11px] font-bold text-eco-muted mb-1">Sinfingiz (12–18 yosh a’zolar uchun)</label>
+                <select id="cab-edit-class" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald"></select>
+              </div>
+              <button type="submit" class="btn-shimmer w-full py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm">
+                Saqlash
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Joined Events & Projects -->
+          <div class="lg:col-span-7 bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-extrabold text-lg text-eco-ink">Mening loyiha va tadbirlarim</h3>
+              <button type="button" onclick="navigateTo('events')" class="text-xs font-extrabold text-eco-emerald hover:text-eco-deep">
+                Barchasini ko‘rish →
+              </button>
+            </div>
+            <div id="cab-joined-events-list" class="space-y-3">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
     <!-- PAGE 5: ADMINISTRATOR PANEL (#admin)                                   -->
     <!-- ====================================================================== -->
     <section id="page-admin" class="page-view">
@@ -753,6 +920,9 @@
           </button>
           <button type="button" data-admin-tab="github" onclick="switchAdminTab('github')" data-i18n="atab_github" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-eco-muted hover:text-eco-deep">
             4. GitHub & Saqlash
+          </button>
+          <button type="button" data-admin-tab="users" onclick="switchAdminTab('users')" data-i18n="atab_users" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-eco-muted hover:text-eco-deep">
+            5. Kabinetlar va Tashriflar
           </button>
         </div>
 
@@ -926,6 +1096,98 @@
                 <li data-i18n="guide_3"><b>GitHub Settings → Developer settings → Personal access tokens (Fine-grained)</b> orqali ushbu repo uchun <b>Contents: Read and write</b> ruxsatli token oling.</li>
                 <li data-i18n="guide_4">Tokenni chap tomondagi formaga kiriting va <b>GitHub’ga saqlash</b> tugmasini bosing — <code>data.json</code> avtomatik yaratiladi!</li>
               </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: USERS, PERSONAL CABINETS & VISITOR ANALYTICS (SUPABASE) -->
+        <div id="admin-tab-users" class="admin-pane hidden space-y-6">
+          <!-- 4 Live Visitor & Community KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+              <div class="text-xs font-bold text-eco-muted">👁️ Saytga jami tashriflar</div>
+              <div id="adm-kpi-visits" class="font-display font-extrabold text-2xl sm:text-3xl text-eco-deep mt-1">0</div>
+              <div id="adm-kpi-visits-sub" class="text-[11px] font-semibold text-eco-emerald mt-1">Bugun: 0 • Unikal: 0</div>
+            </div>
+            <div class="bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+              <div class="text-xs font-bold text-eco-muted">👥 Ro‘yxatdan o‘tganlar</div>
+              <div id="adm-kpi-users-total" class="font-display font-extrabold text-2xl sm:text-3xl text-eco-deep mt-1">0</div>
+              <div class="text-[11px] text-eco-muted mt-1">Shaxsiy kabinet egalari</div>
+            </div>
+            <div class="bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+              <div class="text-xs font-bold text-eco-muted">🌱 Faol a’zolar (12–18 yosh)</div>
+              <div id="adm-kpi-members" class="font-display font-extrabold text-2xl sm:text-3xl text-eco-emerald mt-1">0</div>
+              <div class="text-[11px] text-eco-muted mt-1">Maktab o‘quvchilari</div>
+            </div>
+            <div class="bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm">
+              <div class="text-xs font-bold text-eco-muted">👁️ Kuzatuvchilar (18+ / &lt;12)</div>
+              <div id="adm-kpi-observers" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-600 mt-1">0</div>
+              <div class="text-[11px] text-eco-muted mt-1">Hamjamiyat kuzatuvchilari</div>
+            </div>
+          </div>
+
+          <!-- Supabase Connection Card -->
+          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-lg text-eco-ink">Supabase Baza Ulanishi (Kabinetlar va Tashriflar uchun)</h3>
+                <p class="text-xs text-eco-muted mt-0.5">
+                  <code>supabase_setup.sql</code> faylini Supabase SQL Editor’da ishga tushirgach, Project URL va Anon Key’ni kiriting va <b>GitHub’ga saqlash</b> ni bosing — barcha qurilmalarda kabinet ishlaydi.
+                </p>
+              </div>
+              <button type="button" onclick="refreshAdminAnalytics()" class="px-3.5 py-2 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold text-xs shrink-0">
+                ↻ Yangilash
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-eco-muted mb-1">Supabase Project URL</label>
+                <input id="sb-url-input" type="text" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-eco-muted mb-1">Supabase Anon Public Key</label>
+                <input id="sb-key-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="saveSupabaseConfigFromAdmin()" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm">
+                Bazani ulash va saqlash
+              </button>
+              <span id="sb-conn-status" class="text-xs font-bold text-eco-muted"></span>
+            </div>
+          </div>
+
+          <!-- Registered Community Users Table -->
+          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="font-display font-bold text-lg text-eco-ink">Ro‘yxatdan o‘tgan foydalanuvchilar</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="adm-user-role-filter" onchange="renderAdminUsersTable()" class="px-3 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs font-bold text-eco-deep">
+                  <option value="all">Barchasi</option>
+                  <option value="member">🌱 Faol a’zolar (12–18)</option>
+                  <option value="observer">👁️ Kuzatuvchilar (18+ va &lt;12)</option>
+                </select>
+                <input id="adm-user-search" type="text" oninput="renderAdminUsersTable()" placeholder="Ism, username, tel..." class="px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs focus:outline-none focus:border-eco-emerald" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-eco-border text-eco-muted uppercase text-[11px]">
+                    <th class="py-2.5 pr-3">Foydalanuvchi</th>
+                    <th class="py-2.5 px-3">Yosh va Maqom</th>
+                    <th class="py-2.5 px-3">Sinf / Ball</th>
+                    <th class="py-2.5 px-3">Telefon va Email</th>
+                    <th class="py-2.5 pl-3">Sana</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-users-tbody" class="divide-y divide-eco-border/60">
+                  <tr><td colspan="5" class="py-6 text-center text-eco-muted">Ma’lumot yuklanmoqda...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -1212,6 +1474,134 @@
     </div>
   </div>
 
+  <!-- ==================== PERSONAL CABINET AUTH MODAL (LOGIN / REGISTER / EMAIL OTP) ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-eco-ink/75 backdrop-blur-sm" onclick="if(event.target===this) closeAuthModal()">
+    <div class="bg-eco-card rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 sm:p-7 border border-eco-border shadow-eco-lg relative">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold flex items-center justify-center">✕</button>
+
+      <!-- Tabs: Kirish / Ro'yxatdan o'tish -->
+      <div id="auth-tabs-bar" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-eco-moss border border-eco-border mr-10 mb-5">
+        <button type="button" id="auth-tab-login" onclick="switchAuthView('login')" class="py-2 rounded-xl text-xs font-extrabold bg-eco-deep text-white shadow-sm transition-all">
+          Kirish
+        </button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthView('register')" class="py-2 rounded-xl text-xs font-extrabold text-eco-muted hover:text-eco-deep transition-all">
+          Ro‘yxatdan o‘tish
+        </button>
+      </div>
+
+      <!-- VIEW 1: LOGIN (USERNAME OR EMAIL + PASSWORD) -->
+      <form id="auth-view-login" onsubmit="submitEcoLogin(event)" class="space-y-3.5">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-eco-ink">Shaxsiy kabinetga kirish</h3>
+          <p class="text-xs text-eco-muted mt-0.5">O‘zingiz tanlagan username (yoki email) va parolni kiriting.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-eco-deep mb-1">Username yoki Email</label>
+          <input id="login-identifier" type="text" autocomplete="username" placeholder="masalan: nurislom_eco" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-eco-deep mb-1">Parol</label>
+          <div class="relative">
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+            <button type="button" onclick="toggleInputPassword('login-password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-eco-muted hover:text-eco-deep text-xs font-bold">👁</button>
+          </div>
+        </div>
+
+        <div id="login-error-box" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
+
+        <button type="submit" id="login-submit-btn" class="btn-shimmer w-full py-3 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-extrabold text-sm">
+          Kabinetga kirish
+        </button>
+      </form>
+
+      <!-- VIEW 2: REGISTER (AGE ROLE + USERNAME + PASSWORD + EMAIL OTP + PHONE) -->
+      <form id="auth-view-register" onsubmit="submitEcoRegister(event)" class="hidden space-y-3">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-eco-ink">Yangi shaxsiy kabinet ochish</h3>
+          <p class="text-xs text-eco-muted mt-0.5">12–18 yosh — Faol a’zo • 18+ va 12 yoshgacha — Kuzatuvchi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-8">
+            <label class="block text-[11px] font-bold text-eco-deep mb-1">Ism va familiya <span class="text-red-600">*</span></label>
+            <input id="reg-fullname" type="text" placeholder="Masalan: Ali Valiyev" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" required />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-bold text-eco-deep mb-1">Yoshingiz <span class="text-red-600">*</span></label>
+            <input id="reg-age" type="number" min="5" max="100" oninput="updateRegisterAgePreview()" placeholder="15" class="w-full px-3 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm font-bold text-eco-deep focus:outline-none focus:border-eco-emerald" required />
+          </div>
+        </div>
+
+        <!-- Dynamic Role Preview Pill -->
+        <div id="reg-role-preview" class="rounded-2xl p-3 bg-eco-moss/80 border border-eco-border text-xs text-eco-deep leading-relaxed">
+          Yoshingizni kiriting — tizim avtomatik maqomingizni (12–18 Faol a’zo yoki Kuzatuvchi) belgilaydi.
+        </div>
+
+        <!-- Class Selector (Shown ONLY for 12-18 age) -->
+        <div id="reg-class-wrap" class="hidden">
+          <label class="block text-[11px] font-bold text-eco-deep mb-1">Sinfingizni tanlang (12–18 yosh)</label>
+          <select id="reg-class" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald"></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-eco-deep mb-1">Shaxsiy Username <span class="text-red-600">*</span></label>
+            <input id="reg-username" type="text" autocomplete="username" placeholder="ali_eco10" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" required />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-eco-deep mb-1">Parol (kamida 6 belgi) <span class="text-red-600">*</span></label>
+            <div class="relative">
+              <input id="reg-password" type="password" autocomplete="new-password" minlength="6" placeholder="••••••" class="w-full px-3.5 py-2 pr-9 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" required />
+              <button type="button" onclick="toggleInputPassword('reg-password')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-eco-muted text-xs">👁</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-eco-deep mb-1">Email manzil (tasdiqlash kodi boradi) <span class="text-red-600">*</span></label>
+          <input id="reg-email" type="email" autocomplete="email" placeholder="misol@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" required />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-eco-muted mb-1">Mobil telefon raqam (qo‘shimcha ma’lumot)</label>
+          <input id="reg-phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+        </div>
+
+        <div id="reg-error-box" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
+
+        <button type="submit" id="reg-submit-btn" class="btn-shimmer w-full py-3 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-extrabold text-xs sm:text-sm">
+          Emailga tasdiqlash kodi yuborish →
+        </button>
+      </form>
+
+      <!-- VIEW 3: EMAIL OTP VERIFICATION -->
+      <form id="auth-view-otp" onsubmit="submitEcoVerifyOtp(event)" class="hidden space-y-4">
+        <div class="text-center space-y-1.5 pt-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-eco-moss text-eco-deep flex items-center justify-center text-2xl">📩</div>
+          <h3 class="font-display font-extrabold text-xl text-eco-ink">Emailni tasdiqlash</h3>
+          <p class="text-xs text-eco-muted leading-relaxed">
+            <strong id="otp-target-email" class="text-eco-deep"></strong> manziliga yuborilgan tasdiqlash kodini kiriting (yoki emailingizga kelgan xatdagi tasdiqlash havolasini bosing):
+          </p>
+        </div>
+
+        <input id="otp-code-input" type="text" inputmode="numeric" maxlength="8" placeholder="123456" class="w-full px-4 py-3 rounded-2xl bg-eco-canvas border-2 border-eco-border text-center font-display font-extrabold text-2xl tracking-[0.35em] text-eco-deep focus:outline-none focus:border-eco-emerald" required />
+
+        <div id="otp-error-box" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-200 text-xs font-semibold text-red-700 text-center"></div>
+
+        <button type="submit" id="otp-submit-btn" class="btn-shimmer w-full py-3 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-extrabold text-sm">
+          Tasdiqlash va Kabinetni ochish
+        </button>
+
+        <div class="flex items-center justify-between text-xs font-bold pt-1">
+          <button type="button" onclick="switchAuthView('register')" class="text-eco-muted hover:text-eco-deep">← Orqaga</button>
+          <button type="button" onclick="resendEcoOtpCode()" class="text-eco-emerald hover:text-eco-deep">Kodni qayta yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="eco-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-eco-deep text-white text-xs sm:text-sm font-semibold shadow-eco-lg border border-eco-leaf/40 flex items-center gap-2.5">
     <span id="eco-toast-icon">✅</span>
@@ -1299,8 +1689,21 @@
     const STORAGE_DATA_KEY = 'eco_oltinsay_data_v1';
     const STORAGE_RSVP_KEY = 'eco_oltinsay_rsvp_v1';
     const STORAGE_GH_KEY = 'eco_oltinsay_gh_v1';
+    const STORAGE_SB_KEY = 'eco_oltinsay_sb_cfg_v1';
+    const STORAGE_VISITOR_ID_KEY = 'eco_oltinsay_vid_v1';
     const STORAGE_SEEN_EVENTS_KEY = 'eco_oltinsay_seen_events_v1';
     const STORAGE_BANNER_DISMISSED_KEY = 'eco_oltinsay_pwa_banner_hide_v1';
+
+    // Connected Supabase public config (Project: eco-school-oltinsoy)
+    const DEFAULT_SUPABASE_URL = 'https://lfjrndnfmmuneglemscx.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_wnfAnfk_h1gwyaubbFrvfQ_ldDUdTGE';
+
+    let supabaseClient = null;
+    let publicSupabaseConfig = { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_ANON_KEY };
+    let currentUserProfile = null;
+    let pendingOtpRegistration = null;
+    let remoteEventCounts = {};
+    let adminLoadedProfiles = [];
 
     let deferredInstallPrompt = null;
     let swRegistration = null;
@@ -1313,7 +1716,7 @@
       joinedEvents = new Set();
     }
 
-    const validPages = ['about', 'classes', 'events', 'footages', 'admin'];
+    const validPages = ['about', 'classes', 'events', 'footages', 'cabinet', 'admin'];
 
     // ---------- TRANSLATIONS (UZ / EN) ----------
     const translations = {
@@ -1322,6 +1725,9 @@
         nav_classes: "Sinflar",
         nav_events: "Tadbirlar va Reyting",
         nav_footages: "Fotolavhalar",
+        nav_cabinet: "Shaxsiy kabinet",
+        btn_login_nav: "Kirish",
+        atab_users: "5. Kabinetlar va Tashriflar",
         hero_badge: "🌿 Oltinsoy tumani • Yashil Maktab Tashabbusi",
         hero_title: "Toza hudud, yashil kelajak — bizning maktabdan boshlanadi",
         hero_desc: "ECO school OLTINSOY — maktab hududini obodonlashtirish, sinflararo ekologik musobaqalar o‘tkazish va har bir kvadrat metrni yashil bog‘ga aylantirishga qaratilgan o‘quvchilar loyihasi.",
@@ -1450,6 +1856,9 @@
         nav_classes: "Classes",
         nav_events: "Events & Leaderboard",
         nav_footages: "Footages",
+        nav_cabinet: "Personal Cabinet",
+        btn_login_nav: "Sign In",
+        atab_users: "5. Users & Visitors",
         hero_badge: "🌿 Oltinsoy District • Green School Initiative",
         hero_title: "Clean campus, green future — starting from our school",
         hero_desc: "ECO school OLTINSOY is a student-led initiative focused on greening our school grounds, running friendly eco-competitions across classes, and turning every square meter into a thriving space.",
@@ -1884,6 +2293,7 @@
 
       updateSyncBadge(dataSyncState);
       if (typeof updatePwaAndNotifUI === 'function') updatePwaAndNotifUI();
+      if (typeof updateAuthHeaderUI === 'function') updateAuthHeaderUI();
       refreshAllViews();
     }
 
@@ -1997,7 +2407,14 @@
     }
 
     function saveLocalData() {
-      const payload = { classes: classesData, events: eventsData, gallery: galleryData };
+      const payload = {
+        classes: classesData,
+        events: eventsData,
+        gallery: galleryData,
+        ...(publicSupabaseConfig && publicSupabaseConfig.url && publicSupabaseConfig.anonKey
+          ? { supabaseConfig: publicSupabaseConfig }
+          : {})
+      };
       safeSetItem(STORAGE_DATA_KEY, JSON.stringify(payload));
       updateSyncBadge('local');
       refreshAllViews();
@@ -2026,6 +2443,7 @@
       renderEvents();
       renderLeaderboard();
       renderGallery();
+      if (typeof renderCabinetView === 'function') renderCabinetView();
       if (isAdminUnlocked) {
         renderAdminClasses();
         renderAdminEvents();
@@ -2035,6 +2453,17 @@
     }
 
     async function loadInitialData() {
+      // Load any locally saved Supabase public URL/Key first
+      try {
+        const localSb = JSON.parse(safeGetItem(STORAGE_SB_KEY, 'null'));
+        if (localSb && localSb.url && localSb.anonKey) {
+          publicSupabaseConfig = { url: localSb.url, anonKey: localSb.anonKey };
+        }
+      } catch (e) {
+        // ignore
+      }
+
+      let loadedLocalDraft = false;
       const localRaw = safeGetItem(STORAGE_DATA_KEY, null);
       if (localRaw) {
         try {
@@ -2048,8 +2477,11 @@
             eventsData = parsed.events;
           }
           if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+          if (parsed.supabaseConfig && parsed.supabaseConfig.url && parsed.supabaseConfig.anonKey) {
+            publicSupabaseConfig = parsed.supabaseConfig;
+          }
           updateSyncBadge('local');
-          return;
+          loadedLocalDraft = true;
         } catch (e) {
           // fallback
         }
@@ -2059,10 +2491,15 @@
         const res = await fetch(`./data.json?t=${Date.now()}`);
         if (res.ok) {
           const parsed = await res.json();
-          if (Array.isArray(parsed.classes)) classesData = parsed.classes;
-          if (Array.isArray(parsed.events)) eventsData = parsed.events;
-          if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
-          updateSyncBadge('github');
+          if (parsed.supabaseConfig && parsed.supabaseConfig.url && parsed.supabaseConfig.anonKey && !publicSupabaseConfig.url) {
+            publicSupabaseConfig = parsed.supabaseConfig;
+          }
+          if (!loadedLocalDraft) {
+            if (Array.isArray(parsed.classes)) classesData = parsed.classes;
+            if (Array.isArray(parsed.events)) eventsData = parsed.events;
+            if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+            updateSyncBadge('github');
+          }
         }
       } catch (e) {
         // Fallback silently to built-in default mock data
@@ -2249,14 +2686,58 @@
       attachInteractiveCardEffects();
     }
 
-    function toggleJoinEvent(eventId) {
-      if (joinedEvents.has(eventId)) {
+    async function toggleJoinEvent(eventId) {
+      if (supabaseClient && !currentUserProfile) {
+        openAuthModal('login');
+        showToast(
+          currentLang === 'uz'
+            ? 'Tadbirda qatnashish uchun shaxsiy kabinetingizga kiring yoki ro‘yxatdan o‘ting!'
+            : 'Please sign in to your Personal Cabinet to join events!',
+          '👤'
+        );
+        return;
+      }
+
+      const alreadyJoined = joinedEvents.has(eventId);
+      if (alreadyJoined) {
         joinedEvents.delete(eventId);
       } else {
         joinedEvents.add(eventId);
       }
       safeSetItem(STORAGE_RSVP_KEY, JSON.stringify([...joinedEvents]));
+
+      if (supabaseClient && currentUserProfile) {
+        try {
+          if (alreadyJoined) {
+            await supabaseClient
+              .from('event_participants')
+              .delete()
+              .eq('event_id', eventId)
+              .eq('user_id', currentUserProfile.id);
+            remoteEventCounts[eventId] = Math.max(0, (remoteEventCounts[eventId] || 1) - 1);
+          } else {
+            await supabaseClient.from('event_participants').upsert({
+              event_id: eventId,
+              user_id: currentUserProfile.id,
+              username: currentUserProfile.username,
+              full_name: currentUserProfile.full_name,
+              role: currentUserProfile.role
+            });
+            remoteEventCounts[eventId] = (remoteEventCounts[eventId] || 0) + 1;
+
+            if (currentUserProfile.role === 'member') {
+              const newPts = (Number(currentUserProfile.eco_points) || 10) + 15;
+              currentUserProfile.eco_points = newPts;
+              await supabaseClient.from('profiles').update({ eco_points: newPts }).eq('id', currentUserProfile.id);
+            }
+          }
+        } catch (e) {
+          // keep UI responsive
+        }
+      }
+
       renderEvents();
+      renderCabinetView();
       attachInteractiveCardEffects();
     }
 
@@ -2300,7 +2781,8 @@
       list.innerHTML = filtered.map((ev) => {
         const isJoined = joinedEvents.has(ev.id);
         const baseCount = ev.participants !== null ? ev.participants : 0;
-        const count = baseCount + (isJoined ? 1 : 0);
+        const dbCount = remoteEventCounts[ev.id] || 0;
+        const count = baseCount + (supabaseClient ? dbCount : (isJoined ? 1 : 0));
         const catMeta = getCategoryMeta(ev.category);
         const statusMeta = getStatusMeta(ev.status);
         const titleText = getLocalizedField(ev.title);
@@ -2903,9 +3385,11 @@
         document.getElementById('admin-header-actions').classList.remove('hidden');
         document.getElementById('admin-header-actions').classList.add('flex');
         loadGitHubConfigIntoForm();
+        loadSupabaseConfigIntoAdminForm();
         renderAdminClasses();
         renderAdminEvents();
         renderAdminFootages();
+        refreshAdminAnalytics();
         updateSyncBadge(dataSyncState);
         showToast(currentLang === 'uz' ? 'Admin panel ochildi' : 'Admin panel unlocked', '🔓');
       } else {
@@ -2936,6 +3420,9 @@
 
     function switchAdminTab(tabName) {
       currentAdminTab = tabName;
+      if (tabName === 'users' && typeof refreshAdminAnalytics === 'function') {
+        refreshAdminAnalytics();
+      }
       document.querySelectorAll('.admin-pane').forEach((p) => p.classList.add('hidden'));
       document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
       document.querySelectorAll('.admin-tab').forEach((btn) => {
@@ -3285,7 +3772,15 @@
           sha = existing.sha;
         }
 
-        const payload = JSON.stringify({ classes: classesData, events: eventsData, gallery: galleryData }, null, 2);
+        const payloadObj = {
+          classes: classesData,
+          events: eventsData,
+          gallery: galleryData,
+          ...(publicSupabaseConfig && publicSupabaseConfig.url && publicSupabaseConfig.anonKey
+            ? { supabaseConfig: publicSupabaseConfig }
+            : {})
+        };
+        const payload = JSON.stringify(payloadObj, null, 2);
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: {
@@ -3315,7 +3810,15 @@
     }
 
     function downloadDataJson() {
-      const payload = JSON.stringify({ classes: classesData, events: eventsData, gallery: galleryData }, null, 2);
+      const payloadObj = {
+        classes: classesData,
+        events: eventsData,
+        gallery: galleryData,
+        ...(publicSupabaseConfig && publicSupabaseConfig.url && publicSupabaseConfig.anonKey
+          ? { supabaseConfig: publicSupabaseConfig }
+          : {})
+      };
+      const payload = JSON.stringify(payloadObj, null, 2);
       const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3744,6 +4247,739 @@
       setInterval(pollRemoteDataForNewEvents, 45000);
     }
 
+    // ---------- SUPABASE AUTH, PERSONAL CABINET (12-18 & OBSERVERS) & VISITOR ANALYTICS ----------
+    function computeAgeRole(ageNum) {
+      const age = Number(ageNum) || 0;
+      if (age >= 12 && age <= 18) return 'member';
+      if (age > 18) return 'observer_adult';
+      return 'observer_junior';
+    }
+
+    function getRoleDisplayMeta(role, age) {
+      if (role === 'member') {
+        return {
+          icon: '🌱',
+          badge: `🌱 Faol Eko-A’zo (${age || '12–18'} yosh)`,
+          short: 'Faol a’zo (12–18)',
+          pillCls: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          note: 'Siz 12–18 yosh toifasidagi faol maktab a’zosisiz: o‘z sinfingiz nomidan eko-ball yig‘asiz va barcha loyiha hamda tadbirlarda qatnashasiz.'
+        };
+      }
+      if (role === 'observer_adult') {
+        return {
+          icon: '👁️',
+          badge: `👁️ Kuzatuvchi • Hamjamiyat a’zosi (${age || '18+'} yosh)`,
+          short: 'Kuzatuvchi (18+)',
+          pillCls: 'bg-amber-100 text-amber-900 border-amber-300',
+          note: 'Siz 18+ Kuzatuvchi maqomidagi hamjamiyat a’zosisiz: sinflar reytingiga kirmaysiz, lekin ECO school OLTINSOY jamiyatining to‘laqonli bo‘lagi sifatida barcha tadbirlarda qatnasha olasiz.'
+        };
+      }
+      return {
+        icon: '🌼',
+        badge: `🌼 Yosh Kuzatuvchi (${age || '<12'} yosh)`,
+        short: 'Yosh kuzatuvchi (<12)',
+        pillCls: 'bg-sky-100 text-sky-900 border-sky-300',
+        note: 'Siz yosh kuzatuvchi sifatida eko-hamjamiyat a’zosisiz va barcha tadbirlarga qiziqish bildirib qatnasha olasiz.'
+      };
+    }
+
+    function populateClassDropdowns() {
+      const optionsHtml = [
+        ...classesData.map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} sinf</option>`),
+        `<option value="Boshqa sinf / maktab">Boshqa sinf / maktab</option>`
+      ].join('');
+      const regSel = document.getElementById('reg-class');
+      const cabSel = document.getElementById('cab-edit-class');
+      if (regSel) regSel.innerHTML = optionsHtml;
+      if (cabSel) cabSel.innerHTML = optionsHtml;
+    }
+
+    function updateRegisterAgePreview() {
+      const val = document.getElementById('reg-age')?.value;
+      const preview = document.getElementById('reg-role-preview');
+      const clsWrap = document.getElementById('reg-class-wrap');
+      if (!preview || !clsWrap) return;
+
+      const age = Number(val);
+      if (!val || isNaN(age) || age < 4) {
+        preview.textContent = 'Yoshingizni kiriting — tizim avtomatik maqomingizni (12–18 Faol a’zo yoki Kuzatuvchi) belgilaydi.';
+        clsWrap.classList.add('hidden');
+        return;
+      }
+
+      const role = computeAgeRole(age);
+      const meta = getRoleDisplayMeta(role, age);
+      preview.innerHTML = `<strong>${escapeHtml(meta.badge)}:</strong> ${escapeHtml(meta.note)}`;
+      if (role === 'member') {
+        populateClassDropdowns();
+        clsWrap.classList.remove('hidden');
+      } else {
+        clsWrap.classList.add('hidden');
+      }
+    }
+
+    function toggleInputPassword(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateAuthHeaderUI() {
+      const iconEl = document.getElementById('header-auth-icon');
+      const lblEl = document.getElementById('header-auth-label');
+      const mobLbl = document.getElementById('mobile-auth-label');
+
+      if (currentUserProfile) {
+        const meta = getRoleDisplayMeta(currentUserProfile.role, currentUserProfile.age);
+        if (iconEl) iconEl.textContent = meta.icon;
+        if (lblEl) lblEl.textContent = '@' + currentUserProfile.username;
+        if (mobLbl) mobLbl.textContent = `Kabinet (@${currentUserProfile.username})`;
+      } else {
+        if (iconEl) iconEl.textContent = '👤';
+        if (lblEl) lblEl.textContent = currentLang === 'uz' ? 'Kirish' : 'Sign In';
+        if (mobLbl) mobLbl.textContent = currentLang === 'uz' ? 'Shaxsiy kabinet / Kirish' : 'Personal Cabinet / Sign In';
+      }
+    }
+
+    function handleHeaderAuthClick() {
+      if (currentUserProfile) {
+        navigateTo('cabinet');
+      } else {
+        openAuthModal('login');
+      }
+    }
+
+    function switchAuthView(view) {
+      const loginForm = document.getElementById('auth-view-login');
+      const regForm = document.getElementById('auth-view-register');
+      const otpForm = document.getElementById('auth-view-otp');
+      const tabsBar = document.getElementById('auth-tabs-bar');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+
+      ['login-error-box', 'reg-error-box', 'otp-error-box'].forEach((id) => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+
+      loginForm.classList.toggle('hidden', view !== 'login');
+      regForm.classList.toggle('hidden', view !== 'register');
+      otpForm.classList.toggle('hidden', view !== 'otp');
+      tabsBar.classList.toggle('hidden', view === 'otp');
+
+      const activeTabCls = 'py-2 rounded-xl text-xs font-extrabold bg-eco-deep text-white shadow-sm transition-all';
+      const idleTabCls = 'py-2 rounded-xl text-xs font-extrabold text-eco-muted hover:text-eco-deep transition-all';
+      if (tabLogin) tabLogin.className = view === 'login' ? activeTabCls : idleTabCls;
+      if (tabReg) tabReg.className = view === 'register' ? activeTabCls : idleTabCls;
+
+      if (view === 'register') populateClassDropdowns();
+    }
+
+    function openAuthModal(defaultView = 'login') {
+      if (!supabaseClient) {
+        showToast(
+          'Shaxsiy kabinet ishlashi uchun Admin panel (5-bo‘lim) orqali Supabase bazasini ulang.',
+          '⚙️'
+        );
+        if (isAdminUnlocked) {
+          navigateTo('admin');
+          switchAdminTab('users');
+        }
+        return;
+      }
+      switchAuthView(defaultView);
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showAuthError(boxId, msg) {
+      const el = document.getElementById(boxId);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function loadOrEnsureUserProfile(authUser) {
+      if (!supabaseClient || !authUser) return null;
+      const { data: existing } = await supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('id', authUser.id)
+        .maybeSingle();
+
+      if (existing) {
+        currentUserProfile = existing;
+      } else {
+        const meta = authUser.user_metadata || {};
+        const age = Number(meta.age) || 16;
+        const role = computeAgeRole(age);
+        const fallbackUsername = (meta.username || authUser.email.split('@')[0] + '_' + authUser.id.slice(0, 4)).toLowerCase();
+        const newProfile = {
+          id: authUser.id,
+          username: fallbackUsername,
+          email: authUser.email,
+          phone: meta.phone || '',
+          full_name: meta.full_name || fallbackUsername,
+          age,
+          role,
+          class_name: role === 'member' ? (meta.class_name || '') : '',
+          eco_points: 10
+        };
+        const { data: inserted } = await supabaseClient
+          .from('profiles')
+          .upsert(newProfile)
+          .select('*')
+          .single();
+        currentUserProfile = inserted || newProfile;
+      }
+
+      await syncUserEventParticipations();
+      updateAuthHeaderUI();
+      renderCabinetView();
+      renderEvents();
+      return currentUserProfile;
+    }
+
+    async function syncUserEventParticipations() {
+      if (!supabaseClient) return;
+      try {
+        const { data: allRows } = await supabaseClient
+          .from('event_participants')
+          .select('event_id, user_id');
+        if (Array.isArray(allRows)) {
+          const counts = {};
+          const mySet = new Set();
+          allRows.forEach((r) => {
+            counts[r.event_id] = (counts[r.event_id] || 0) + 1;
+            if (currentUserProfile && r.user_id === currentUserProfile.id) {
+              mySet.add(r.event_id);
+            }
+          });
+          remoteEventCounts = counts;
+          if (currentUserProfile) {
+            joinedEvents = mySet;
+            safeSetItem(STORAGE_RSVP_KEY, JSON.stringify([...joinedEvents]));
+          }
+        }
+      } catch (e) {
+        // ignore if table not ready yet
+      }
+    }
+
+    async function submitEcoLogin(e) {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const btn = document.getElementById('login-submit-btn');
+      const rawId = document.getElementById('login-identifier').value.trim();
+      const password = document.getElementById('login-password').value;
+      document.getElementById('login-error-box').classList.add('hidden');
+
+      btn.disabled = true;
+      btn.textContent = 'Tekshirilmoqda...';
+
+      try {
+        let emailToUse = rawId;
+        if (!rawId.includes('@')) {
+          const cleanUser = rawId.replace(/^@/, '').toLowerCase();
+          const { data: lookedUpEmail, error: rpcErr } = await supabaseClient.rpc('get_email_by_username', {
+            p_username: cleanUser
+          });
+          if (rpcErr || !lookedUpEmail) {
+            showAuthError('login-error-box', 'Bunday username topilmadi. Username’ni tekshiring yoki email kiriting.');
+            return;
+          }
+          emailToUse = lookedUpEmail;
+        }
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: emailToUse,
+          password
+        });
+
+        if (error) {
+          const msg = error.message.toLowerCase().includes('email not confirmed')
+            ? 'Email hali tasdiqlanmagan. Emailingizga borgan kodni tasdiqlang.'
+            : 'Username yoki parol noto‘g‘ri!';
+          showAuthError('login-error-box', msg);
+          return;
+        }
+
+        if (data && data.user) {
+          await loadOrEnsureUserProfile(data.user);
+          closeAuthModal();
+          navigateTo('cabinet');
+          showToast(`Xush kelibsiz, @${currentUserProfile.username}!`, '🌿');
+        }
+      } catch (err) {
+        showAuthError('login-error-box', 'Tarmoq xatoligi yuz berdi.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kabinetga kirish';
+      }
+    }
+
+    async function submitEcoRegister(e) {
+      e.preventDefault();
+      if (!supabaseClient) return;
+
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const age = Number(document.getElementById('reg-age').value);
+      const rawUsername = document.getElementById('reg-username').value.trim().toLowerCase().replace(/^@/, '');
+      const password = document.getElementById('reg-password').value;
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const role = computeAgeRole(age);
+      const className = role === 'member' ? (document.getElementById('reg-class')?.value || '') : '';
+
+      document.getElementById('reg-error-box').classList.add('hidden');
+
+      if (!/^[a-z0-9_]{3,24}$/.test(rawUsername)) {
+        showAuthError('reg-error-box', 'Username 3–24 belgidan iborat bo‘lishi va faqat lotin harflari, raqam hamda _ ishtirok etishi kerak.');
+        return;
+      }
+
+      const btn = document.getElementById('reg-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Kod yuborilmoqda...';
+
+      try {
+        const { data: taken } = await supabaseClient.rpc('is_username_taken', { p_username: rawUsername });
+        if (taken) {
+          showAuthError('reg-error-box', 'Bu username band qilingan. Boshqa username tanlang.');
+          return;
+        }
+
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              username: rawUsername,
+              full_name: fullName,
+              age,
+              role,
+              phone,
+              class_name: className
+            }
+          }
+        });
+
+        if (error) {
+          showAuthError('reg-error-box', error.message);
+          return;
+        }
+
+        pendingOtpRegistration = { email, password, username: rawUsername, fullName, age, role, phone, className };
+
+        // If Supabase has email confirmation disabled, session arrives immediately; otherwise show OTP verification view
+        if (data && data.session && data.user) {
+          await loadOrEnsureUserProfile(data.user);
+          closeAuthModal();
+          navigateTo('cabinet');
+          showToast('Shaxsiy kabinetingiz ochildi!', '🎉');
+        } else {
+          document.getElementById('otp-target-email').textContent = email;
+          document.getElementById('otp-code-input').value = '';
+          switchAuthView('otp');
+          showToast('Emailingizga tasdiqlash kodi yuborildi!', '📩');
+        }
+      } catch (err) {
+        showAuthError('reg-error-box', 'Ro‘yxatdan o‘tishda xatolik yuz berdi.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Emailga tasdiqlash kodi yuborish →';
+      }
+    }
+
+    async function submitEcoVerifyOtp(e) {
+      e.preventDefault();
+      if (!supabaseClient || !pendingOtpRegistration) return;
+
+      const code = document.getElementById('otp-code-input').value.trim();
+      const btn = document.getElementById('otp-submit-btn');
+      document.getElementById('otp-error-box').classList.add('hidden');
+
+      btn.disabled = true;
+      btn.textContent = 'Tasdiqlanmoqda...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.verifyOtp({
+          email: pendingOtpRegistration.email,
+          token: code,
+          type: 'signup'
+        });
+
+        if (error) {
+          showAuthError('otp-error-box', 'Kod noto‘g‘ri yoki muddati tugagan. Qaytadan tekshiring.');
+          return;
+        }
+
+        if (data && data.user) {
+          await loadOrEnsureUserProfile(data.user);
+          pendingOtpRegistration = null;
+          closeAuthModal();
+          navigateTo('cabinet');
+          showToast('Email tasdiqlandi! Shaxsiy kabinetingiz tayyor.', '🎉');
+        }
+      } catch (err) {
+        showAuthError('otp-error-box', 'Tasdiqlashda xatolik yuz berdi.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tasdiqlash va Kabinetni ochish';
+      }
+    }
+
+    async function resendEcoOtpCode() {
+      if (!supabaseClient || !pendingOtpRegistration) return;
+      try {
+        const { error } = await supabaseClient.auth.resend({
+          type: 'signup',
+          email: pendingOtpRegistration.email
+        });
+        if (error) {
+          showAuthError('otp-error-box', error.message);
+        } else {
+          showToast('Yangi tasdiqlash kodi yuborildi!', '📩');
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    async function logoutEcoUser() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut().catch(() => {});
+      }
+      currentUserProfile = null;
+      joinedEvents = new Set();
+      updateAuthHeaderUI();
+      renderCabinetView();
+      renderEvents();
+      showToast('Kabinetdan chiqdingiz', '👋');
+    }
+
+    function renderCabinetView() {
+      const guestBox = document.getElementById('cabinet-guest-box');
+      const memberBox = document.getElementById('cabinet-member-box');
+      const headerActions = document.getElementById('cab-header-actions');
+      if (!guestBox || !memberBox) return;
+
+      if (!currentUserProfile) {
+        guestBox.classList.remove('hidden');
+        memberBox.classList.add('hidden');
+        headerActions?.classList.add('hidden');
+        headerActions?.classList.remove('flex');
+        document.getElementById('cab-avatar').textContent = '👤';
+        document.getElementById('cab-role-badge').textContent = 'ECO Hamjamiyat';
+        document.getElementById('cab-fullname').textContent = 'Shaxsiy kabinet';
+        document.getElementById('cab-username-sub').textContent = 'ECO school OLTINSOY hamjamiyati';
+        return;
+      }
+
+      guestBox.classList.add('hidden');
+      memberBox.classList.remove('hidden');
+      headerActions?.classList.remove('hidden');
+      headerActions?.classList.add('flex');
+
+      const p = currentUserProfile;
+      const meta = getRoleDisplayMeta(p.role, p.age);
+      const initials = (p.full_name || p.username || 'EC')
+        .split(' ')
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+
+      document.getElementById('cab-avatar').textContent = initials;
+      document.getElementById('cab-role-badge').textContent = meta.badge;
+      document.getElementById('cab-fullname').textContent = p.full_name;
+      document.getElementById('cab-username-sub').textContent = `@${p.username} • ${p.email}`;
+
+      document.getElementById('cab-stat-role').textContent = meta.short;
+      document.getElementById('cab-stat-role-note').textContent = meta.note;
+
+      if (p.role === 'member') {
+        document.getElementById('cab-stat-mid-label').textContent = 'Biriktirilgan sinf va Eko-ball';
+        document.getElementById('cab-stat-class').textContent = p.class_name || 'Sinf tanlanmagan';
+        document.getElementById('cab-stat-points').textContent = `⭐ ${p.eco_points || 10} eko-ball yig‘ilgan`;
+      } else {
+        document.getElementById('cab-stat-mid-label').textContent = 'Hamjamiyatdagi o‘rni';
+        document.getElementById('cab-stat-class').textContent = 'Kuzatuvchi a’zo';
+        document.getElementById('cab-stat-points').textContent = '🌿 Tadbir va loyihalarda ishtirok etish huquqi faol';
+      }
+
+      document.getElementById('cab-info-username').textContent = '@' + p.username;
+      document.getElementById('cab-info-email').textContent = p.email;
+      document.getElementById('cab-info-phone').textContent = p.phone || 'Kiritilmagan';
+      document.getElementById('cab-info-age').textContent = `${p.age} yosh`;
+
+      document.getElementById('cab-edit-fullname').value = p.full_name || '';
+      document.getElementById('cab-edit-phone').value = p.phone || '';
+      const clsWrap = document.getElementById('cab-edit-class-wrap');
+      if (p.role === 'member') {
+        populateClassDropdowns();
+        clsWrap.classList.remove('hidden');
+        if (p.class_name) document.getElementById('cab-edit-class').value = p.class_name;
+      } else {
+        clsWrap.classList.add('hidden');
+      }
+
+      // Joined events list
+      const myEvents = eventsData.map(normalizeEventItem).filter((ev) => joinedEvents.has(ev.id));
+      document.getElementById('cab-stat-events-count').textContent = String(myEvents.length);
+      const listEl = document.getElementById('cab-joined-events-list');
+      if (myEvents.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl p-6 bg-eco-canvas border border-dashed border-eco-border text-center space-y-2">
+            <div class="text-2xl">🌱</div>
+            <div class="text-xs font-semibold text-eco-muted">Hozircha hech qaysi loyiha yoki tadbirga yozilmagansiz.</div>
+            <button type="button" onclick="navigateTo('events')" class="px-4 py-2 rounded-xl bg-eco-deep text-white text-xs font-bold">
+              Loyiha va tadbirlarni ko‘rish
+            </button>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = myEvents.map((ev) => {
+          const cm = getCategoryMeta(ev.category);
+          const safeId = escapeHtml(ev.id);
+          return `
+            <div class="rounded-2xl p-4 bg-eco-canvas border border-eco-border flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${cm.pillCls}">${cm.icon} ${escapeHtml(cm.label)}</span>
+                <div onclick="openEventDetailModal('${safeId}')" class="cursor-pointer font-display font-bold text-sm text-eco-ink hover:text-eco-emerald mt-1 truncate">
+                  ${escapeHtml(getLocalizedField(ev.title))}
+                </div>
+                <div class="text-[11px] text-eco-muted">${escapeHtml([ev.time, getLocalizedField(ev.location)].filter(Boolean).join(' • '))}</div>
+              </div>
+              <button type="button" onclick="toggleJoinEvent('${safeId}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 shrink-0">
+                Bekor qilish
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    async function saveCabinetProfileUpdate(e) {
+      e.preventDefault();
+      if (!supabaseClient || !currentUserProfile) return;
+      const fullName = document.getElementById('cab-edit-fullname').value.trim();
+      const phone = document.getElementById('cab-edit-phone').value.trim();
+      const className = currentUserProfile.role === 'member'
+        ? (document.getElementById('cab-edit-class')?.value || '')
+        : '';
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('profiles')
+          .update({ full_name: fullName, phone, class_name: className })
+          .eq('id', currentUserProfile.id)
+          .select('*')
+          .single();
+        if (!error && data) {
+          currentUserProfile = data;
+          renderCabinetView();
+          showToast('Ma’lumotlaringiz yangilandi!', '✅');
+        }
+      } catch (err) {
+        showToast('Saqlashda xatolik', '⚠️');
+      }
+    }
+
+    // ---------- VISITOR TRACKING & ADMIN TAB 5 ANALYTICS ----------
+    function getOrCreateVisitorHash() {
+      let vid = safeGetItem(STORAGE_VISITOR_ID_KEY, '');
+      if (!vid) {
+        vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        safeSetItem(STORAGE_VISITOR_ID_KEY, vid);
+      }
+      return vid;
+    }
+
+    async function recordSiteVisitOncePerSession() {
+      if (!supabaseClient) return;
+      try {
+        if (sessionStorage.getItem('eco_visit_logged') === '1') return;
+        sessionStorage.setItem('eco_visit_logged', '1');
+      } catch (e) {
+        // ignore sessionStorage restrictions
+      }
+      try {
+        const deviceType = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+        await supabaseClient.from('site_visits').insert({
+          visitor_hash: getOrCreateVisitorHash(),
+          device_type: deviceType,
+          page: currentPage || 'about',
+          user_id: currentUserProfile ? currentUserProfile.id : null
+        });
+      } catch (e) {
+        // ignore if SQL migration not run yet
+      }
+    }
+
+    function loadSupabaseConfigIntoAdminForm() {
+      const urlEl = document.getElementById('sb-url-input');
+      const keyEl = document.getElementById('sb-key-input');
+      const statusEl = document.getElementById('sb-conn-status');
+      if (urlEl) urlEl.value = publicSupabaseConfig.url || '';
+      if (keyEl) keyEl.value = publicSupabaseConfig.anonKey || '';
+      if (statusEl) {
+        statusEl.textContent = supabaseClient ? '✅ Supabase ulangan' : '⚠️ Hali ulanmagan';
+      }
+    }
+
+    async function saveSupabaseConfigFromAdmin() {
+      const url = document.getElementById('sb-url-input').value.trim();
+      const anonKey = document.getElementById('sb-key-input').value.trim();
+      const statusEl = document.getElementById('sb-conn-status');
+
+      if (!url || !anonKey) {
+        statusEl.textContent = '❌ Project URL va Anon Key ikkalasini ham kiriting.';
+        return;
+      }
+
+      publicSupabaseConfig = { url, anonKey };
+      safeSetItem(STORAGE_SB_KEY, JSON.stringify(publicSupabaseConfig));
+      saveLocalData();
+
+      await initSupabaseSystem();
+      await refreshAdminAnalytics();
+      statusEl.textContent = supabaseClient
+        ? '✅ Ulandi! Barcha qurilmalarda ishlashi uchun yuqoridagi “GitHub’ga saqlash” tugmasini bosing.'
+        : '❌ Ulanishda xatolik: URL yoki Key’ni tekshiring.';
+      showToast('Supabase sozlamalari saqlandi!', '🗄️');
+    }
+
+    async function refreshAdminAnalytics() {
+      if (!isAdminUnlocked) return;
+      const tbody = document.getElementById('adm-users-tbody');
+      if (!supabaseClient) {
+        if (tbody) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-eco-muted">Supabase ulanmagan. Yuqoridagi katakka Project URL va Anon Key kiriting.</td></tr>`;
+        }
+        return;
+      }
+
+      try {
+        const [{ data: visits }, { data: profiles }] = await Promise.all([
+          supabaseClient.from('site_visits').select('visitor_hash, device_type, visited_date, created_at'),
+          supabaseClient.from('profiles').select('*').order('created_at', { ascending: false })
+        ]);
+
+        if (Array.isArray(visits)) {
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const todayCount = visits.filter((v) => String(v.visited_date || v.created_at || '').startsWith(todayStr)).length;
+          const uniqueCount = new Set(visits.map((v) => v.visitor_hash)).size;
+          document.getElementById('adm-kpi-visits').textContent = visits.length.toLocaleString('en-US');
+          document.getElementById('adm-kpi-visits-sub').textContent = `Bugun: ${todayCount} • Unikal qurilmalar: ${uniqueCount}`;
+        }
+
+        if (Array.isArray(profiles)) {
+          adminLoadedProfiles = profiles;
+          const members = profiles.filter((p) => p.role === 'member').length;
+          const observers = profiles.length - members;
+          document.getElementById('adm-kpi-users-total').textContent = String(profiles.length);
+          document.getElementById('adm-kpi-members').textContent = String(members);
+          document.getElementById('adm-kpi-observers').textContent = String(observers);
+          renderAdminUsersTable();
+        }
+      } catch (e) {
+        if (tbody) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-red-600">Jadvallar topilmadi. Avval Supabase SQL Editor’da <code>supabase_setup.sql</code> ni ishga tushiring.</td></tr>`;
+        }
+      }
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = document.getElementById('adm-users-tbody');
+      if (!tbody) return;
+      const roleFilter = document.getElementById('adm-user-role-filter')?.value || 'all';
+      const q = (document.getElementById('adm-user-search')?.value || '').trim().toLowerCase();
+
+      const filtered = adminLoadedProfiles.filter((p) => {
+        const matchRole =
+          roleFilter === 'all' ||
+          (roleFilter === 'member' && p.role === 'member') ||
+          (roleFilter === 'observer' && p.role !== 'member');
+        const matchQ =
+          !q ||
+          (p.full_name || '').toLowerCase().includes(q) ||
+          (p.username || '').toLowerCase().includes(q) ||
+          (p.phone || '').toLowerCase().includes(q) ||
+          (p.email || '').toLowerCase().includes(q);
+        return matchRole && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-eco-muted">Foydalanuvchilar topilmadi.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p) => {
+        const meta = getRoleDisplayMeta(p.role, p.age);
+        const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('uz-UZ') : '—';
+        return `
+          <tr class="hover:bg-eco-moss/40 transition-colors">
+            <td class="py-3 pr-3">
+              <div class="font-bold text-eco-ink">${escapeHtml(p.full_name)}</div>
+              <div class="text-[11px] font-semibold text-eco-emerald">@${escapeHtml(p.username)}</div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${meta.pillCls}">
+                ${escapeHtml(meta.short)} • ${escapeHtml(p.age)} yosh
+              </span>
+            </td>
+            <td class="py-3 px-3 font-semibold text-eco-deep">
+              ${p.role === 'member' ? `${escapeHtml(p.class_name || '—')} • ⭐ ${escapeHtml(p.eco_points || 10)}` : '<span class="text-eco-muted">Kuzatuvchi</span>'}
+            </td>
+            <td class="py-3 px-3">
+              <div class="font-semibold text-eco-ink">${escapeHtml(p.phone || '—')}</div>
+              <div class="text-[11px] text-eco-muted">${escapeHtml(p.email)}</div>
+            </td>
+            <td class="py-3 pl-3 text-eco-muted">${escapeHtml(dateStr)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function initSupabaseSystem() {
+      if (!window.supabase || !publicSupabaseConfig.url || !publicSupabaseConfig.anonKey) {
+        supabaseClient = null;
+        updateAuthHeaderUI();
+        return;
+      }
+
+      try {
+        supabaseClient = window.supabase.createClient(publicSupabaseConfig.url, publicSupabaseConfig.anonKey);
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        if (sessionData && sessionData.session && sessionData.session.user) {
+          await loadOrEnsureUserProfile(sessionData.session.user);
+        } else {
+          await syncUserEventParticipations();
+          updateAuthHeaderUI();
+        }
+
+        supabaseClient.auth.onAuthStateChange(async (event, session) => {
+          if (event === 'SIGNED_IN' && session && session.user && !currentUserProfile) {
+            await loadOrEnsureUserProfile(session.user);
+          } else if (event === 'SIGNED_OUT') {
+            currentUserProfile = null;
+            updateAuthHeaderUI();
+            renderCabinetView();
+          }
+        });
+
+        await recordSiteVisitOncePerSession();
+      } catch (e) {
+        supabaseClient = null;
+      }
+    }
+
     // ---------- INITIALIZE ----------
     window.addEventListener('hashchange', () => {
       const hashPage = window.location.hash.replace('#', '');
@@ -3753,15 +4989,25 @@
     });
 
     window.addEventListener('load', async () => {
+      const rawInitialHash = window.location.hash.replace('#', '');
+      const isEmailAuthCallback = rawInitialHash.includes('access_token=') || rawInitialHash.includes('type=signup');
       await loadInitialData();
+      await initSupabaseSystem();
       await notifyNewEventsIfAny(eventsData);
       setLanguage('uz');
       updateHeroKPIs();
-      const initialHash = window.location.hash.replace('#', '');
-      navigateTo(validPages.includes(initialHash) ? initialHash : 'about', false);
+      const targetStartPage = isEmailAuthCallback
+        ? 'cabinet'
+        : (validPages.includes(rawInitialHash) ? rawInitialHash : 'about');
+      navigateTo(targetStartPage, isEmailAuthCallback);
+      if (isEmailAuthCallback && currentUserProfile) {
+        showToast('Email tasdiqlandi! Shaxsiy kabinetingiz tayyor.', '🎉');
+      }
       runSplashAnimation();
       await initPwaAndServiceWorker();
     });
   </script>
+  <!-- Vercel Web Analytics (automatically active when enabled in Vercel Dashboard) -->
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
