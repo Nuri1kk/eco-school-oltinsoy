@@ -1,0 +1,41 @@
+{
+  "name": "ECO school OLTINSOY",
+  "short_name": "ECO Oltinsoy",
+  "description": "ECO school OLTINSOY — Eko-loyihalar, darslar rejasi, fotolavhalar va sinflar reytingi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#123D1B",
+  "theme_color": "#164A20",
+  "lang": "uz",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Loyihalar va Tadbirlar",
+      "short_name": "Tadbirlar",
+      "url": "./index.html#events",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Sinflar natijalari",
+      "short_name": "Sinflar",
+      "url": "./index.html#classes",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

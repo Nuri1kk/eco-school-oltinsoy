@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ECO school OLTINSOY</title>
 
+  <!-- PWA App Manifest & Mobile App Meta -->
+  <meta name="theme-color" content="#164A20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ECO Oltinsoy" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -271,8 +280,25 @@
         </button>
       </nav>
 
-      <!-- Right Controls: Language Switcher & Mobile Menu -->
-      <div class="flex items-center gap-2">
+      <!-- Right Controls: Install App, Notifications, Language Switcher & Mobile Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Install Web App Button -->
+        <button type="button" id="header-install-btn" onclick="handleInstallAppClick()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-extrabold shadow-eco-sm transition-colors" title="Ilovani yuklab olish">
+          <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span id="header-install-label" data-i18n="btn_install_short">Ilova</span>
+        </button>
+
+        <!-- Notifications Bell Button -->
+        <button type="button" id="header-notif-btn" onclick="openPwaModal()" class="relative p-2 rounded-xl bg-eco-moss hover:bg-eco-border/70 border border-eco-border text-eco-deep transition-colors" aria-label="Notifications" title="Bildirishnomalar va Ilova">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span id="notif-active-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-eco-emerald ring-2 ring-eco-canvas"></span>
+          <span id="notif-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow-sm">0</span>
+        </button>
+
         <div class="inline-flex items-center p-1 rounded-xl bg-eco-moss border border-eco-border">
           <button type="button" id="lang-btn-uz" onclick="setLanguage('uz')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm">
             UZ
@@ -304,6 +330,14 @@
       <button type="button" data-nav="footages" onclick="navigateTo('footages'); toggleMobileMenu(false);" data-i18n="nav_footages" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
         Fotolavhalar
       </button>
+      <div class="pt-1.5 border-t border-eco-border flex gap-2">
+        <button type="button" onclick="toggleMobileMenu(false); handleInstallAppClick();" class="flex-1 px-3.5 py-2.5 rounded-xl bg-eco-deep text-white text-xs font-extrabold text-center">
+          📲 <span data-i18n="btn_install_app">Ilovani yuklab olish</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu(false); openPwaModal();" class="px-3.5 py-2.5 rounded-xl bg-eco-moss border border-eco-border text-eco-deep text-xs font-extrabold">
+          🔔
+        </button>
+      </div>
     </div>
   </header>
 
@@ -399,7 +433,14 @@
               <div data-i18n="about_quote" class="text-sm font-semibold text-eco-deep italic">
                 “Katta o‘zgarishlar o‘zimiz o‘qiydigan maktab hovlisini toza va ko‘kalamzor saqlashdan boshlanadi.”
               </div>
-              <div class="mt-2 text-xs font-bold text-eco-muted">— ECO school OLTINSOY jamoasi</div>
+              <div class="mt-3 pt-3 border-t border-eco-border/80 space-y-1">
+                <div class="text-xs font-extrabold text-eco-deep tracking-wide">
+                  Founder: <span class="text-eco-emerald">NURISLOM JO'RAYEV</span>
+                </div>
+                <div class="text-xs font-semibold text-eco-muted">
+                  Contact us: <a href="mailto:njorayev910@gmail.com" class="text-eco-deep underline hover:text-eco-emerald">njorayev910@gmail.com</a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -504,9 +545,35 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Left Column: Projects, Planned Eco-Lessons & Events (Read-only for visitors) -->
         <div class="lg:col-span-6 space-y-5">
-          <h2 data-i18n="upcoming_heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
-            Loyihalar, Eko-darslar va Tadbirlar
-          </h2>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 data-i18n="upcoming_heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
+              Loyihalar, Eko-darslar va Tadbirlar
+            </h2>
+          </div>
+
+          <!-- App Install & New Event Notification Prompt Card -->
+          <div id="pwa-events-banner" class="hidden rounded-2xl p-4 bg-gradient-to-r from-eco-deep to-eco-emerald text-white shadow-eco-sm border border-eco-leaf/40">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="font-display font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                  <span>🔔</span>
+                  <span data-i18n="pwa_banner_title">Yangi tadbir va loyihalardan xabardor bo‘ling!</span>
+                </div>
+                <p data-i18n="pwa_banner_desc" class="text-[11px] sm:text-xs text-emerald-100/90 leading-relaxed">
+                  Saytni ilova sifatida o‘rnating va bildirishnomalarni yoqing — yangi e’lon qo‘shilganda sizga xabar boradi.
+                </p>
+              </div>
+              <button type="button" onclick="dismissPwaBanner()" class="text-emerald-200 hover:text-white text-xs font-bold px-1.5 py-0.5" aria-label="Close">✕</button>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" id="banner-install-btn" onclick="handleInstallAppClick()" class="px-3 py-1.5 rounded-xl bg-eco-leaf hover:bg-emerald-300 text-eco-deep text-xs font-extrabold transition-colors">
+                📲 <span data-i18n="btn_install_app">Ilovani yuklab olish</span>
+              </button>
+              <button type="button" id="banner-notif-btn" onclick="enableBrowserNotifications()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-colors">
+                🔔 <span data-i18n="btn_enable_notif">Bildirishnomani yoqish</span>
+              </button>
+            </div>
+          </div>
 
           <!-- Category Filter Tabs -->
           <div id="event-category-tabs" class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-eco-moss border border-eco-border">
@@ -1089,6 +1156,62 @@
     </div>
   </div>
 
+  <!-- ==================== APP INSTALL & NOTIFICATIONS MODAL ==================== -->
+  <div id="pwa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-eco-ink/75 backdrop-blur-sm" onclick="if(event.target===this) closePwaModal()">
+    <div class="bg-eco-card rounded-3xl max-w-md w-full p-6 sm:p-7 border border-eco-border shadow-eco-lg relative space-y-5">
+      <button type="button" onclick="closePwaModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 pr-8">
+        <img src="./icon-192.png" alt="ECO Oltinsoy" class="w-12 h-12 rounded-2xl shadow-eco-sm border border-eco-border" onerror="this.style.display='none'" />
+        <div>
+          <h3 data-i18n="pwa_modal_title" class="font-display font-extrabold text-lg sm:text-xl text-eco-ink">
+            Ilova va Bildirishnomalar
+          </h3>
+          <p data-i18n="pwa_modal_sub" class="text-xs text-eco-muted">
+            Yangi tadbir, loyiha va eko-darslardan birinchi bo‘lib xabar toping.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1. Install App Card -->
+      <div class="p-4 rounded-2xl bg-eco-canvas border border-eco-border space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-display font-bold text-sm text-eco-deep">📲 <span data-i18n="pwa_app_heading">Mobil va kompyuter ilovasi</span></div>
+          <span id="pwa-install-status-pill" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-eco-moss text-eco-deep border border-eco-border">Brauzer orqali</span>
+        </div>
+        <p id="pwa-install-hint" class="text-xs text-eco-muted leading-relaxed">
+          Saytni telefon yoki kompyuteringizga ilova sifatida o‘rnatib oling — tez ochiladi va xabarnomalar kelib turadi.
+        </p>
+        <button type="button" id="modal-install-btn" onclick="triggerNativeInstallPrompt()" class="btn-shimmer w-full py-2.5 px-4 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm">
+          📲 <span data-i18n="btn_install_app">Ilovani yuklab olish</span>
+        </button>
+        <div id="pwa-manual-guide" class="hidden text-[11px] text-eco-ink bg-eco-moss/80 rounded-xl p-3 border border-eco-border space-y-1.5 leading-relaxed">
+          <div><strong>📱 Android / Chrome / Edge:</strong> Brauzer yuqori burchagidagi <b>⋮</b> menyuni bosing va <b>“Ilovani o‘rnatish” (Install app / Add to Home screen)</b> bandini tanlang.</div>
+          <div><strong>🍏 iPhone (Safari):</strong> Pastdagi <b>Ulashish (Share ⬆️)</b> tugmasini bosing va <b>“Asosiy ekranga” (Add to Home Screen)</b> ni tanlang.</div>
+        </div>
+      </div>
+
+      <!-- 2. Browser Notifications Card -->
+      <div class="p-4 rounded-2xl bg-eco-canvas border border-eco-border space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-display font-bold text-sm text-eco-deep">🔔 <span data-i18n="pwa_notif_heading">Yangi tadbirlar xabarnomasi</span></div>
+          <span id="pwa-notif-status-pill" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">O‘chiq</span>
+        </div>
+        <p id="pwa-notif-hint" class="text-xs text-eco-muted leading-relaxed">
+          Admin yangi loyiha, eko-dars yoki tadbir qo‘shganda qurilmangizga avtomatik bildirishnoma yuboriladi.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="modal-notif-btn" onclick="enableBrowserNotifications()" class="btn-shimmer flex-1 py-2.5 px-4 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white font-bold text-xs sm:text-sm">
+            🔔 <span data-i18n="btn_enable_notif">Bildirishnomani yoqish</span>
+          </button>
+          <button type="button" id="modal-test-notif-btn" onclick="sendTestEcoNotification()" class="hidden py-2.5 px-3.5 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep border border-eco-border font-bold text-xs">
+            Sinov xabari
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="eco-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-eco-deep text-white text-xs sm:text-sm font-semibold shadow-eco-lg border border-eco-leaf/40 flex items-center gap-2.5">
     <span id="eco-toast-icon">✅</span>
@@ -1097,18 +1220,32 @@
 
   <!-- ==================== COMPACT FOREST GREEN FOOTER ==================== -->
   <footer class="bg-eco-deep text-white border-t border-eco-emerald/40 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left select-none" onclick="handleSecretAdminTap()">
-        <div class="font-display font-extrabold text-base tracking-tight">
-          ECO <span class="text-emerald-300">school</span> OLTINSOY
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="text-center md:text-left">
+        <div class="select-none cursor-pointer inline-block" onclick="handleSecretAdminTap()">
+          <div class="font-display font-extrabold text-base sm:text-lg tracking-tight">
+            ECO <span class="text-emerald-300">school</span> OLTINSOY
+          </div>
+          <div data-i18n="footer_copy" class="text-xs text-emerald-100/75 mt-0.5">
+            © 2026 ECO school OLTINSOY — Yashil maktab tashabbusi.
+          </div>
         </div>
-        <div data-i18n="footer_copy" class="text-xs text-emerald-100/75 mt-0.5">
-          © 2026 ECO school OLTINSOY — Yashil maktab tashabbusi.
+        <div class="mt-3 pt-2.5 border-t border-white/15 space-y-0.5 text-xs sm:text-sm">
+          <div class="font-display font-bold text-white tracking-wide">
+            Founder: <span class="text-emerald-300">NURISLOM JO'RAYEV</span>
+          </div>
+          <div class="text-emerald-100/90 font-medium">
+            Contact us: <a href="mailto:njorayev910@gmail.com" class="text-white font-semibold underline decoration-emerald-300/70 hover:text-emerald-300 transition-colors">njorayev910@gmail.com</a>
+          </div>
         </div>
       </div>
 
-      <!-- Replay Intro Button -->
-      <div class="flex items-center gap-2.5">
+      <!-- Footer Quick Actions: Install App, Notifications & Replay Intro -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" onclick="openPwaModal()" class="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-eco-leaf hover:bg-emerald-400 text-eco-deep text-xs font-extrabold shadow-sm">
+          <span>📲</span>
+          <span data-i18n="btn_app_notif">Ilova va Xabarnoma</span>
+        </button>
         <button type="button" onclick="replaySplash()" class="btn-shimmer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white">
           <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
@@ -1162,6 +1299,12 @@
     const STORAGE_DATA_KEY = 'eco_oltinsay_data_v1';
     const STORAGE_RSVP_KEY = 'eco_oltinsay_rsvp_v1';
     const STORAGE_GH_KEY = 'eco_oltinsay_gh_v1';
+    const STORAGE_SEEN_EVENTS_KEY = 'eco_oltinsay_seen_events_v1';
+    const STORAGE_BANNER_DISMISSED_KEY = 'eco_oltinsay_pwa_banner_hide_v1';
+
+    let deferredInstallPrompt = null;
+    let swRegistration = null;
+    let unreadNewEventsCount = 0;
 
     let joinedEvents = new Set();
     try {
@@ -1252,6 +1395,16 @@
         photo_tag: "Foto",
         video_tag: "Video",
         replay_intro: "Kirishni qayta ko‘rish",
+        btn_install_short: "Ilova",
+        btn_install_app: "Ilovani yuklab olish",
+        btn_enable_notif: "Bildirishnomani yoqish",
+        btn_app_notif: "Ilova va Xabarnoma",
+        pwa_banner_title: "Yangi tadbir va loyihalardan xabardor bo‘ling!",
+        pwa_banner_desc: "Saytni ilova sifatida o‘rnating va bildirishnomalarni yoqing — yangi e’lon qo‘shilganda sizga xabar boradi.",
+        pwa_modal_title: "Ilova va Bildirishnomalar",
+        pwa_modal_sub: "Yangi tadbir, loyiha va eko-darslardan birinchi bo‘lib xabar toping.",
+        pwa_app_heading: "Mobil va kompyuter ilovasi",
+        pwa_notif_heading: "Yangi tadbirlar xabarnomasi",
         footer_copy: "© 2026 ECO school OLTINSOY — Yashil maktab tashabbusi.",
         admin_tag: "Administrator Paneli",
         admin_title: "Sayt ma’lumotlarini boshqarish",
@@ -1370,6 +1523,16 @@
         photo_tag: "Photo",
         video_tag: "Video",
         replay_intro: "Replay Intro",
+        btn_install_short: "App",
+        btn_install_app: "Install App",
+        btn_enable_notif: "Enable Notifications",
+        btn_app_notif: "App & Alerts",
+        pwa_banner_title: "Stay notified about new projects & events!",
+        pwa_banner_desc: "Install our web app and turn on notifications to receive instant alerts whenever a new event or eco-lesson is added.",
+        pwa_modal_title: "App & Notifications",
+        pwa_modal_sub: "Get notified as soon as new projects, eco-lessons, or events are posted.",
+        pwa_app_heading: "Installable Web App",
+        pwa_notif_heading: "New Event Alerts",
         footer_copy: "© 2026 ECO school OLTINSOY — Green School Initiative.",
         admin_tag: "Administrator Panel",
         admin_title: "Manage Website Data",
@@ -1720,6 +1883,7 @@
       }
 
       updateSyncBadge(dataSyncState);
+      if (typeof updatePwaAndNotifUI === 'function') updatePwaAndNotifUI();
       refreshAllViews();
     }
 
@@ -1818,6 +1982,11 @@
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       attachInteractiveCardEffects();
+
+      if (target === 'events' && unreadNewEventsCount > 0) {
+        unreadNewEventsCount = 0;
+        if (typeof updatePwaAndNotifUI === 'function') updatePwaAndNotifUI();
+      }
 
       if (target === 'admin' && !isAdminUnlocked) {
         setTimeout(() => {
@@ -2387,12 +2556,19 @@
         showToast(currentLang === 'uz' ? 'Ma’lumot yangilandi!' : 'Updated successfully!', '✅');
       } else {
         eventsData.unshift(itemPayload);
+        markEventIdsAsSeen([itemPayload.id]);
         if (currentEventCategory !== 'all' && currentEventCategory !== category) {
           currentEventCategory = 'all';
           filterEventsCategory('all');
         }
         const icon = category === 'project' ? '🌍' : category === 'lesson' ? '📚' : '🌿';
         showToast(currentLang === 'uz' ? 'Muvaffaqiyatli qo‘shildi!' : 'Added successfully!', icon);
+        const catMeta = getCategoryMeta(category);
+        showNativeEcoNotification(
+          `${catMeta.icon} ${catMeta.label}: ${titleUz}`,
+          descUz || (currentLang === 'uz' ? 'ECO school OLTINSOY saytiga yangi e’lon qo‘shildi!' : 'New item posted on ECO school OLTINSOY!'),
+          'eco-ev-' + itemPayload.id
+        );
       }
 
       closeEventFormModal();
@@ -3179,6 +3355,395 @@
       showToast('Boshlang‘ich ma’lumotlar tiklandi', '↺');
     }
 
+    // ---------- PWA INSTALL & NEW EVENT NOTIFICATIONS ----------
+    function isRunningStandalone() {
+      return (
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function getSeenEventIds() {
+      try {
+        const raw = safeGetItem(STORAGE_SEEN_EVENTS_KEY, null);
+        if (!raw) return null;
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.map(String) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function syncSeenIdsToServiceWorker(ids) {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        try {
+          navigator.serviceWorker.controller.postMessage({
+            type: 'SYNC_SEEN_EVENTS',
+            ids: Array.from(new Set(ids.map(String)))
+          });
+        } catch (e) {
+          // ignore
+        }
+      }
+    }
+
+    function markEventIdsAsSeen(ids) {
+      const existing = getSeenEventIds() || [];
+      const merged = Array.from(new Set([...existing, ...ids.map(String).filter(Boolean)]));
+      safeSetItem(STORAGE_SEEN_EVENTS_KEY, JSON.stringify(merged));
+      syncSeenIdsToServiceWorker(merged);
+    }
+
+    function updatePwaAndNotifUI() {
+      const installed = isRunningStandalone();
+      const notifSupported = 'Notification' in window;
+      const perm = notifSupported ? Notification.permission : 'unsupported';
+
+      const headerInstallBtn = document.getElementById('header-install-btn');
+      const headerInstallLbl = document.getElementById('header-install-label');
+      if (headerInstallBtn && headerInstallLbl) {
+        if (installed) {
+          headerInstallBtn.classList.add('hidden');
+          headerInstallBtn.classList.remove('sm:inline-flex');
+        } else {
+          headerInstallBtn.classList.remove('hidden');
+          headerInstallBtn.classList.add('sm:inline-flex');
+        }
+      }
+
+      const activeDot = document.getElementById('notif-active-dot');
+      const unreadBadge = document.getElementById('notif-unread-badge');
+      if (unreadBadge && activeDot) {
+        if (unreadNewEventsCount > 0) {
+          unreadBadge.textContent = unreadNewEventsCount > 9 ? '9+' : String(unreadNewEventsCount);
+          unreadBadge.classList.remove('hidden');
+          activeDot.classList.add('hidden');
+        } else {
+          unreadBadge.classList.add('hidden');
+          activeDot.classList.toggle('hidden', perm !== 'granted');
+        }
+      }
+
+      // Events page banner visibility
+      const banner = document.getElementById('pwa-events-banner');
+      const bannerInstallBtn = document.getElementById('banner-install-btn');
+      const bannerNotifBtn = document.getElementById('banner-notif-btn');
+      const dismissed = safeGetItem(STORAGE_BANNER_DISMISSED_KEY, '0') === '1';
+      if (banner) {
+        const needsInstall = !installed;
+        const needsNotif = notifSupported && perm !== 'granted';
+        if (!dismissed && (needsInstall || needsNotif)) {
+          banner.classList.remove('hidden');
+          if (bannerInstallBtn) bannerInstallBtn.classList.toggle('hidden', !needsInstall);
+          if (bannerNotifBtn) bannerNotifBtn.classList.toggle('hidden', !needsNotif);
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      // Modal status pills & buttons
+      const installPill = document.getElementById('pwa-install-status-pill');
+      const modalInstallBtn = document.getElementById('modal-install-btn');
+      if (installPill && modalInstallBtn) {
+        if (installed) {
+          installPill.textContent = currentLang === 'uz' ? '✓ O‘rnatilgan' : '✓ Installed';
+          installPill.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+          modalInstallBtn.classList.add('hidden');
+        } else {
+          installPill.textContent = deferredInstallPrompt
+            ? (currentLang === 'uz' ? 'Tayyor' : 'Ready')
+            : (currentLang === 'uz' ? 'Brauzer orqali' : 'Via Browser');
+          installPill.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-eco-moss text-eco-deep border border-eco-border';
+          modalInstallBtn.classList.remove('hidden');
+        }
+      }
+
+      const notifPill = document.getElementById('pwa-notif-status-pill');
+      const modalNotifBtn = document.getElementById('modal-notif-btn');
+      const modalTestBtn = document.getElementById('modal-test-notif-btn');
+      const notifHint = document.getElementById('pwa-notif-hint');
+      if (notifPill && modalNotifBtn && modalTestBtn) {
+        if (!notifSupported) {
+          notifPill.textContent = currentLang === 'uz' ? 'Qo‘llanmaydi' : 'Unsupported';
+          notifPill.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300';
+          modalNotifBtn.classList.add('hidden');
+          modalTestBtn.classList.add('hidden');
+        } else if (perm === 'granted') {
+          notifPill.textContent = currentLang === 'uz' ? '✓ Yoqilgan' : '✓ Active';
+          notifPill.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+          modalNotifBtn.classList.add('hidden');
+          modalTestBtn.classList.remove('hidden');
+          if (notifHint) {
+            notifHint.textContent = currentLang === 'uz'
+              ? 'Bildirishnomalar faol! Yangi loyiha, eko-dars yoki tadbir qo‘shilishi bilan sizga xabar keladi.'
+              : 'Notifications are active! You will receive alerts whenever new events or lessons are added.';
+          }
+        } else if (perm === 'denied') {
+          notifPill.textContent = currentLang === 'uz' ? 'Bloklangan' : 'Blocked';
+          notifPill.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200';
+          modalNotifBtn.classList.add('hidden');
+          modalTestBtn.classList.add('hidden');
+          if (notifHint) {
+            notifHint.textContent = currentLang === 'uz'
+              ? 'Brauzer manzil qatoridagi qulf 🔒 belgisini bosib, Bildirishnomalar (Notifications) ga ruxsat bering.'
+              : 'Click the lock 🔒 icon in your browser address bar and allow Notifications for this site.';
+          }
+        } else {
+          notifPill.textContent = currentLang === 'uz' ? 'Yoqilmagan' : 'Off';
+          notifPill.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+          modalNotifBtn.classList.remove('hidden');
+          modalTestBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function dismissPwaBanner() {
+      safeSetItem(STORAGE_BANNER_DISMISSED_KEY, '1');
+      updatePwaAndNotifUI();
+    }
+
+    function openPwaModal() {
+      unreadNewEventsCount = 0;
+      updatePwaAndNotifUI();
+      const modal = document.getElementById('pwa-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closePwaModal() {
+      const modal = document.getElementById('pwa-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function handleInstallAppClick() {
+      if (deferredInstallPrompt) {
+        await triggerNativeInstallPrompt();
+      } else {
+        openPwaModal();
+        const guide = document.getElementById('pwa-manual-guide');
+        if (guide && !isRunningStandalone()) guide.classList.remove('hidden');
+      }
+    }
+
+    async function triggerNativeInstallPrompt() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          showToast(currentLang === 'uz' ? 'Ilova o‘rnatilmoqda!' : 'Installing app!', '📲');
+        }
+        updatePwaAndNotifUI();
+      } else {
+        const guide = document.getElementById('pwa-manual-guide');
+        if (guide) guide.classList.toggle('hidden');
+      }
+    }
+
+    async function showNativeEcoNotification(title, body, tag = 'eco-alert') {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        if (swRegistration && swRegistration.showNotification) {
+          await swRegistration.showNotification(title, {
+            body,
+            icon: './icon-192.png',
+            badge: './icon-192.png',
+            tag,
+            vibrate: [180, 80, 180],
+            data: { url: './index.html#events' }
+          });
+          return;
+        }
+      } catch (e) {
+        // Fallback to window Notification
+      }
+      try {
+        const n = new Notification(title, { body, icon: './icon-192.png', tag });
+        n.onclick = () => {
+          window.focus();
+          navigateTo('events');
+          n.close();
+        };
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    async function enableBrowserNotifications() {
+      if (!('Notification' in window)) {
+        showToast(currentLang === 'uz' ? 'Brauzeringiz xabarnomalarni qo‘llamaydi' : 'Notifications not supported', '⚠️');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updatePwaAndNotifUI();
+        if (perm === 'granted') {
+          markEventIdsAsSeen(eventsData.map((e) => e.id));
+          registerPeriodicEventSync();
+          await showNativeEcoNotification(
+            '🌿 ECO school OLTINSOY',
+            currentLang === 'uz'
+              ? 'Bildirishnomalar yoqildi! Yangi loyiha, eko-dars va tadbirlar qo‘shilganda xabar olasiz.'
+              : 'Notifications enabled! You will be alerted whenever a new project, lesson, or event is added.',
+            'eco-welcome'
+          );
+          showToast(currentLang === 'uz' ? 'Bildirishnomalar yoqildi!' : 'Notifications enabled!', '🔔');
+        } else {
+          openPwaModal();
+        }
+      } catch (e) {
+        showToast(currentLang === 'uz' ? 'Ruxsat olishda xatolik' : 'Permission error', '⚠️');
+      }
+    }
+
+    async function sendTestEcoNotification() {
+      await showNativeEcoNotification(
+        currentLang === 'uz' ? '🔔 Yangi e’lon — ECO school OLTINSOY' : '🔔 New Update — ECO school OLTINSOY',
+        currentLang === 'uz'
+          ? 'Xabarnoma tizimi ishlamoqda! Yangi tadbir yoki loyiha qo‘shilganda xuddi shunday xabar keladi.'
+          : 'Notifications are working! You will receive alerts like this whenever a new event is posted.',
+        'eco-test-' + Date.now()
+      );
+      showToast(currentLang === 'uz' ? 'Sinov xabari yuborildi!' : 'Test notification sent!', '✅');
+    }
+
+    async function notifyNewEventsIfAny(incomingEvents) {
+      if (!Array.isArray(incomingEvents) || incomingEvents.length === 0) return;
+      const previousSeen = getSeenEventIds();
+      const incomingIds = incomingEvents.map((e) => String(e.id)).filter(Boolean);
+
+      // First visit ever: store baseline silently without spamming initial mock items
+      if (!previousSeen) {
+        markEventIdsAsSeen(incomingIds);
+        return;
+      }
+
+      const prevSet = new Set(previousSeen);
+      const brandNew = incomingEvents.filter((ev) => ev && ev.id && !prevSet.has(String(ev.id)));
+      if (brandNew.length === 0) return;
+
+      markEventIdsAsSeen(incomingIds);
+      unreadNewEventsCount += brandNew.length;
+      updatePwaAndNotifUI();
+
+      const first = normalizeEventItem(brandNew[0]);
+      const catMeta = getCategoryMeta(first.category);
+      const titleText = getLocalizedField(first.title);
+      const descText = getLocalizedField(first.desc) || (currentLang === 'uz' ? 'Batafsil ko‘rish uchun bosing.' : 'Tap to view details.');
+
+      showToast(
+        currentLang === 'uz'
+          ? `${catMeta.icon} Yangi qo‘shildi: ${titleText}`
+          : `${catMeta.icon} Newly added: ${titleText}`,
+        '🔔'
+      );
+
+      for (const rawEv of brandNew.slice(0, 3)) {
+        const ev = normalizeEventItem(rawEv);
+        const cm = getCategoryMeta(ev.category);
+        await showNativeEcoNotification(
+          `${cm.icon} ${cm.label}: ${getLocalizedField(ev.title)}`,
+          getLocalizedField(ev.desc) || (currentLang === 'uz' ? 'ECO school OLTINSOY saytida yangi e’lon!' : 'New update on ECO school OLTINSOY!'),
+          'eco-ev-' + ev.id
+        );
+      }
+    }
+
+    async function pollRemoteDataForNewEvents() {
+      if (isAdminUnlocked) return;
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const parsed = await res.json();
+        if (!parsed || !Array.isArray(parsed.events)) return;
+
+        await notifyNewEventsIfAny(parsed.events);
+
+        // Live-refresh visitor view if no unsaved local admin draft exists
+        if (!safeGetItem(STORAGE_DATA_KEY, null)) {
+          const oldIds = eventsData.map((e) => e.id).join(',');
+          const newIds = parsed.events.map((e) => e.id).join(',');
+          if (Array.isArray(parsed.classes)) classesData = parsed.classes;
+          eventsData = parsed.events;
+          if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+          if (oldIds !== newIds) {
+            refreshAllViews();
+          }
+        }
+      } catch (e) {
+        // Offline or data.json not yet created on server
+      }
+    }
+
+    async function registerPeriodicEventSync() {
+      if (!swRegistration) return;
+      try {
+        if ('periodicSync' in swRegistration) {
+          const status = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => null);
+          if (!status || status.state === 'granted') {
+            await swRegistration.periodicSync.register('eco-check-new-events', {
+              minInterval: 15 * 60 * 1000
+            });
+          }
+        }
+      } catch (e) {
+        // Periodic background sync optional enhancement
+      }
+    }
+
+    async function initPwaAndServiceWorker() {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updatePwaAndNotifUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updatePwaAndNotifUI();
+        showToast(currentLang === 'uz' ? 'ECO school OLTINSOY ilovasi o‘rnatildi!' : 'App installed successfully!', '🌿');
+        if ('Notification' in window && Notification.permission === 'default') {
+          setTimeout(() => openPwaModal(), 900);
+        }
+      });
+
+      const isSecureOrigin =
+        window.location.protocol === 'https:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      if ('serviceWorker' in navigator && isSecureOrigin) {
+        try {
+          swRegistration = await navigator.serviceWorker.register('./sw.js');
+          navigator.serviceWorker.addEventListener('message', (event) => {
+            if (event.data && event.data.type === 'NAVIGATE_TO_EVENTS') {
+              unreadNewEventsCount = 0;
+              updatePwaAndNotifUI();
+              navigateTo('events');
+            }
+          });
+          await registerPeriodicEventSync();
+        } catch (e) {
+          // Service worker registration skipped
+        }
+      }
+
+      updatePwaAndNotifUI();
+
+      // Check for newly added events on app wakeup / focus & every 45s
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          pollRemoteDataForNewEvents();
+        }
+      });
+      setInterval(pollRemoteDataForNewEvents, 45000);
+    }
+
     // ---------- INITIALIZE ----------
     window.addEventListener('hashchange', () => {
       const hashPage = window.location.hash.replace('#', '');
@@ -3189,11 +3754,13 @@
 
     window.addEventListener('load', async () => {
       await loadInitialData();
+      await notifyNewEventsIfAny(eventsData);
       setLanguage('uz');
       updateHeroKPIs();
       const initialHash = window.location.hash.replace('#', '');
       navigateTo(validPages.includes(initialHash) ? initialHash : 'about', false);
       runSplashAnimation();
+      await initPwaAndServiceWorker();
     });
   </script>
 </body>
