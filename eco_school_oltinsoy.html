@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO school OLTINSOY</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          colors: {
+            eco: {
+              canvas: '#EBF3EC',
+              moss: '#DFEDE1',
+              card: '#F5FAF5',
+              border: '#C5DEC8',
+              deep: '#164A20',
+              emerald: '#2E7D32',
+              leaf: '#66BB6A',
+              ink: '#132A18',
+              muted: '#48654E',
+              gold: '#D97706'
+            }
+          },
+          boxShadow: {
+            'eco-sm': '0 4px 16px -4px rgba(22, 74, 32, 0.08)',
+            'eco-md': '0 12px 32px -8px rgba(22, 74, 32, 0.14)',
+            'eco-lg': '0 20px 48px -12px rgba(22, 74, 32, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and base eco canvas */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #EBF3EC;
+      color: #132A18;
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen Zoom-In Animation */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 45%, #1E5F2B 0%, #113B19 70%, #0B2811 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #splash-screen.splash-zoom-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #splash-logo-wrap {
+      transform: scale(0.75);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    #splash-logo-wrap.splash-enter {
+      transform: scale(1);
+      opacity: 1;
+    }
+    #splash-logo-wrap.splash-zoom-in {
+      transform: scale(2.8);
+      opacity: 0;
+      transition: transform 0.75s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.55s ease;
+    }
+
+    /* Hero botanical mesh gradient */
+    .hero-eco-mesh {
+      background:
+        radial-gradient(at 15% 20%, rgba(102, 187, 106, 0.28) 0px, transparent 52%),
+        radial-gradient(at 85% 15%, rgba(46, 125, 50, 0.42) 0px, transparent 55%),
+        radial-gradient(at 70% 85%, rgba(22, 74, 32, 0.95) 0px, transparent 60%),
+        linear-gradient(135deg, #123D1B 0%, #195324 55%, #1F662D 100%);
+    }
+
+    /* SPA Page transitions */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Interactive Eco Card with Cursor Spotlight + Subtle 3D Tilt */
+    .eco-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .eco-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(102, 187, 106, 0.20),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .eco-card.eco-card-dark::before {
+      background: radial-gradient(
+        320px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(167, 243, 208, 0.24),
+        transparent 60%
+      );
+    }
+    .eco-card:hover::before {
+      opacity: 1;
+    }
+    .eco-card:hover {
+      border-color: #66BB6A;
+      box-shadow: 0 16px 36px -10px rgba(22, 74, 32, 0.18);
+    }
+    .eco-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Shimmer Button Effect */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+    .btn-shimmer:hover::after {
+      left: 145%;
+    }
+    .btn-shimmer:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Nav underline indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2.5px;
+      border-radius: 999px;
+      background-color: #2E7D32;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== SPLASH SCREEN (ZOOM-IN INTRO) ==================== -->
+  <div id="splash-screen" aria-hidden="true">
+    <div id="splash-logo-wrap" class="flex flex-col items-center text-center px-6">
+      <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 shadow-2xl flex items-center justify-center mb-5">
+        <!-- Custom Evergreen Pine + School + Open Book SVG Logo -->
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 10L41 36H51L33 60H44L25 84H95L76 60H87L69 36H79L60 10Z" fill="#66BB6A"/>
+          <path d="M60 10L79 36H69L87 60H76L95 84H60V10Z" fill="#2E7D32"/>
+          <path d="M44 63L60 51L76 63V76H44V63Z" fill="#FFFFFF"/>
+          <path d="M56 49L60 44L64 49V53H56V49Z" fill="#FFFFFF"/>
+          <path d="M52 76V66H68V76" fill="#164A20"/>
+          <path d="M16 92C30 85 46 86 60 95C74 86 90 85 104 92L99 103C86 97 72 98 60 106C48 98 34 97 21 103L16 92Z" fill="#A5D6A7"/>
+          <path d="M13 104H107" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
+        ECO <span class="text-emerald-300">school</span>
+      </div>
+      <div class="mt-1 text-xs sm:text-sm font-bold tracking-[0.35em] text-emerald-200 uppercase">
+        OLTINSOY
+      </div>
+      <div class="mt-4 w-32 h-1 rounded-full bg-white/20 overflow-hidden">
+        <div class="h-full bg-emerald-300 rounded-full animate-pulse w-full"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-eco-canvas/90 backdrop-blur-md border-b border-eco-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="navigateTo('about')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-eco-deep p-1.5 flex items-center justify-center shadow-eco-sm group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 10L41 36H51L33 60H44L25 84H95L76 60H87L69 36H79L60 10Z" fill="#66BB6A"/>
+            <path d="M60 10L79 36H69L87 60H76L95 84H60V10Z" fill="#2E7D32"/>
+            <path d="M44 63L60 51L76 63V76H44V63Z" fill="#FFFFFF"/>
+            <path d="M16 92C30 85 46 86 60 95C74 86 90 85 104 92L99 103C86 97 72 98 60 106C48 98 34 97 21 103L16 92Z" fill="#A5D6A7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-extrabold text-base sm:text-lg leading-none text-eco-deep">
+            ECO <span class="text-eco-emerald">school</span>
+          </div>
+          <div class="text-[10px] font-bold tracking-[0.26em] text-eco-muted uppercase mt-0.5">
+            OLTINSOY
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button type="button" data-nav="about" onclick="navigateTo('about')" data-i18n="nav_about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
+          Maktab haqida
+        </button>
+        <button type="button" data-nav="classes" onclick="navigateTo('classes')" data-i18n="nav_classes" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
+          Sinflar
+        </button>
+        <button type="button" data-nav="events" onclick="navigateTo('events')" data-i18n="nav_events" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
+          Tadbirlar va Reyting
+        </button>
+        <button type="button" data-nav="footages" onclick="navigateTo('footages')" data-i18n="nav_footages" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
+          Fotolavhalar
+        </button>
+      </nav>
+
+      <!-- Right Controls: Language Switcher & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center p-1 rounded-xl bg-eco-moss border border-eco-border">
+          <button type="button" id="lang-btn-uz" onclick="setLanguage('uz')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm">
+            UZ
+          </button>
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep">
+            EN
+          </button>
+        </div>
+
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-eco-moss border border-eco-border text-eco-deep" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-eco-border bg-eco-card px-4 py-3 space-y-1.5 shadow-eco-md">
+      <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false);" data-i18n="nav_about" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
+        Maktab haqida
+      </button>
+      <button type="button" data-nav="classes" onclick="navigateTo('classes'); toggleMobileMenu(false);" data-i18n="nav_classes" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
+        Sinflar
+      </button>
+      <button type="button" data-nav="events" onclick="navigateTo('events'); toggleMobileMenu(false);" data-i18n="nav_events" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
+        Tadbirlar va Reyting
+      </button>
+      <button type="button" data-nav="footages" onclick="navigateTo('footages'); toggleMobileMenu(false);" data-i18n="nav_footages" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
+        Fotolavhalar
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SPA CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 1: ABOUT SCHOOL (#about)                                          -->
+    <!-- ====================================================================== -->
+    <section id="page-about" class="page-view active">
+      <!-- Deep Forest Eco Hero -->
+      <div class="hero-eco-mesh text-white py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span data-i18n="hero_badge" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-200 bg-white/12 border border-white/20 px-4 py-1.5 rounded-full mb-5">
+              🌿 Oltinsoy tumani • Yashil Maktab Tashabbusi
+            </span>
+            <h1 data-i18n="hero_title" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12]">
+              Toza hudud, yashil kelajak — <span class="text-emerald-300">bizning maktabdan</span> boshlanadi
+            </h1>
+            <p data-i18n="hero_desc" class="mt-5 text-sm sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl">
+              ECO school OLTINSOY — maktab hududini obodonlashtirish, sinflararo ekologik musobaqalar o‘tkazish va har bir kvadrat metrni yashil bog‘ga aylantirishga qaratilgan o‘quvchilar loyihasi.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button type="button" onclick="navigateTo('classes')" data-i18n="hero_btn_classes" class="btn-shimmer px-6 py-3 rounded-2xl bg-eco-leaf hover:bg-emerald-400 text-eco-deep font-extrabold text-sm shadow-eco-md">
+                Sinflar natijalari →
+              </button>
+              <button type="button" onclick="navigateTo('events')" data-i18n="hero_btn_events" class="btn-shimmer px-6 py-3 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-bold text-sm">
+                Yaqin tadbirlar va Reyting
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Impact Counter Cards -->
+          <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div class="eco-card eco-card-dark bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/20">
+              <div class="w-11 h-11 rounded-xl bg-eco-leaf/25 border border-eco-leaf/30 flex items-center justify-center text-emerald-200 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                </svg>
+              </div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-white"><span id="kpi-total-area">2,450</span> <span class="text-base font-bold text-emerald-300">m²</span></div>
+              <div data-i18n="stat_area" class="mt-1 text-xs sm:text-sm font-medium text-emerald-100/85">Tozalangan maydon</div>
+            </div>
+
+            <div class="eco-card eco-card-dark bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/20">
+              <div class="w-11 h-11 rounded-xl bg-eco-leaf/25 border border-eco-leaf/30 flex items-center justify-center text-emerald-200 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                </svg>
+              </div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-white"><span id="kpi-total-zones">6</span> <span data-i18n="stat_zones_unit" class="text-base font-bold text-emerald-300">ta</span></div>
+              <div data-i18n="stat_zones" class="mt-1 text-xs sm:text-sm font-medium text-emerald-100/85">Obodonlashtirilgan hududlar</div>
+            </div>
+
+            <div class="eco-card eco-card-dark bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/20">
+              <div class="w-11 h-11 rounded-xl bg-eco-leaf/25 border border-eco-leaf/30 flex items-center justify-center text-emerald-200 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/>
+                </svg>
+              </div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-white"><span id="kpi-total-trees">185</span> <span data-i18n="stat_trees_unit" class="text-base font-bold text-emerald-300">dona</span></div>
+              <div data-i18n="stat_trees" class="mt-1 text-xs sm:text-sm font-medium text-emerald-100/85">Ekilgan ko‘chatlar</div>
+            </div>
+
+            <div class="eco-card eco-card-dark bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/20">
+              <div class="w-11 h-11 rounded-xl bg-eco-leaf/25 border border-eco-leaf/30 flex items-center justify-center text-emerald-200 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-white"><span id="kpi-total-students">320</span><span class="text-emerald-300">+</span></div>
+              <div data-i18n="stat_students" class="mt-1 text-xs sm:text-sm font-medium text-emerald-100/85">Faol o‘quvchilar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission & Eco Rules Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <span data-i18n="about_tag" class="inline-block text-xs font-bold uppercase tracking-widest text-eco-emerald bg-eco-moss border border-eco-border px-3.5 py-1 rounded-full mb-3">
+              Loyiha haqida
+            </span>
+            <h2 data-i18n="about_title" class="font-display font-extrabold text-2xl sm:text-4xl text-eco-ink leading-tight">
+              Har bir sinf — o‘z yashil hududining egasi
+            </h2>
+            <p data-i18n="about_desc" class="mt-4 text-sm sm:text-base text-eco-muted leading-relaxed">
+              Maktabimiz hovlisi, gulzorlari va sport maydonchalari sinflar o‘rtasida taqsimlangan. Har hafta o‘quvchilar o‘z hududlarini tozalaydi, daraxtlarni sug‘oradi va yangi gul ko‘chatlari ekadi.
+            </p>
+            <div class="mt-6 p-5 rounded-2xl bg-eco-moss border border-eco-border">
+              <div data-i18n="about_quote" class="text-sm font-semibold text-eco-deep italic">
+                “Katta o‘zgarishlar o‘zimiz o‘qiydigan maktab hovlisini toza va ko‘kalamzor saqlashdan boshlanadi.”
+              </div>
+              <div class="mt-2 text-xs font-bold text-eco-muted">— ECO school OLTINSOY jamoasi</div>
+            </div>
+          </div>
+
+          <!-- 3 Pillars Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="eco-card bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm">
+              <div class="w-12 h-12 rounded-2xl bg-eco-moss text-eco-deep flex items-center justify-center text-2xl mb-4">🧹</div>
+              <h3 data-i18n="pillar_1_title" class="font-display font-bold text-base text-eco-ink">Hududni tozalash</h3>
+              <p data-i18n="pillar_1_desc" class="mt-2 text-xs sm:text-sm text-eco-muted leading-relaxed">
+                Har hafta belgilangan kvadrat metr maydonni xazonlar va mayda chiqindilardan tozalash.
+              </p>
+            </div>
+
+            <div class="eco-card bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm">
+              <div class="w-12 h-12 rounded-2xl bg-eco-moss text-eco-deep flex items-center justify-center text-2xl mb-4">🌱</div>
+              <h3 data-i18n="pillar_2_title" class="font-display font-bold text-base text-eco-ink">Ko‘kalamzorlashtirish</h3>
+              <p data-i18n="pillar_2_desc" class="mt-2 text-xs sm:text-sm text-eco-muted leading-relaxed">
+                Archa, manzarali daraxt va mavsumiy gul ko‘chatlarini ekish hamda parvarishlash.
+              </p>
+            </div>
+
+            <div class="eco-card bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm">
+              <div class="w-12 h-12 rounded-2xl bg-eco-moss text-eco-deep flex items-center justify-center text-2xl mb-4">🏆</div>
+              <h3 data-i18n="pillar_3_title" class="font-display font-bold text-base text-eco-ink">Shaffof reyting</h3>
+              <p data-i18n="pillar_3_desc" class="mt-2 text-xs sm:text-sm text-eco-muted leading-relaxed">
+                Eng faol sinflar ochiq reytingda e’lon qilinadi va oy oxirida rag‘batlantiriladi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 2: CLASSES (#classes)                                             -->
+    <!-- ====================================================================== -->
+    <section id="page-classes" class="page-view">
+      <div class="hero-eco-mesh text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span data-i18n="classes_tag" class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-200 bg-white/12 border border-white/20 px-3.5 py-1 rounded-full mb-3">
+            Sinflar kesimida
+          </span>
+          <h1 data-i18n="classes_title" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+            Maktab sinflarining eko-hissasi
+          </h1>
+          <p data-i18n="classes_sub" class="mt-2 text-sm sm:text-base text-emerald-100/90 max-w-2xl">
+            Har bir sinfga biriktirilgan hudud, tozalangan maydon (m²) va ekilgan ko‘chatlar soni bilan tanishing.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Filters & Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-grade="all" onclick="filterClasses('all')" data-i18n="filter_all" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-eco-deep text-white shadow-sm transition-all">
+              Barchasi
+            </button>
+            <button type="button" data-grade="7-8" onclick="filterClasses('7-8')" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-eco-moss text-eco-muted hover:text-eco-deep border border-eco-border transition-all">
+              7–8
+            </button>
+            <button type="button" data-grade="9-10" onclick="filterClasses('9-10')" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-eco-moss text-eco-muted hover:text-eco-deep border border-eco-border transition-all">
+              9–10
+            </button>
+            <button type="button" data-grade="11" onclick="filterClasses('11')" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-eco-moss text-eco-muted hover:text-eco-deep border border-eco-border transition-all">
+              11
+            </button>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <input id="class-search-input" type="text" oninput="renderClasses()" placeholder="Sinf yoki sardor qidirish..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-eco-card border border-eco-border text-sm text-eco-ink focus:outline-none focus:border-eco-emerald" />
+            <svg class="w-4 h-4 text-eco-muted absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Classes Grid -->
+        <div id="classes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 3: UPCOMING EVENTS & LEADERBOARD (#events)                        -->
+    <!-- ====================================================================== -->
+    <section id="page-events" class="page-view">
+      <div class="hero-eco-mesh text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span data-i18n="events_tag" class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-200 bg-white/12 border border-white/20 px-3.5 py-1 rounded-full mb-3">
+            Harakat va Musobaqa
+          </span>
+          <h1 data-i18n="events_title" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+            Yaqinlashayotgan tadbirlar va Sinflar reytingi
+          </h1>
+          <p data-i18n="events_sub" class="mt-2 text-sm sm:text-base text-emerald-100/90 max-w-2xl">
+            Eko-hasharlarda ishtirok eting va sinfingizni maktab reytingining eng yuqori pog‘onasiga olib chiqing.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Upcoming Events -->
+        <div class="lg:col-span-5 space-y-5">
+          <h2 data-i18n="upcoming_heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
+            Yaqinlashayotgan tadbirlar
+          </h2>
+          <div id="events-list" class="space-y-4">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Leaderboard + Top 3 Podium -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 data-i18n="leaderboard_heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
+              Sinflar reytingi
+            </h2>
+            <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-eco-moss border border-eco-border">
+              <button type="button" data-lb="totalArea" onclick="setLeaderboardMetric('totalArea')" data-i18n="lb_area" class="lb-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-eco-deep text-white shadow-sm transition-all">
+                Maydon (m²)
+              </button>
+              <button type="button" data-lb="trees" onclick="setLeaderboardMetric('trees')" data-i18n="lb_trees" class="lb-btn px-3 py-1.5 rounded-lg text-xs font-bold text-eco-muted hover:text-eco-deep transition-all">
+                Ko‘chatlar
+              </button>
+              <button type="button" data-lb="activityScore" onclick="setLeaderboardMetric('activityScore')" data-i18n="lb_score" class="lb-btn px-3 py-1.5 rounded-lg text-xs font-bold text-eco-muted hover:text-eco-deep transition-all">
+                Faollik balli
+              </button>
+            </div>
+          </div>
+
+          <!-- Top 3 Podium -->
+          <div id="leaderboard-podium" class="grid grid-cols-3 gap-3 items-end pt-4">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Full Ranked List -->
+          <div id="leaderboard-list" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 4: FOOTAGES GALLERY (#footages)                                   -->
+    <!-- ====================================================================== -->
+    <section id="page-footages" class="page-view">
+      <div class="hero-eco-mesh text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span data-i18n="footages_tag" class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-200 bg-white/12 border border-white/20 px-3.5 py-1 rounded-full mb-3">
+              Galereya
+            </span>
+            <h1 data-i18n="footages_title" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+              Eko-hasharlar va Fotolavhalar
+            </h1>
+            <p data-i18n="footages_sub" class="mt-2 text-sm sm:text-base text-emerald-100/90 max-w-2xl">
+              Maktabimiz hududida o‘tkazilgan tozalash va ko‘chat ekish jarayonlaridan eng yorqin lahzalar.
+            </p>
+          </div>
+          <div class="inline-flex gap-1.5 p-1 rounded-xl bg-white/12 border border-white/20 self-start">
+            <button type="button" data-gal="all" onclick="filterGallery('all')" data-i18n="filter_all" class="gal-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-eco-leaf text-eco-deep transition-all">
+              Barchasi
+            </button>
+            <button type="button" data-gal="photo" onclick="filterGallery('photo')" data-i18n="photo_tag" class="gal-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all">
+              Foto
+            </button>
+            <button type="button" data-gal="video" onclick="filterGallery('video')" data-i18n="video_tag" class="gal-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all">
+              Video
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 5: ADMINISTRATOR PANEL (#admin)                                   -->
+    <!-- ====================================================================== -->
+    <section id="page-admin" class="page-view">
+      <!-- Admin Header Banner -->
+      <div class="hero-eco-mesh text-white py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span data-i18n="admin_tag" class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-200 bg-white/12 border border-white/20 px-3.5 py-1 rounded-full mb-2.5">Administrator Paneli</span>
+            <h1 data-i18n="admin_title" class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+              Sayt ma’lumotlarini boshqarish
+            </h1>
+            <p data-i18n="admin_sub" class="mt-1.5 text-xs sm:text-sm text-emerald-100/90 max-w-2xl">
+              Sinflar natijalari, tadbirlar va fotolavhalarni tahrirlang hamda bir tugma bilan GitHub’ga saqlang.
+            </p>
+          </div>
+          <div id="admin-header-actions" class="hidden flex-wrap items-center gap-2.5">
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-bold text-emerald-100">
+              <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+              <span data-i18n="status_local">Lokal qoralama</span>
+            </span>
+            <button type="button" onclick="publishToGitHub()" class="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-eco-leaf hover:bg-emerald-400 text-eco-deep font-bold text-xs shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+              <span data-i18n="btn_publish_gh">GitHub’ga saqlash</span>
+            </button>
+            <button type="button" onclick="lockAdmin()" class="px-3.5 py-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-bold text-xs transition-colors" data-i18n="btn_lock">
+              Chiqish
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Security Gate (Enterprise Login Screen) -->
+      <div id="admin-gate" class="max-w-md mx-auto px-4 py-14 sm:py-20">
+        <div class="bg-eco-card rounded-3xl p-7 sm:p-8 border border-eco-border shadow-eco-md text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-eco-deep text-emerald-300 flex items-center justify-center mb-4 shadow-eco-sm">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h2 data-i18n="gate_title" class="font-display font-extrabold text-xl text-eco-ink">Admin kirish</h2>
+          <p data-i18n="gate_desc" class="mt-1.5 text-xs sm:text-sm text-eco-muted">
+            Boshqaruv panelini ochish uchun administrator parolini kiriting.
+          </p>
+
+          <form onsubmit="unlockAdmin(event)" class="mt-6 space-y-3.5 text-left">
+            <div>
+              <label for="admin-pin-input" class="block text-xs font-bold text-eco-muted mb-1.5">Parol / PIN</label>
+              <div class="relative">
+                <input id="admin-pin-input" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-3 pr-11 rounded-xl bg-eco-canvas border border-eco-border font-display font-bold text-base tracking-widest text-eco-deep focus:outline-none focus:border-eco-emerald" required />
+                <button type="button" onclick="toggleAdminPinVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-eco-muted hover:text-eco-deep p-1" aria-label="Show password">
+                  <svg id="pin-eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="admin-pin-error" class="hidden text-xs font-bold text-red-600 text-center"></div>
+            <button id="admin-unlock-btn" type="submit" data-i18n="gate_btn" class="btn-shimmer w-full py-3 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm">
+              Panelni ochish
+            </button>
+            <button type="button" onclick="navigateTo('about')" class="w-full py-2.5 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold text-xs transition-colors">
+              ← Saytga qaytish
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Workspace (4 Tabs) -->
+      <div id="admin-workspace" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Admin Tabs Navigation -->
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-eco-moss border border-eco-border mb-8">
+          <button type="button" data-admin-tab="classes" onclick="switchAdminTab('classes')" data-i18n="atab_classes" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-eco-deep text-white shadow-sm">
+            1. Sinflar natijalari
+          </button>
+          <button type="button" data-admin-tab="events" onclick="switchAdminTab('events')" data-i18n="atab_events" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-eco-muted hover:text-eco-deep">
+            2. Tadbirlar
+          </button>
+          <button type="button" data-admin-tab="footages" onclick="switchAdminTab('footages')" data-i18n="atab_footages" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-eco-muted hover:text-eco-deep">
+            3. Fotolavhalar
+          </button>
+          <button type="button" data-admin-tab="github" onclick="switchAdminTab('github')" data-i18n="atab_github" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-eco-muted hover:text-eco-deep">
+            4. GitHub & Saqlash
+          </button>
+        </div>
+
+        <!-- TAB 1: CLASSES MANAGEMENT -->
+        <div id="admin-tab-classes" class="admin-pane space-y-6">
+          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm">
+            <h3 data-i18n="ac_add_title" class="font-display font-bold text-lg text-eco-ink mb-4">Yangi sinf qo‘shish</h3>
+            <form onsubmit="adminAddClass(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input id="new-cls-name" type="text" placeholder='Sinf nomi (masalan: 8-"A")' class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <select id="new-cls-grade" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald">
+                <option value="7-8">7–8 sinflar</option>
+                <option value="9-10">9–10 sinflar</option>
+                <option value="11">11-sinflar</option>
+              </select>
+              <input id="new-cls-captain" type="text" placeholder="Eko-sardor F.I.Sh." class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-cls-zone-uz" type="text" placeholder="Hudud nomi (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-cls-zone-en" type="text" placeholder="Zone name (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-cls-area" type="number" min="0" placeholder="Maydon (m²)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-cls-trees" type="number" min="0" placeholder="Ko‘chatlar (dona)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <button type="submit" data-i18n="ac_add_btn" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm">
+                + Sinf qo‘shish
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-classes-list" class="space-y-4">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 2: UPCOMING EVENTS MANAGEMENT -->
+        <div id="admin-tab-events" class="admin-pane hidden space-y-6">
+          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm">
+            <h3 data-i18n="ae_add_title" class="font-display font-bold text-lg text-eco-ink mb-4">Yangi tadbir qo‘shish</h3>
+            <form onsubmit="adminAddEvent(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <input id="new-ev-title-uz" type="text" placeholder="Tadbir nomi (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-ev-title-en" type="text" placeholder="Event title (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <div class="grid grid-cols-3 gap-2">
+                <input id="new-ev-day" type="text" maxlength="2" placeholder="Kun (28)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <input id="new-ev-month-uz" type="text" maxlength="4" placeholder="Oy (YAN)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <input id="new-ev-time" type="text" placeholder="14:00" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              </div>
+              <input id="new-ev-loc-uz" type="text" placeholder="Manzil (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-ev-loc-en" type="text" placeholder="Location (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="new-ev-area" type="number" min="0" placeholder="Maqsad (m²)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <input id="new-ev-part" type="number" min="0" value="15" placeholder="Qatnashchilar" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              </div>
+              <textarea id="new-ev-desc-uz" rows="2" placeholder="Qisqa tavsif (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required></textarea>
+              <textarea id="new-ev-desc-en" rows="2" placeholder="Short description (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required></textarea>
+              <button type="submit" data-i18n="ae_add_btn" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm self-end">
+                + Tadbir qo‘shish
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-events-list" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: FOOTAGES MANAGEMENT -->
+        <div id="admin-tab-footages" class="admin-pane hidden space-y-6">
+          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm">
+            <h3 data-i18n="af_add_title" class="font-display font-bold text-lg text-eco-ink mb-4">Yangi foto yoki video qo‘shish</h3>
+            <form onsubmit="adminAddFootage(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <select id="new-gal-type" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald">
+                <option value="photo">Foto / Photo</option>
+                <option value="video">Video (YouTube / Link)</option>
+              </select>
+              <input id="new-gal-class" type="text" placeholder='Sinf (masalan: 10-"B")' class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-gal-date" type="text" placeholder="Sana (25.12.2026)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-gal-title-uz" type="text" placeholder="Sarlavha (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-gal-title-en" type="text" placeholder="Title (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+              <input id="new-gal-url" type="url" placeholder="Rasm yoki YouTube havolasi (ixtiyoriy)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              <div class="sm:col-span-2 lg:col-span-3 bg-eco-canvas rounded-2xl p-3.5 border border-dashed border-eco-emerald/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-eco-muted">
+                  <strong data-i18n="af_upload_label" class="text-eco-deep">Kompyuterdan rasm yuklash:</strong>
+                  <span data-i18n="af_upload_hint">Avtomatik siqiladi va GitHub ulangan bo‘lsa <code>images/</code> papkasiga yuklanadi.</span>
+                </div>
+                <input id="new-gal-file" type="file" accept="image/*" class="text-xs text-eco-deep file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-eco-deep file:text-white hover:file:bg-eco-emerald cursor-pointer" />
+              </div>
+              <textarea id="new-gal-cap-uz" rows="2" placeholder="Izoh (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required></textarea>
+              <textarea id="new-gal-cap-en" rows="2" placeholder="Caption (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required></textarea>
+              <button type="submit" data-i18n="af_add_btn" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm self-end">
+                + Fotolavha qo‘shish
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-footages-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: GITHUB API & DATA.JSON SYNC -->
+        <div id="admin-tab-github" class="admin-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- GitHub API Config Form -->
+          <div class="lg:col-span-7 bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm space-y-5">
+            <div>
+              <h3 data-i18n="gh_title" class="font-display font-bold text-lg text-eco-ink">GitHub API ulanishi</h3>
+              <p data-i18n="gh_sub" class="text-xs sm:text-sm text-eco-muted mt-1">
+                Token faqat sizning brauzeringizda (localStorage) saqlanadi va sayt kodiga yozilmaydi.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-eco-muted mb-1">GitHub Username (owner)</label>
+                <input id="gh-owner" type="text" placeholder="masalan: nurislom-eco" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-eco-muted mb-1">Repository Name (repo)</label>
+                <input id="gh-repo" type="text" placeholder="masalan: eco-school-oltinsoy" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-eco-muted mb-1">Branch</label>
+                <input id="gh-branch" type="text" value="main" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-eco-muted mb-1">Data File Path</label>
+                <input id="gh-path" type="text" value="data.json" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-eco-muted mb-1">GitHub Personal Access Token (PAT)</label>
+                <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+              <div class="sm:col-span-2">
+                <label data-i18n="gh_pin_label" class="block text-xs font-bold text-eco-muted mb-1">Admin PIN kodini o‘zgartirish (standart: 2026)</label>
+                <input id="gh-custom-pin" type="text" placeholder="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button type="button" onclick="saveGitHubConfig()" data-i18n="gh_save_cfg" class="px-4 py-2.5 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold text-xs sm:text-sm border border-eco-border transition-colors">
+                Sozlamalarni saqlash
+              </button>
+              <button type="button" onclick="testGitHubConnection()" data-i18n="gh_test_btn" class="px-4 py-2.5 rounded-xl bg-eco-card hover:bg-eco-moss text-eco-deep font-bold text-xs sm:text-sm border border-eco-emerald transition-colors">
+                Ulanishni tekshirish
+              </button>
+              <button type="button" onclick="publishToGitHub()" data-i18n="btn_publish_gh" class="btn-shimmer px-5 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm">
+                GitHub’ga saqlash (Publish)
+              </button>
+            </div>
+
+            <div id="gh-status-box" class="hidden rounded-2xl p-3.5 text-xs font-semibold border"></div>
+          </div>
+
+          <!-- Offline data.json Tools + Quick Guide -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm space-y-3.5">
+              <h3 data-i18n="offline_title" class="font-display font-bold text-lg text-eco-ink">data.json bilan ishlash (Oflayn)</h3>
+              <p data-i18n="offline_desc" class="text-xs text-eco-muted">
+                Token ishlatmasdan ham <code>data.json</code> faylini yuklab olib, GitHub repozitoriyasiga qo‘lda joylashingiz mumkin.
+              </p>
+              <div class="flex flex-col gap-2.5">
+                <button type="button" onclick="downloadDataJson()" data-i18n="btn_download_json" class="btn-shimmer w-full py-2.5 px-4 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm">
+                  ⬇ data.json yuklab olish
+                </button>
+                <label class="w-full py-2.5 px-4 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold text-xs sm:text-sm text-center border border-eco-border cursor-pointer transition-colors">
+                  <span data-i18n="btn_import_json">⬆ data.json yuklash (Import)</span>
+                  <input type="file" accept=".json" onchange="importDataJson(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="resetDefaultData()" data-i18n="btn_reset_data" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs sm:text-sm border border-red-200 transition-colors">
+                  ↺ Boshlang‘ich holatga qaytarish
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-eco-deep text-white rounded-3xl p-6 border border-eco-emerald/40 shadow-eco-sm">
+              <h4 data-i18n="guide_title" class="font-display font-bold text-base text-emerald-300 mb-3">GitHub ulash bo‘yicha qisqa qo‘llanma</h4>
+              <ol class="space-y-2 text-xs text-emerald-100/90 list-decimal list-inside leading-relaxed">
+                <li data-i18n="guide_1">GitHub’da yangi public repozitoriya oching va <code>index.html</code> faylini yuklang.</li>
+                <li data-i18n="guide_2">Repo <b>Settings → Pages</b> bo‘limidan <code>main</code> branch’ni tanlab saytni yoqing.</li>
+                <li data-i18n="guide_3"><b>GitHub Settings → Developer settings → Personal access tokens (Fine-grained)</b> orqali ushbu repo uchun <b>Contents: Read and write</b> ruxsatli token oling.</li>
+                <li data-i18n="guide_4">Tokenni chap tomondagi formaga kiriting va <b>GitHub’ga saqlash</b> tugmasini bosing — <code>data.json</code> avtomatik yaratiladi!</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CLASS DETAIL MODAL ==================== -->
+  <div id="class-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-eco-ink/70 backdrop-blur-sm" onclick="if(event.target===this) closeClassModal()">
+    <div class="bg-eco-card rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-eco-border shadow-eco-lg relative">
+      <button type="button" onclick="closeClassModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold flex items-center justify-center">✕</button>
+      <div class="flex items-center gap-3 mb-4">
+        <div id="cm-name" class="font-display font-extrabold text-2xl text-eco-deep"></div>
+        <span id="cm-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-eco-moss text-eco-emerald border border-eco-border"></span>
+      </div>
+      <p id="cm-summary" class="text-sm text-eco-muted leading-relaxed mb-5"></p>
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <div class="p-3.5 rounded-2xl bg-eco-canvas border border-eco-border text-center">
+          <div id="cm-area" class="font-display font-extrabold text-xl text-eco-deep"></div>
+          <div data-i18n="stat_area" class="text-[11px] font-semibold text-eco-muted mt-0.5">Tozalangan maydon</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-eco-canvas border border-eco-border text-center">
+          <div id="cm-trees" class="font-display font-extrabold text-xl text-eco-emerald"></div>
+          <div data-i18n="lb_trees" class="text-[11px] font-semibold text-eco-muted mt-0.5">Ko‘chatlar</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-eco-canvas border border-eco-border text-center">
+          <div id="cm-score" class="font-display font-extrabold text-xl text-eco-gold"></div>
+          <div data-i18n="lb_score" class="text-[11px] font-semibold text-eco-muted mt-0.5">Faollik balli</div>
+        </div>
+      </div>
+      <div class="space-y-2 text-xs sm:text-sm text-eco-ink bg-eco-moss/70 rounded-2xl p-4 border border-eco-border">
+        <div><span class="font-bold text-eco-muted" data-i18n="zone_label">Biriktirilgan hudud:</span> <span id="cm-zone" class="font-semibold"></span></div>
+        <div><span class="font-bold text-eco-muted" data-i18n="captain_label">Eko-sardor:</span> <span id="cm-captain" class="font-semibold"></span></div>
+        <div class="pt-1">
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span data-i18n="weekly_goal">Haftalik reja</span>
+            <span id="cm-progress-text" class="text-eco-emerald"></span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-eco-canvas overflow-hidden">
+            <div id="cm-progress-bar" class="h-full rounded-full bg-gradient-to-r from-eco-emerald to-eco-leaf transition-all"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-eco-ink/80 backdrop-blur-sm" onclick="if(event.target===this) closeLightbox()">
+    <div class="bg-eco-card rounded-3xl max-w-3xl w-full overflow-hidden border border-eco-border shadow-eco-lg relative">
+      <button type="button" onclick="closeLightbox()" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-xl bg-eco-deep/80 hover:bg-eco-deep text-white font-bold flex items-center justify-center">✕</button>
+      <div id="lightbox-visual" class="aspect-video bg-eco-deep w-full"></div>
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="lightbox-type" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-eco-moss text-eco-deep border border-eco-border"></span>
+          <span id="lightbox-class" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-eco-deep text-white"></span>
+          <span id="lightbox-date" class="text-xs font-semibold text-eco-muted"></span>
+        </div>
+        <h3 id="lightbox-title" class="font-display font-extrabold text-lg sm:text-xl text-eco-ink"></h3>
+        <p id="lightbox-caption" class="mt-1.5 text-sm text-eco-muted leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="eco-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-eco-deep text-white text-xs sm:text-sm font-semibold shadow-eco-lg border border-eco-leaf/40 flex items-center gap-2.5">
+    <span id="eco-toast-icon">✅</span>
+    <span id="eco-toast-msg"></span>
+  </div>
+
+  <!-- ==================== COMPACT FOREST GREEN FOOTER ==================== -->
+  <footer class="bg-eco-deep text-white border-t border-eco-emerald/40 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left select-none" onclick="handleSecretAdminTap()">
+        <div class="font-display font-extrabold text-base tracking-tight">
+          ECO <span class="text-emerald-300">school</span> OLTINSOY
+        </div>
+        <div data-i18n="footer_copy" class="text-xs text-emerald-100/75 mt-0.5">
+          © 2026 ECO school OLTINSOY — Yashil maktab tashabbusi.
+        </div>
+      </div>
+
+      <!-- Replay Intro Button -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="replaySplash()" class="btn-shimmer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white">
+          <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span data-i18n="replay_intro">Kirishni qayta ko‘rish</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- SAFE STORAGE HELPERS ----------
+    function safeGetItem(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetItem(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignore storage errors in restricted iframes
+      }
+    }
+
+    function safeRemoveItem(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // ---------- GLOBAL STATE ----------
+    let currentLang = 'uz';
+    let currentPage = 'about';
+    let currentGradeFilter = 'all';
+    let currentLbFilter = 'totalArea';
+    let currentGalFilter = 'all';
+    let currentAdminTab = 'classes';
+    let isAdminUnlocked = false;
+    let dataSyncState = 'local';
+    let toastTimer = null;
+
+    const STORAGE_DATA_KEY = 'eco_oltinsay_data_v1';
+    const STORAGE_RSVP_KEY = 'eco_oltinsay_rsvp_v1';
+    const STORAGE_GH_KEY = 'eco_oltinsay_gh_v1';
+
+    let joinedEvents = new Set();
+    try {
+      joinedEvents = new Set(JSON.parse(safeGetItem(STORAGE_RSVP_KEY, '[]')));
+    } catch (e) {
+      joinedEvents = new Set();
+    }
+
+    const validPages = ['about', 'classes', 'events', 'footages', 'admin'];
+
+    // ---------- TRANSLATIONS (UZ / EN) ----------
+    const translations = {
+      uz: {
+        nav_about: "Maktab haqida",
+        nav_classes: "Sinflar",
+        nav_events: "Tadbirlar va Reyting",
+        nav_footages: "Fotolavhalar",
+        hero_badge: "🌿 Oltinsoy tumani • Yashil Maktab Tashabbusi",
+        hero_title: "Toza hudud, yashil kelajak — bizning maktabdan boshlanadi",
+        hero_desc: "ECO school OLTINSOY — maktab hududini obodonlashtirish, sinflararo ekologik musobaqalar o‘tkazish va har bir kvadrat metrni yashil bog‘ga aylantirishga qaratilgan o‘quvchilar loyihasi.",
+        hero_btn_classes: "Sinflar natijalari →",
+        hero_btn_events: "Yaqin tadbirlar va Reyting",
+        stat_area: "Tozalangan maydon",
+        stat_zones: "Obodonlashtirilgan hududlar",
+        stat_zones_unit: "ta",
+        stat_trees: "Ekilgan ko‘chatlar",
+        stat_trees_unit: "dona",
+        stat_students: "Faol o‘quvchilar",
+        about_tag: "Loyiha haqida",
+        about_title: "Har bir sinf — o‘z yashil hududining egasi",
+        about_desc: "Maktabimiz hovlisi, gulzorlari va sport maydonchalari sinflar o‘rtasida taqsimlangan. Har hafta o‘quvchilar o‘z hududlarini tozalaydi, daraxtlarni sug‘oradi va yangi gul ko‘chatlari ekadi.",
+        about_quote: "“Katta o‘zgarishlar o‘zimiz o‘qiydigan maktab hovlisini toza va ko‘kalamzor saqlashdan boshlanadi.”",
+        pillar_1_title: "Hududni tozalash",
+        pillar_1_desc: "Har hafta belgilangan kvadrat metr maydonni xazonlar va mayda chiqindilardan tozalash.",
+        pillar_2_title: "Ko‘kalamzorlashtirish",
+        pillar_2_desc: "Archa, manzarali daraxt va mavsumiy gul ko‘chatlarini ekish hamda parvarishlash.",
+        pillar_3_title: "Shaffof reyting",
+        pillar_3_desc: "Eng faol sinflar ochiq reytingda e’lon qilinadi va oy oxirida rag‘batlantiriladi.",
+        classes_tag: "Sinflar kesimida",
+        classes_title: "Maktab sinflarining eko-hissasi",
+        classes_sub: "Har bir sinfga biriktirilgan hudud, tozalangan maydon (m²) va ekilgan ko‘chatlar soni bilan tanishing.",
+        filter_all: "Barchasi",
+        zone_label: "Biriktirilgan hudud:",
+        captain_label: "Eko-sardor:",
+        weekly_goal: "Haftalik reja",
+        details_btn: "Batafsil →",
+        events_tag: "Harakat va Musobaqa",
+        events_title: "Yaqinlashayotgan tadbirlar va Sinflar reytingi",
+        events_sub: "Eko-hasharlarda ishtirok eting va sinfingizni maktab reytingining eng yuqori pog‘onasiga olib chiqing.",
+        upcoming_heading: "Yaqinlashayotgan tadbirlar",
+        leaderboard_heading: "Sinflar reytingi",
+        lb_area: "Maydon (m²)",
+        lb_trees: "Ko‘chatlar",
+        lb_score: "Faollik balli",
+        trees_unit: "dona",
+        score_unit: "ball",
+        join_btn: "Qatnashaman",
+        joined_btn: "✓ Ro‘yxatdasiz",
+        participants_label: "qatnashchi",
+        target_label: "Maqsad",
+        footages_tag: "Galereya",
+        footages_title: "Eko-hasharlar va Fotolavhalar",
+        footages_sub: "Maktabimiz hududida o‘tkazilgan tozalash va ko‘chat ekish jarayonlaridan eng yorqin lahzalar.",
+        photo_tag: "Foto",
+        video_tag: "Video",
+        replay_intro: "Kirishni qayta ko‘rish",
+        footer_copy: "© 2026 ECO school OLTINSOY — Yashil maktab tashabbusi.",
+        admin_tag: "Administrator Paneli",
+        admin_title: "Sayt ma’lumotlarini boshqarish",
+        admin_sub: "Sinflar natijalari, tadbirlar va fotolavhalarni tahrirlang hamda bir tugma bilan GitHub’ga saqlang.",
+        status_local: "Lokal qoralama",
+        status_synced: "GitHub bilan sinxronlangan",
+        btn_publish_gh: "GitHub’ga saqlash",
+        btn_lock: "Chiqish",
+        gate_title: "Admin kirish",
+        gate_desc: "Boshqaruv panelini ochish uchun Admin PIN kodini kiriting.",
+        gate_btn: "Panelni ochish",
+        atab_classes: "1. Sinflar natijalari",
+        atab_events: "2. Tadbirlar",
+        atab_footages: "3. Fotolavhalar",
+        atab_github: "4. GitHub & Saqlash",
+        ac_add_title: "Yangi sinf qo‘shish",
+        ac_add_btn: "+ Sinf qo‘shish",
+        ae_add_title: "Yangi tadbir qo‘shish",
+        ae_add_btn: "+ Tadbir qo‘shish",
+        af_add_title: "Yangi foto yoki video qo‘shish",
+        af_upload_label: "Kompyuterdan rasm yuklash:",
+        af_upload_hint: "Avtomatik siqiladi va GitHub ulangan bo‘lsa images/ papkasiga yuklanadi.",
+        af_add_btn: "+ Fotolavha qo‘shish",
+        gh_title: "GitHub API ulanishi",
+        gh_sub: "Token faqat sizning brauzeringizda (localStorage) saqlanadi va sayt kodiga yozilmaydi.",
+        gh_pin_label: "Admin PIN kodini o‘zgartirish (standart: 2026)",
+        gh_save_cfg: "Sozlamalarni saqlash",
+        gh_test_btn: "Ulanishni tekshirish",
+        offline_title: "data.json bilan ishlash (Oflayn)",
+        offline_desc: "Token ishlatmasdan ham data.json faylini yuklab olib, GitHub repozitoriyasiga qo‘lda joylashingiz mumkin.",
+        btn_download_json: "⬇ data.json yuklab olish",
+        btn_import_json: "⬆ data.json yuklash (Import)",
+        btn_reset_data: "↺ Boshlang‘ich holatga qaytarish",
+        guide_title: "GitHub ulash bo‘yicha qisqa qo‘llanma",
+        guide_1: "GitHub’da yangi public repozitoriya oching va index.html faylini yuklang.",
+        guide_2: "Repo Settings → Pages bo‘limidan main branch’ni tanlab saytni yoqing.",
+        guide_3: "GitHub Settings → Developer settings → Personal access tokens (Fine-grained) orqali Contents: Read and write ruxsatli token oling.",
+        guide_4: "Tokenni chap tomondagi formaga kiriting va GitHub’ga saqlash tugmasini bosing — data.json avtomatik yaratiladi!"
+      },
+      en: {
+        nav_about: "About School",
+        nav_classes: "Classes",
+        nav_events: "Events & Leaderboard",
+        nav_footages: "Footages",
+        hero_badge: "🌿 Oltinsoy District • Green School Initiative",
+        hero_title: "Clean campus, green future — starting from our school",
+        hero_desc: "ECO school OLTINSOY is a student-led initiative focused on greening our school grounds, running friendly eco-competitions across classes, and turning every square meter into a thriving space.",
+        hero_btn_classes: "Class Results →",
+        hero_btn_events: "Upcoming Events & Ranks",
+        stat_area: "Cleaned Area",
+        stat_zones: "Maintained Eco-Zones",
+        stat_zones_unit: "zones",
+        stat_trees: "Saplings Planted",
+        stat_trees_unit: "trees",
+        stat_students: "Active Students",
+        about_tag: "About the Project",
+        about_title: "Every class takes pride in its own green zone",
+        about_desc: "Our school courtyard, flowerbeds, and sports grounds are divided among classes. Each week students clean their assigned areas, water young trees, and plant seasonal greenery.",
+        about_quote: "“Lasting change begins with keeping the very schoolyard we walk through every day clean and green.”",
+        pillar_1_title: "Area Cleanups",
+        pillar_1_desc: "Weekly care and cleanup of assigned square-meter zones across the school campus.",
+        pillar_2_title: "Tree Planting",
+        pillar_2_desc: "Planting evergreen pines, shade trees, and seasonal flowerbeds with ongoing care.",
+        pillar_3_title: "Open Leaderboard",
+        pillar_3_desc: "The most active classes are celebrated on our live leaderboard every month.",
+        classes_tag: "By Classroom",
+        classes_title: "Eco-Contributions by Class",
+        classes_sub: "Explore each class’s assigned eco-zone, cleaned area (m²), and planted trees.",
+        filter_all: "All",
+        zone_label: "Assigned Zone:",
+        captain_label: "Eco-Captain:",
+        weekly_goal: "Weekly Goal",
+        details_btn: "Details →",
+        events_tag: "Action & Competition",
+        events_title: "Upcoming Events & Class Leaderboard",
+        events_sub: "Join upcoming campus cleanups and help your class climb to the top of the podium.",
+        upcoming_heading: "Upcoming Events",
+        leaderboard_heading: "Class Leaderboard",
+        lb_area: "Area (m²)",
+        lb_trees: "Saplings",
+        lb_score: "Activity Score",
+        trees_unit: "trees",
+        score_unit: "pts",
+        join_btn: "Join Event",
+        joined_btn: "✓ Joined",
+        participants_label: "participants",
+        target_label: "Target",
+        footages_tag: "Gallery",
+        footages_title: "Eco-Cleanups & Footages",
+        footages_sub: "Highlights from our campus cleanups, tree-planting days, and student teamwork.",
+        photo_tag: "Photo",
+        video_tag: "Video",
+        replay_intro: "Replay Intro",
+        footer_copy: "© 2026 ECO school OLTINSOY — Green School Initiative.",
+        admin_tag: "Administrator Panel",
+        admin_title: "Manage Website Data",
+        admin_sub: "Edit class results, upcoming events, and footages, then publish straight to GitHub in one click.",
+        status_local: "Local Draft",
+        status_synced: "Synced with GitHub",
+        btn_publish_gh: "Publish to GitHub",
+        btn_lock: "Lock",
+        gate_title: "Admin Access",
+        gate_desc: "Enter your Admin PIN to unlock the management dashboard.",
+        gate_btn: "Unlock Panel",
+        atab_classes: "1. Class Results",
+        atab_events: "2. Upcoming Events",
+        atab_footages: "3. Footages",
+        atab_github: "4. GitHub & Sync",
+        ac_add_title: "Add New Class",
+        ac_add_btn: "+ Add Class",
+        ae_add_title: "Add Upcoming Event",
+        ae_add_btn: "+ Add Event",
+        af_add_title: "Add Photo or Video",
+        af_upload_label: "Upload image from computer:",
+        af_upload_hint: "Auto-compressed and uploaded to images/ folder when GitHub API is connected.",
+        af_add_btn: "+ Add Footage",
+        gh_title: "GitHub API Configuration",
+        gh_sub: "Your token is stored ONLY in your browser (localStorage) and is never hardcoded.",
+        gh_pin_label: "Change Admin PIN (default: 2026)",
+        gh_save_cfg: "Save Settings",
+        gh_test_btn: "Test Connection",
+        offline_title: "Offline data.json Tools",
+        offline_desc: "You can also download data.json without a token and upload it manually to your GitHub repo.",
+        btn_download_json: "⬇ Download data.json",
+        btn_import_json: "⬆ Import data.json",
+        btn_reset_data: "↺ Reset to Default Data",
+        guide_title: "Quick GitHub Connection Guide",
+        guide_1: "Create a public GitHub repository and upload this index.html file.",
+        guide_2: "Go to Repo Settings → Pages and enable deployment from the main branch.",
+        guide_3: "In GitHub Settings → Developer settings → Personal access tokens (Fine-grained), create a token with Contents: Read and write.",
+        guide_4: "Paste the token on the left and click Publish to GitHub — data.json will be created automatically!"
+      }
+    };
+
+    // ---------- DEFAULT MOCK DATA ----------
+    const defaultClassesData = [
+      {
+        id: '10b',
+        name: '10-"B"',
+        gradeGroup: '9-10',
+        captain: 'Nurislom Jo‘rayev',
+        zone: { uz: 'Markaziy archa xiyoboni', en: 'Central Pine Alley' },
+        totalArea: 540,
+        trees: 42,
+        activityScore: 98,
+        weeklyProgress: 96,
+        badge: { uz: 'Oy yetakchisi', en: 'Monthly Leader' },
+        summary: {
+          uz: '10-"B" sinfi markaziy archa xiyobonini to‘liq tozalab, 42 dona yangi ko‘chat ekdi va sug‘orish jadvalini yo‘lga qo‘ydi.',
+          en: 'Class 10-"B" completely cleaned the Central Pine Alley, planted 42 saplings, and set up a weekly watering schedule.'
+        }
+      },
+      {
+        id: '11a',
+        name: '11-"A"',
+        gradeGroup: '11',
+        captain: 'Aziza Karimova',
+        zone: { uz: 'Maktab oldi gulzori', en: 'Front School Flowerbed' },
+        totalArea: 480,
+        trees: 36,
+        activityScore: 94,
+        weeklyProgress: 92,
+        badge: { uz: 'Yashil jamoa', en: 'Green Squad' },
+        summary: {
+          uz: '11-"A" sinfi maktab kirish qismidagi gulzorlarni obodonlashtirib, yangi mavsumiy gullar ekishda faol qatnashdi.',
+          en: 'Class 11-"A" revitalized the front entrance flowerbeds and planted seasonal flowers.'
+        }
+      },
+      {
+        id: '9a',
+        name: '9-"A"',
+        gradeGroup: '9-10',
+        captain: 'Sardorbek Alimov',
+        zone: { uz: 'Sport maydonchasi atrofi', en: 'Sports Ground Perimeter' },
+        totalArea: 430,
+        trees: 31,
+        activityScore: 90,
+        weeklyProgress: 88,
+        badge: { uz: 'Faol ishtirokchi', en: 'Top Contributor' },
+        summary: {
+          uz: '9-"A" sinfi sport maydonchasi atrofidagi yo‘laklarni tartibga keltirdi va 31 dona manzarali daraxt ekdi.',
+          en: 'Class 9-"A" tidied the walkways around the sports field and planted 31 ornamental trees.'
+        }
+      },
+      {
+        id: '8b',
+        name: '8-"B"',
+        gradeGroup: '7-8',
+        captain: 'Madina Toshpo‘latova',
+        zone: { uz: 'Kutubxona bog‘chasi', en: 'Library Courtyard Garden' },
+        totalArea: 375,
+        trees: 28,
+        activityScore: 86,
+        weeklyProgress: 84,
+        badge: { uz: 'Barqaror o‘sish', en: 'Steady Growth' },
+        summary: {
+          uz: '8-"B" sinfi kutubxona yonidagi dam olish bog‘chasini doimiy toza va yashil holda saqlab kelmoqda.',
+          en: 'Class 8-"B" keeps the quiet courtyard garden next to the library clean and blooming.'
+        }
+      },
+      {
+        id: '7a',
+        name: '7-"A"',
+        gradeGroup: '7-8',
+        captain: 'Jasur Rahmonov',
+        zone: { uz: 'Sharqiy daraxtlar qatori', en: 'East Tree Row' },
+        totalArea: 335,
+        trees: 25,
+        activityScore: 82,
+        weeklyProgress: 80,
+        badge: { uz: 'Yosh ekologlar', en: 'Young Ecologists' },
+        summary: {
+          uz: '7-"A" sinfi maktabning sharqiy qismidagi yosh ko‘chatlarni parvarishlash va xazonlardan tozalashga mas’ul.',
+          en: 'Class 7-"A" cares for the young saplings and clears fallen leaves along the eastern campus edge.'
+        }
+      },
+      {
+        id: '11b',
+        name: '11-"B"',
+        gradeGroup: '11',
+        captain: 'Dilshod Xolmatov',
+        zone: { uz: 'Orqa hovli bog‘i', en: 'Backyard Orchard' },
+        totalArea: 290,
+        trees: 23,
+        activityScore: 79,
+        weeklyProgress: 76,
+        badge: { uz: 'Eko-hamkor', en: 'Eco Partner' },
+        summary: {
+          uz: '11-"B" sinfi maktab orqa hovlisidagi mevali daraxtlar atrofini yumshatish va obodonlashtirish ishlarini olib bordi.',
+          en: 'Class 11-"B" tended the fruit trees and cleaned the backyard orchard area.'
+        }
+      }
+    ];
+
+    const defaultEventsData = [
+      {
+        id: 'ev_1',
+        day: '28',
+        month: { uz: 'DEK', en: 'DEC' },
+        time: '14:00',
+        targetArea: 400,
+        participants: 46,
+        location: { uz: 'Markaziy archa xiyoboni', en: 'Central Pine Alley' },
+        title: { uz: 'Yil yakuni “Yashil xiyobon” hashari', en: 'Year-End “Green Alley” Cleanup' },
+        desc: {
+          uz: 'Yangi yil oldidan maktab kirish xiyobonini tozalash va qishki parvarish ishlarini bajarish.',
+          en: 'Pre-New Year campus entrance cleanup and winter care for our evergreen pines.'
+        }
+      },
+      {
+        id: 'ev_2',
+        day: '10',
+        month: { uz: 'YAN', en: 'JAN' },
+        time: '13:30',
+        targetArea: 300,
+        participants: 34,
+        location: { uz: 'Sport maydonchasi atrofi', en: 'Sports Ground Perimeter' },
+        title: { uz: 'Sinflararo “Toza hudud” musobaqasi', en: 'Inter-Class “Clean Zone” Challenge' },
+        desc: {
+          uz: 'Har bir sinf o‘ziga biriktirilgan hududni eng sifatli tozalash bo‘yicha bellashadi.',
+          en: 'Classes compete to achieve the cleanest and best-maintained campus eco-zone.'
+        }
+      },
+      {
+        id: 'ev_3',
+        day: '22',
+        month: { uz: 'YAN', en: 'JAN' },
+        time: '14:30',
+        targetArea: 250,
+        participants: 29,
+        location: { uz: 'Kutubxona bog‘chasi', en: 'Library Courtyard Garden' },
+        title: { uz: 'Archa ko‘chatlarini ekish aksiyasi', en: 'Evergreen Sapling Planting Drive' },
+        desc: {
+          uz: 'Maktab hovlisiga 30 dona yangi archa ko‘chati ekish va ularga nomli yorliqlar o‘rnatish.',
+          en: 'Planting 30 new pine saplings across the campus with dedicated class name plaques.'
+        }
+      }
+    ];
+
+    const defaultGalleryData = [
+      {
+        id: 101,
+        type: 'photo',
+        date: '18.12.2026',
+        classTag: '10-"B"',
+        scene: 'pine',
+        title: { uz: 'Markaziy archa xiyobonida hashar', en: 'Cleanup at Central Pine Alley' },
+        caption: {
+          uz: '10-"B" sinfi o‘quvchilari 200 m² maydonni tozalab, yangi archa ko‘chatlari ekishdi.',
+          en: 'Class 10-"B" students cleaned 200 m² and planted fresh pine saplings.'
+        }
+      },
+      {
+        id: 102,
+        type: 'photo',
+        date: '14.12.2026',
+        classTag: '11-"A"',
+        scene: 'garden',
+        title: { uz: 'Maktab oldi gulzorini bezash', en: 'Front School Flowerbed Care' },
+        caption: {
+          uz: '11-"A" sinfi jamoasi kirish qismidagi gulzorlarni tartibga keltirdi.',
+          en: 'Class 11-"A" refreshed the front entrance flowerbeds with great teamwork.'
+        }
+      },
+      {
+        id: 103,
+        type: 'video',
+        date: '10.12.2026',
+        classTag: '9-"A"',
+        duration: '02:15',
+        scene: 'campus',
+        title: { uz: 'Sport maydonchasi eko-aksiyasi', en: 'Sports Ground Eco-Action' },
+        caption: {
+          uz: '9-"A" sinfining bir kunlik obodonlashtirish jarayonidan qisqa videolavha.',
+          en: 'Short highlight reel from Class 9-"A"’s campus cleanup afternoon.'
+        }
+      },
+      {
+        id: 104,
+        type: 'photo',
+        date: '05.12.2026',
+        classTag: '8-"B"',
+        scene: 'saplings',
+        title: { uz: 'Yangi ko‘chatlarni sug‘orish kuni', en: 'Young Saplings Watering Day' },
+        caption: {
+          uz: '8-"B" sinfi o‘quvchilari kutubxona yonidagi yosh daraxtlarni parvarishlamoqda.',
+          en: 'Class 8-"B" students caring for young trees near the school library.'
+        }
+      }
+    ];
+
+    let classesData = JSON.parse(JSON.stringify(defaultClassesData));
+    let eventsData = JSON.parse(JSON.stringify(defaultEventsData));
+    let galleryData = JSON.parse(JSON.stringify(defaultGalleryData));
+
+    // ---------- BUILT-IN ECO SCENE SVGS (NO EXTERNAL IMAGE FAILURES) ----------
+    function getEcoSceneSVG(scene) {
+      const scenes = {
+        pine: `<svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E5F2B"/><stop offset="100%" stop-color="#0F3517"/></linearGradient></defs>
+          <rect width="640" height="400" fill="url(#g1)"/>
+          <circle cx="520" cy="85" r="42" fill="#A5D6A7" opacity="0.25"/>
+          <path d="M0 310 Q160 270 320 305 T640 295 L640 400 L0 400 Z" fill="#2E7D32"/>
+          <polygon points="150,110 95,295 205,295" fill="#43A047"/>
+          <polygon points="290,75 215,305 365,305" fill="#66BB6A"/>
+          <polygon points="445,120 385,298 505,298" fill="#388E3C"/>
+          <rect x="282" y="305" width="16" height="35" fill="#164A20"/>
+        </svg>`,
+        garden: `<svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2E7D32"/><stop offset="100%" stop-color="#164A20"/></linearGradient></defs>
+          <rect width="640" height="400" fill="url(#g2)"/>
+          <path d="M0 280 Q200 240 400 285 T640 265 L640 400 L0 400 Z" fill="#43A047"/>
+          <circle cx="170" cy="245" r="24" fill="#A5D6A7"/><circle cx="240" cy="225" r="30" fill="#81C784"/>
+          <circle cx="330" cy="250" r="26" fill="#C8E6C9"/><circle cx="430" cy="230" r="34" fill="#66BB6A"/>
+          <rect x="255" y="135" width="130" height="75" rx="8" fill="#FFFFFF" opacity="0.18"/>
+          <polygon points="240,140 320,90 400,140" fill="#FFFFFF" opacity="0.28"/>
+        </svg>`,
+        campus: `<svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#14451E"/>
+          <path d="M0 300 L640 260 L640 400 L0 400 Z" fill="#2E7D32"/>
+          <rect x="180" y="150" width="280" height="130" rx="12" fill="#EBF3EC" opacity="0.22"/>
+          <polygon points="160,155 320,85 480,155" fill="#66BB6A" opacity="0.55"/>
+          <circle cx="115" cy="215" r="46" fill="#43A047"/><circle cx="525" cy="205" r="52" fill="#66BB6A"/>
+        </svg>`,
+        saplings: `<svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#1B5E20"/>
+          <path d="M0 315 Q320 275 640 315 L640 400 L0 400 Z" fill="#123D1B"/>
+          <path d="M320 315 V170" stroke="#A5D6A7" stroke-width="10" stroke-linecap="round"/>
+          <path d="M320 220 C265 215 245 170 270 140 C305 145 320 185 320 220 Z" fill="#66BB6A"/>
+          <path d="M320 200 C375 195 395 150 370 120 C335 125 320 165 320 200 Z" fill="#81C784"/>
+        </svg>`
+      };
+      return scenes[scene] || scenes.garden;
+    }
+
+    // ---------- TOAST HELPER (NO alert/confirm) ----------
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('eco-toast');
+      document.getElementById('eco-toast-icon').textContent = icon;
+      document.getElementById('eco-toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // ---------- LANGUAGE SWITCHER (UZ / EN) ----------
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'uz';
+      document.documentElement.lang = currentLang;
+
+      const btnUz = document.getElementById('lang-btn-uz');
+      const btnEn = document.getElementById('lang-btn-en');
+      if (btnUz && btnEn) {
+        const activeCls = 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm';
+        const idleCls = 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep';
+        btnUz.className = currentLang === 'uz' ? activeCls : idleCls;
+        btnEn.className = currentLang === 'en' ? activeCls : idleCls;
+      }
+
+      const dict = translations[currentLang] || translations.uz;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const searchInput = document.getElementById('class-search-input');
+      if (searchInput) {
+        searchInput.placeholder = currentLang === 'uz'
+          ? 'Sinf yoki sardor qidirish...'
+          : 'Search class or captain...';
+      }
+
+      updateSyncBadge(dataSyncState);
+      refreshAllViews();
+    }
+
+    // ---------- SYNC STATUS BADGE ----------
+    function updateSyncBadge(state) {
+      dataSyncState = state === 'github' ? 'github' : 'local';
+      const badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      const dict = translations[currentLang] || translations.uz;
+      const isSynced = dataSyncState === 'github';
+      badge.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${isSynced ? 'bg-emerald-300' : 'bg-amber-300'}"></span>
+        <span>${isSynced ? dict.status_synced : dict.status_local}</span>
+      `;
+    }
+
+    // ---------- INTERACTIVE CARD EFFECTS (SPOTLIGHT + 3D TILT) ----------
+    function attachInteractiveCardEffects() {
+      document.querySelectorAll('.eco-card').forEach((card) => {
+        if (card.dataset.fxBound === '1') return;
+        card.dataset.fxBound = '1';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+
+          const rotateY = ((x / rect.width) - 0.5) * 5;
+          const rotateX = ((y / rect.height) - 0.5) * -5;
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // ---------- SPLASH SCREEN ANIMATION ----------
+    function runSplashAnimation() {
+      const splash = document.getElementById('splash-screen');
+      const wrap = document.getElementById('splash-logo-wrap');
+      if (!splash || !wrap) return;
+
+      splash.classList.remove('splash-zoom-out');
+      wrap.classList.remove('splash-enter', 'splash-zoom-in');
+
+      requestAnimationFrame(() => {
+        wrap.classList.add('splash-enter');
+      });
+
+      setTimeout(() => {
+        wrap.classList.add('splash-zoom-in');
+        splash.classList.add('splash-zoom-out');
+      }, 1150);
+    }
+
+    function replaySplash() {
+      runSplashAnimation();
+    }
+
+    // ---------- SPA ROUTING & MOBILE MENU ----------
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu) return;
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function navigateTo(page, updateHash = true) {
+      const target = validPages.includes(page) ? page : 'about';
+      currentPage = target;
+
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `page-${target}`);
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === target;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('text-eco-deep', isActive);
+      });
+
+      if (updateHash && window.location.hash !== `#${target}`) {
+        try {
+          history.pushState({ page: target }, '', `#${target}`);
+        } catch (e) {
+          window.location.hash = target;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      attachInteractiveCardEffects();
+
+      if (target === 'admin' && !isAdminUnlocked) {
+        setTimeout(() => {
+          const pinInput = document.getElementById('admin-pin-input');
+          if (pinInput) pinInput.focus();
+        }, 120);
+      }
+    }
+
+    function saveLocalData() {
+      const payload = { classes: classesData, events: eventsData, gallery: galleryData };
+      safeSetItem(STORAGE_DATA_KEY, JSON.stringify(payload));
+      updateSyncBadge('local');
+      refreshAllViews();
+    }
+
+    function updateHeroKPIs() {
+      const totalArea = classesData.reduce((sum, c) => sum + (Number(c.totalArea) || 0), 0);
+      const totalTrees = classesData.reduce((sum, c) => sum + (Number(c.trees) || 0), 0);
+      const totalZones = classesData.length;
+      const totalStudents = Math.max(120, classesData.length * 52);
+
+      const elArea = document.getElementById('kpi-total-area');
+      const elZones = document.getElementById('kpi-total-zones');
+      const elTrees = document.getElementById('kpi-total-trees');
+      const elStudents = document.getElementById('kpi-total-students');
+
+      if (elArea) elArea.textContent = totalArea.toLocaleString('en-US');
+      if (elZones) elZones.textContent = totalZones;
+      if (elTrees) elTrees.textContent = totalTrees;
+      if (elStudents) elStudents.textContent = totalStudents;
+    }
+
+    function refreshAllViews() {
+      updateHeroKPIs();
+      renderClasses();
+      renderEvents();
+      renderLeaderboard();
+      renderGallery();
+      if (isAdminUnlocked) {
+        renderAdminClasses();
+        renderAdminEvents();
+        renderAdminFootages();
+      }
+      attachInteractiveCardEffects();
+    }
+
+    async function loadInitialData() {
+      const localRaw = safeGetItem(STORAGE_DATA_KEY, null);
+      if (localRaw) {
+        try {
+          const parsed = JSON.parse(localRaw);
+          if (Array.isArray(parsed.classes)) classesData = parsed.classes;
+          if (Array.isArray(parsed.events)) eventsData = parsed.events;
+          if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+          updateSyncBadge('local');
+          return;
+        } catch (e) {
+          // fallback
+        }
+      }
+
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`);
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed.classes)) classesData = parsed.classes;
+          if (Array.isArray(parsed.events)) eventsData = parsed.events;
+          if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+          updateSyncBadge('github');
+        }
+      } catch (e) {
+        // Fallback silently to built-in default mock data
+      }
+    }
+
+    // ---------- PAGE 2: CLASSES ----------
+    function filterClasses(grade) {
+      currentGradeFilter = grade;
+      document.querySelectorAll('.grade-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-grade') === grade;
+        btn.className = active
+          ? 'grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-eco-deep text-white shadow-sm transition-all'
+          : 'grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-eco-moss text-eco-muted hover:text-eco-deep border border-eco-border transition-all';
+      });
+      renderClasses();
+      attachInteractiveCardEffects();
+    }
+
+    function renderClasses() {
+      const grid = document.getElementById('classes-grid');
+      if (!grid) return;
+      const t = translations[currentLang];
+      const q = (document.getElementById('class-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = classesData.filter((cls) => {
+        const matchGrade = currentGradeFilter === 'all' || cls.gradeGroup === currentGradeFilter;
+        const matchQuery = !q || cls.name.toLowerCase().includes(q) || cls.captain.toLowerCase().includes(q) || cls.zone[currentLang].toLowerCase().includes(q);
+        return matchGrade && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map((cls) => `
+        <div onclick="openClassModal('${cls.id}')" class="eco-card cursor-pointer bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="font-display font-extrabold text-2xl text-eco-deep">${cls.name}</div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-eco-moss text-eco-emerald border border-eco-border">${cls.badge[currentLang]}</span>
+            </div>
+            <div class="text-xs font-semibold text-eco-muted mb-1">📍 ${cls.zone[currentLang]}</div>
+            <div class="text-xs text-eco-muted">👤 ${cls.captain}</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-eco-border/70">
+            <div class="p-3 rounded-2xl bg-eco-canvas">
+              <div class="font-display font-extrabold text-lg text-eco-deep">${cls.totalArea} <span class="text-xs font-bold text-eco-emerald">m²</span></div>
+              <div class="text-[11px] text-eco-muted">${t.stat_area}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-eco-canvas">
+              <div class="font-display font-extrabold text-lg text-eco-emerald">${cls.trees} <span class="text-xs font-bold">${t.trees_unit}</span></div>
+              <div class="text-[11px] text-eco-muted">${t.lb_trees}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-bold text-eco-emerald pt-1">
+            <span>${t.weekly_goal}: ${cls.weeklyProgress}%</span>
+            <span>${t.details_btn}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openClassModal(id) {
+      const cls = classesData.find((c) => c.id === id);
+      if (!cls) return;
+      const t = translations[currentLang];
+
+      document.getElementById('cm-name').textContent = cls.name;
+      document.getElementById('cm-badge').textContent = cls.badge[currentLang];
+      document.getElementById('cm-summary').textContent = cls.summary[currentLang];
+      document.getElementById('cm-area').textContent = `${cls.totalArea} m²`;
+      document.getElementById('cm-trees').textContent = `${cls.trees} ${t.trees_unit}`;
+      document.getElementById('cm-score').textContent = `${cls.activityScore}`;
+      document.getElementById('cm-zone').textContent = cls.zone[currentLang];
+      document.getElementById('cm-captain').textContent = cls.captain;
+      document.getElementById('cm-progress-text').textContent = `${cls.weeklyProgress}%`;
+      document.getElementById('cm-progress-bar').style.width = `${cls.weeklyProgress}%`;
+
+      const modal = document.getElementById('class-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeClassModal() {
+      const modal = document.getElementById('class-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------- PAGE 3: EVENTS & LEADERBOARD ----------
+    function toggleJoinEvent(eventId) {
+      if (joinedEvents.has(eventId)) {
+        joinedEvents.delete(eventId);
+      } else {
+        joinedEvents.add(eventId);
+      }
+      safeSetItem(STORAGE_RSVP_KEY, JSON.stringify([...joinedEvents]));
+      renderEvents();
+      attachInteractiveCardEffects();
+    }
+
+    function renderEvents() {
+      const list = document.getElementById('events-list');
+      if (!list) return;
+      const t = translations[currentLang];
+
+      list.innerHTML = eventsData.map((ev) => {
+        const isJoined = joinedEvents.has(ev.id);
+        const count = (Number(ev.participants) || 0) + (isJoined ? 1 : 0);
+        return `
+          <div class="eco-card bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm flex gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-eco-deep text-white flex flex-col items-center justify-center shrink-0 shadow-eco-sm">
+              <span class="font-display font-extrabold text-xl leading-none">${ev.day}</span>
+              <span class="text-[10px] font-bold tracking-wider text-emerald-300 uppercase mt-1">${ev.month[currentLang]}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display font-bold text-base text-eco-ink">${ev.title[currentLang]}</h3>
+              <p class="mt-1 text-xs text-eco-muted leading-relaxed">${ev.desc[currentLang]}</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-eco-muted">
+                <span>🕒 ${ev.time}</span>
+                <span>📍 ${ev.location[currentLang]}</span>
+                <span>🎯 ${t.target_label}: ${ev.targetArea} m²</span>
+              </div>
+              <div class="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-eco-border/70">
+                <span class="text-xs font-bold text-eco-deep">👥 ${count} ${t.participants_label}</span>
+                <button type="button" onclick="toggleJoinEvent('${ev.id}')" class="btn-shimmer px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${isJoined ? 'bg-eco-moss text-eco-deep border border-eco-emerald' : 'bg-eco-deep hover:bg-eco-emerald text-white'}">
+                  ${isJoined ? t.joined_btn : t.join_btn}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLeaderboardMetric(metric) {
+      currentLbFilter = metric;
+      document.querySelectorAll('.lb-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lb') === metric;
+        btn.className = active
+          ? 'lb-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-eco-deep text-white shadow-sm transition-all'
+          : 'lb-btn px-3 py-1.5 rounded-lg text-xs font-bold text-eco-muted hover:text-eco-deep transition-all';
+      });
+      renderLeaderboard();
+      attachInteractiveCardEffects();
+    }
+
+    function renderLeaderboard() {
+      const podiumEl = document.getElementById('leaderboard-podium');
+      const listEl = document.getElementById('leaderboard-list');
+      if (!podiumEl || !listEl) return;
+      const t = translations[currentLang];
+
+      if (classesData.length === 0) {
+        podiumEl.innerHTML = '';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const sorted = [...classesData].sort((a, b) => (b[currentLbFilter] || 0) - (a[currentLbFilter] || 0));
+      const maxVal = Math.max(1, ...sorted.map((c) => Number(c[currentLbFilter]) || 0));
+      const unit = currentLbFilter === 'totalArea' ? 'm²' : currentLbFilter === 'trees' ? t.trees_unit : t.score_unit;
+
+      const first = sorted[0];
+      const second = sorted[1] || sorted[0];
+      const third = sorted[2] || sorted[0];
+
+      podiumEl.innerHTML = `
+        <div class="eco-card bg-eco-card rounded-2xl p-4 border border-eco-border text-center shadow-eco-sm">
+          <div class="text-xl mb-1">🥈</div>
+          <div class="font-display font-extrabold text-base sm:text-lg text-eco-deep">${second.name}</div>
+          <div class="text-xs font-bold text-eco-emerald mt-0.5">${second[currentLbFilter]} ${unit}</div>
+          <div class="mt-3 h-10 rounded-xl bg-slate-200/80 flex items-center justify-center font-display font-extrabold text-slate-600 text-sm">#2</div>
+        </div>
+        <div class="eco-card bg-eco-deep text-white rounded-2xl p-4 border border-eco-leaf/50 text-center shadow-eco-md -mt-4">
+          <div class="text-2xl mb-1">🥇</div>
+          <div class="font-display font-extrabold text-lg sm:text-xl text-white">${first.name}</div>
+          <div class="text-xs font-bold text-emerald-300 mt-0.5">${first[currentLbFilter]} ${unit}</div>
+          <div class="mt-3 h-14 rounded-xl bg-amber-400/25 border border-amber-300/50 flex items-center justify-center font-display font-extrabold text-amber-300 text-base">#1</div>
+        </div>
+        <div class="eco-card bg-eco-card rounded-2xl p-4 border border-eco-border text-center shadow-eco-sm">
+          <div class="text-xl mb-1">🥉</div>
+          <div class="font-display font-extrabold text-base sm:text-lg text-eco-deep">${third.name}</div>
+          <div class="text-xs font-bold text-eco-emerald mt-0.5">${third[currentLbFilter]} ${unit}</div>
+          <div class="mt-3 h-8 rounded-xl bg-amber-100 flex items-center justify-center font-display font-extrabold text-amber-700 text-sm">#3</div>
+        </div>
+      `;
+
+      listEl.innerHTML = sorted.map((cls, idx) => {
+        const val = Number(cls[currentLbFilter]) || 0;
+        const pct = Math.round((val / maxVal) * 100);
+        return `
+          <div onclick="openClassModal('${cls.id}')" class="eco-card cursor-pointer bg-eco-card rounded-2xl p-4 border border-eco-border shadow-eco-sm">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-eco-moss text-eco-deep font-display font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+                <div>
+                  <div class="font-display font-bold text-sm text-eco-ink">${cls.name}</div>
+                  <div class="text-[11px] text-eco-muted">${cls.zone[currentLang]}</div>
+                </div>
+              </div>
+              <div class="font-display font-extrabold text-sm sm:text-base text-eco-deep">${val} <span class="text-xs font-bold text-eco-emerald">${unit}</span></div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-eco-canvas overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-eco-deep via-eco-emerald to-eco-leaf transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- PAGE 4: FOOTAGES GALLERY ----------
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    function renderGalleryVisual(item, isLightbox = false) {
+      if (item.type === 'video' && item.videoUrl && isLightbox) {
+        const embed = getYouTubeEmbedUrl(item.videoUrl);
+        if (embed) {
+          return `<iframe class="w-full h-full" src="${embed}" title="Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+      }
+      if (item.imageUrl) {
+        return `<img src="${item.imageUrl}" alt="${item.title[currentLang]}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`;
+      }
+      return getEcoSceneSVG(item.scene || 'garden');
+    }
+
+    function filterGallery(type) {
+      currentGalFilter = type;
+      document.querySelectorAll('.gal-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-gal') === type;
+        btn.className = active
+          ? 'gal-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-eco-leaf text-eco-deep transition-all'
+          : 'gal-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all';
+      });
+      renderGallery();
+      attachInteractiveCardEffects();
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('gallery-grid');
+      if (!container) return;
+      const t = translations[currentLang];
+      const items = galleryData.filter((item) => currentGalFilter === 'all' || item.type === currentGalFilter);
+
+      container.innerHTML = items.map((item) => `
+        <div onclick="openLightbox(${item.id})" class="eco-card group cursor-pointer bg-eco-card rounded-3xl overflow-hidden border border-eco-border shadow-eco-sm flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-eco-deep">
+            <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+              ${renderGalleryVisual(item, false)}
+            </div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-eco-deep/85 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                ${item.type === 'video' ? '▶ ' + t.video_tag : '📷 ' + t.photo_tag}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-eco-leaf text-eco-deep text-[10px] font-extrabold">
+                ${item.classTag}
+              </span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-eco-ink">${item.title[currentLang]}</h3>
+              <p class="mt-1.5 text-xs text-eco-muted leading-relaxed">${item.caption[currentLang]}</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-eco-border/70 text-[11px] font-semibold text-eco-muted flex justify-between">
+              <span>📅 ${item.date}</span>
+              <span class="text-eco-emerald font-bold">${t.details_btn}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(id) {
+      const item = galleryData.find((i) => i.id === id);
+      if (!item) return;
+      const t = translations[currentLang];
+
+      document.getElementById('lightbox-visual').innerHTML = renderGalleryVisual(item, true);
+      document.getElementById('lightbox-type').textContent = item.type === 'video' ? `${t.video_tag}${item.duration ? ' • ' + item.duration : ''}` : t.photo_tag;
+      document.getElementById('lightbox-class').textContent = item.classTag;
+      document.getElementById('lightbox-date').textContent = item.date;
+      document.getElementById('lightbox-title').textContent = item.title[currentLang];
+      document.getElementById('lightbox-caption').textContent = item.caption[currentLang];
+
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      document.getElementById('lightbox-visual').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------- ADMIN PANEL: AUTH & TABS ----------
+    let failedAdminAttempts = 0;
+    let adminLockUntil = 0;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    // Secret 5-tap trigger on footer brand text (for mobile admins)
+    function handleSecretAdminTap() {
+      secretTapCount += 1;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        navigateTo('admin');
+        return;
+      }
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1500);
+    }
+
+    // Secret keyboard shortcut: Ctrl + Shift + A (or Cmd + Shift + A)
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        navigateTo('admin');
+      }
+    });
+
+    function toggleAdminPinVisibility() {
+      const input = document.getElementById('admin-pin-input');
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function getGitHubConfig() {
+      try {
+        return JSON.parse(safeGetItem(STORAGE_GH_KEY, '{"owner":"","repo":"","branch":"main","path":"data.json","token":"","pin":"2026"}'));
+      } catch (e) {
+        return { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', pin: '2026' };
+      }
+    }
+
+    function loadGitHubConfigIntoForm() {
+      const cfg = getGitHubConfig();
+      document.getElementById('gh-owner').value = cfg.owner || '';
+      document.getElementById('gh-repo').value = cfg.repo || '';
+      document.getElementById('gh-branch').value = cfg.branch || 'main';
+      document.getElementById('gh-path').value = cfg.path || 'data.json';
+      document.getElementById('gh-token').value = cfg.token || '';
+      document.getElementById('gh-custom-pin').value = cfg.pin || '2026';
+    }
+
+    function unlockAdmin(e) {
+      if (e) e.preventDefault();
+      const errEl = document.getElementById('admin-pin-error');
+      const now = Date.now();
+
+      if (now < adminLockUntil) {
+        const secs = Math.ceil((adminLockUntil - now) / 1000);
+        errEl.textContent = currentLang === 'uz'
+          ? `Ko‘p noto‘g‘ri urinish. ${secs} soniyadan keyin urinib ko‘ring.`
+          : `Too many failed attempts. Try again in ${secs}s.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const inputPin = document.getElementById('admin-pin-input').value.trim();
+      const cfg = getGitHubConfig();
+      const validPin = cfg.pin || '2026';
+
+      if (inputPin === validPin) {
+        failedAdminAttempts = 0;
+        isAdminUnlocked = true;
+        errEl.classList.add('hidden');
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('admin-pin-input').type = 'password';
+        document.getElementById('admin-gate').classList.add('hidden');
+        document.getElementById('admin-workspace').classList.remove('hidden');
+        document.getElementById('admin-header-actions').classList.remove('hidden');
+        document.getElementById('admin-header-actions').classList.add('flex');
+        loadGitHubConfigIntoForm();
+        renderAdminClasses();
+        renderAdminEvents();
+        renderAdminFootages();
+        updateSyncBadge(dataSyncState);
+        showToast(currentLang === 'uz' ? 'Admin panel ochildi' : 'Admin panel unlocked', '🔓');
+      } else {
+        failedAdminAttempts += 1;
+        if (failedAdminAttempts >= 5) {
+          adminLockUntil = Date.now() + 30000;
+          failedAdminAttempts = 0;
+          errEl.textContent = currentLang === 'uz'
+            ? '5 marta noto‘g‘ri kiritildi. 30 soniya kuting.'
+            : '5 failed attempts. Please wait 30 seconds.';
+        } else {
+          errEl.textContent = currentLang === 'uz'
+            ? 'Parol noto‘g‘ri. Qaytadan urinib ko‘ring.'
+            : 'Incorrect password. Please try again.';
+        }
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      document.getElementById('admin-gate').classList.remove('hidden');
+      document.getElementById('admin-workspace').classList.add('hidden');
+      document.getElementById('admin-header-actions').classList.add('hidden');
+      document.getElementById('admin-header-actions').classList.remove('flex');
+      showToast(currentLang === 'uz' ? 'Admin panel yopildi' : 'Admin panel locked', '🔒');
+    }
+
+    function switchAdminTab(tabName) {
+      currentAdminTab = tabName;
+      document.querySelectorAll('.admin-pane').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-admin-tab') === tabName;
+        btn.className = isActive
+          ? 'admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-eco-deep text-white shadow-sm'
+          : 'admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-eco-muted hover:text-eco-deep';
+      });
+    }
+
+    // ---------- ADMIN TAB 1: CLASSES CRUD ----------
+    function renderAdminClasses() {
+      const el = document.getElementById('admin-classes-list');
+      if (!el) return;
+      el.innerHTML = classesData.map((cls) => `
+        <div class="bg-eco-card rounded-2xl p-4 sm:p-5 border border-eco-border shadow-eco-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="min-w-[140px]">
+            <div class="font-display font-extrabold text-lg text-eco-deep">${cls.name}</div>
+            <div class="text-xs text-eco-muted">${cls.captain}</div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1">
+            <div>
+              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Maydon (m²)</label>
+              <input id="edit-area-${cls.id}" type="number" min="0" value="${cls.totalArea}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-deep" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Ko‘chatlar</label>
+              <input id="edit-trees-${cls.id}" type="number" min="0" value="${cls.trees}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-emerald" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Faollik balli</label>
+              <input id="edit-score-${cls.id}" type="number" min="0" max="100" value="${cls.activityScore}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-gold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Hudud (UZ)</label>
+              <input id="edit-zone-${cls.id}" type="text" value="${cls.zone.uz}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-xs font-semibold text-eco-ink" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="adminSaveClass('${cls.id}')" class="px-3.5 py-2 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-bold transition-colors">
+              Saqlash
+            </button>
+            <button type="button" onclick="adminDeleteClass('${cls.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 transition-colors">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adminSaveClass(id) {
+      const cls = classesData.find((c) => c.id === id);
+      if (!cls) return;
+      cls.totalArea = Number(document.getElementById(`edit-area-${id}`).value) || 0;
+      cls.trees = Number(document.getElementById(`edit-trees-${id}`).value) || 0;
+      cls.activityScore = Number(document.getElementById(`edit-score-${id}`).value) || 0;
+      cls.zone.uz = document.getElementById(`edit-zone-${id}`).value.trim() || cls.zone.uz;
+      saveLocalData();
+      showToast(`${cls.name} natijalari yangilandi!`, '✅');
+    }
+
+    function adminDeleteClass(id) {
+      classesData = classesData.filter((c) => c.id !== id);
+      saveLocalData();
+      showToast('Sinf o‘chirildi', '🗑️');
+    }
+
+    function adminAddClass(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-cls-name').value.trim();
+      const gradeGroup = document.getElementById('new-cls-grade').value;
+      const captain = document.getElementById('new-cls-captain').value.trim();
+      const zoneUz = document.getElementById('new-cls-zone-uz').value.trim();
+      const zoneEn = document.getElementById('new-cls-zone-en').value.trim();
+      const totalArea = Number(document.getElementById('new-cls-area').value) || 0;
+      const trees = Number(document.getElementById('new-cls-trees').value) || 0;
+
+      classesData.push({
+        id: 'cls_' + Date.now(),
+        name,
+        gradeGroup,
+        captain,
+        zone: { uz: zoneUz, en: zoneEn },
+        totalArea,
+        trees,
+        activityScore: Math.min(100, Math.round(60 + totalArea / 15)),
+        weeklyProgress: 80,
+        badge: { uz: 'Faol jamoa', en: 'Active Team' },
+        summary: {
+          uz: `${name} sinfi ${zoneUz} hududining ${totalArea} m² qismini obodonlashtirdi.`,
+          en: `Class ${name} maintained ${totalArea} m² of ${zoneEn}.`
+        }
+      });
+      e.target.reset();
+      saveLocalData();
+      showToast(`${name} sinfi qo‘shildi!`, '🌱');
+    }
+
+    // ---------- ADMIN TAB 2: EVENTS CRUD ----------
+    function renderAdminEvents() {
+      const el = document.getElementById('admin-events-list');
+      if (!el) return;
+      el.innerHTML = eventsData.map((ev) => `
+        <div class="bg-eco-card rounded-2xl p-4 border border-eco-border flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-eco-deep text-white flex flex-col items-center justify-center shrink-0 text-xs font-bold">
+              <span>${ev.day}</span>
+              <span class="text-[9px] text-emerald-300">${ev.month.uz}</span>
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm text-eco-ink truncate">${ev.title[currentLang]}</div>
+              <div class="text-xs text-eco-muted">${ev.time} • ${ev.location[currentLang]} • ${ev.targetArea} m²</div>
+            </div>
+          </div>
+          <button type="button" onclick="adminDeleteEvent('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 shrink-0">
+            O‘chirish
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function adminAddEvent(e) {
+      e.preventDefault();
+      const monthUz = document.getElementById('new-ev-month-uz').value.trim().toUpperCase();
+      eventsData.unshift({
+        id: 'ev_' + Date.now(),
+        day: document.getElementById('new-ev-day').value.trim(),
+        month: { uz: monthUz, en: monthUz },
+        time: document.getElementById('new-ev-time').value.trim(),
+        targetArea: Number(document.getElementById('new-ev-area').value) || 100,
+        participants: Number(document.getElementById('new-ev-part').value) || 10,
+        location: {
+          uz: document.getElementById('new-ev-loc-uz').value.trim(),
+          en: document.getElementById('new-ev-loc-en').value.trim()
+        },
+        title: {
+          uz: document.getElementById('new-ev-title-uz').value.trim(),
+          en: document.getElementById('new-ev-title-en').value.trim()
+        },
+        desc: {
+          uz: document.getElementById('new-ev-desc-uz').value.trim(),
+          en: document.getElementById('new-ev-desc-en').value.trim()
+        }
+      });
+      e.target.reset();
+      saveLocalData();
+      showToast('Yangi tadbir qo‘shildi!', '📅');
+    }
+
+    function adminDeleteEvent(id) {
+      eventsData = eventsData.filter((ev) => ev.id !== id);
+      saveLocalData();
+      showToast('Tadbir o‘chirildi', '🗑️');
+    }
+
+    // ---------- ADMIN TAB 3: FOOTAGES CRUD & IMAGE COMPRESSION ----------
+    function renderAdminFootages() {
+      const el = document.getElementById('admin-footages-list');
+      if (!el) return;
+      el.innerHTML = galleryData.map((item) => `
+        <div class="bg-eco-card rounded-2xl overflow-hidden border border-eco-border flex flex-col">
+          <div class="aspect-video bg-eco-deep overflow-hidden">
+            ${renderGalleryVisual(item, false)}
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-xs text-eco-ink truncate">${item.title[currentLang]}</div>
+              <div class="text-[11px] text-eco-muted">${item.classTag} • ${item.date}</div>
+            </div>
+            <button type="button" onclick="adminDeleteFootage(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 shrink-0">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function adminAddFootage(e) {
+      e.preventDefault();
+      const type = document.getElementById('new-gal-type').value;
+      const classTag = document.getElementById('new-gal-class').value.trim();
+      const date = document.getElementById('new-gal-date').value.trim();
+      const titleUz = document.getElementById('new-gal-title-uz').value.trim();
+      const titleEn = document.getElementById('new-gal-title-en').value.trim();
+      const capUz = document.getElementById('new-gal-cap-uz').value.trim();
+      const capEn = document.getElementById('new-gal-cap-en').value.trim();
+      const urlVal = document.getElementById('new-gal-url').value.trim();
+      const fileInput = document.getElementById('new-gal-file');
+
+      let imageUrl = type === 'photo' ? urlVal : '';
+      let videoUrl = type === 'video' ? urlVal : '';
+
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          const dataUrl = await compressImageFile(fileInput.files[0]);
+          const cfg = getGitHubConfig();
+          if (cfg.owner && cfg.repo && cfg.token) {
+            const fileName = `images/eco_${Date.now()}.jpg`;
+            const base64Body = dataUrl.split(',')[1];
+            const uploadRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${fileName}`, {
+              method: 'PUT',
+              headers: {
+                Authorization: `Bearer ${cfg.token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                message: `Upload eco photo ${fileName}`,
+                content: base64Body,
+                branch: cfg.branch || 'main'
+              })
+            });
+            imageUrl = uploadRes.ok ? `./${fileName}` : dataUrl;
+          } else {
+            imageUrl = dataUrl;
+          }
+        } catch (err) {
+          showToast('Rasmni yuklashda xatolik', '⚠️');
+          return;
+        }
+      }
+
+      galleryData.unshift({
+        id: Date.now(),
+        type,
+        date,
+        classTag,
+        scene: 'garden',
+        imageUrl: imageUrl || undefined,
+        videoUrl: videoUrl || undefined,
+        title: { uz: titleUz, en: titleEn },
+        caption: { uz: capUz, en: capEn }
+      });
+
+      e.target.reset();
+      saveLocalData();
+      showToast('Yangi fotolavha qo‘shildi!', '📸');
+    }
+
+    function adminDeleteFootage(id) {
+      galleryData = galleryData.filter((i) => i.id !== id);
+      saveLocalData();
+      showToast('Fotolavha o‘chirildi', '🗑️');
+    }
+
+    // ---------- ADMIN TAB 4: GITHUB API & DATA.JSON ----------
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function setGhStatus(msg, isError = false) {
+      const box = document.getElementById('gh-status-box');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-eco-deep', 'border-emerald-200', 'bg-red-50', 'text-red-700', 'border-red-200');
+      if (isError) {
+        box.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+      } else {
+        box.classList.add('bg-emerald-50', 'text-eco-deep', 'border-emerald-200');
+      }
+      box.textContent = msg;
+    }
+
+    function saveGitHubConfig() {
+      const cfg = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim(),
+        branch: document.getElementById('gh-branch').value.trim() || 'main',
+        path: document.getElementById('gh-path').value.trim() || 'data.json',
+        token: document.getElementById('gh-token').value.trim(),
+        pin: document.getElementById('gh-custom-pin').value.trim() || '2026'
+      };
+      safeSetItem(STORAGE_GH_KEY, JSON.stringify(cfg));
+      setGhStatus('Sozlamalar brauzeringizda xavfsiz saqlandi.');
+      showToast('GitHub sozlamalari saqlandi!', '⚙️');
+      return cfg;
+    }
+
+    async function testGitHubConnection() {
+      const cfg = saveGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        setGhStatus('Iltimos, Username, Repository va Token maydonlarini to‘ldiring.', true);
+        return;
+      }
+      setGhStatus('Ulanish tekshirilmoqda...');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, {
+          headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (res.ok) {
+          const repoInfo = await res.json();
+          setGhStatus(`✅ Ulanish muvaffaqiyatli! Repozitoriya: ${repoInfo.full_name}`);
+          showToast('GitHub ulanishi muvaffaqiyatli!', '✅');
+        } else {
+          setGhStatus(`❌ Xatolik (${res.status}): Repo nomi yoki Token noto‘g‘ri.`, true);
+        }
+      } catch (err) {
+        setGhStatus('❌ Tarmoq xatoligi yuz berdi.', true);
+      }
+    }
+
+    async function publishToGitHub() {
+      const cfg = getGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        switchAdminTab('github');
+        setGhStatus('GitHub’ga saqlash uchun avval Username, Repo va Tokenni kiriting.', true);
+        showToast('Avval GitHub sozlamalarini kiriting', '⚠️');
+        return;
+      }
+
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'data.json'}`;
+      setGhStatus('GitHub’ga yuklanmoqda...');
+
+      try {
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${cfg.branch || 'main'}`, {
+          headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const payload = JSON.stringify({ classes: classesData, events: eventsData, gallery: galleryData }, null, 2);
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: `Update ECO school OLTINSOY data (${new Date().toISOString().slice(0, 10)})`,
+            content: utf8ToBase64(payload),
+            branch: cfg.branch || 'main',
+            ...(sha ? { sha } : {})
+          })
+        });
+
+        if (putRes.ok) {
+          updateSyncBadge('github');
+          setGhStatus('✅ Muvaffaqiyatli! data.json GitHub’da yangilandi. 30–60 soniyada saytda ko‘rinadi.');
+          showToast('GitHub’ga muvaffaqiyatli saqlandi!', '🚀');
+        } else {
+          const errData = await putRes.json().catch(() => ({}));
+          setGhStatus(`❌ Saqlashda xatolik (${putRes.status}): ${errData.message || 'Ruxsat yetarli emas'}`, true);
+        }
+      } catch (err) {
+        setGhStatus('❌ GitHub API bilan bog‘lanishda xatolik.', true);
+      }
+    }
+
+    function downloadDataJson() {
+      const payload = JSON.stringify({ classes: classesData, events: eventsData, gallery: galleryData }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('data.json yuklab olindi!', '⬇');
+    }
+
+    function importDataJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.classes)) classesData = parsed.classes;
+          if (Array.isArray(parsed.events)) eventsData = parsed.events;
+          if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+          saveLocalData();
+          showToast('data.json muvaffaqiyatli yuklandi!', '✅');
+        } catch (err) {
+          showToast('Fayl formati noto‘g‘ri!', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function resetDefaultData() {
+      classesData = JSON.parse(JSON.stringify(defaultClassesData));
+      eventsData = JSON.parse(JSON.stringify(defaultEventsData));
+      galleryData = JSON.parse(JSON.stringify(defaultGalleryData));
+      safeRemoveItem(STORAGE_DATA_KEY);
+      refreshAllViews();
+      showToast('Boshlang‘ich ma’lumotlar tiklandi', '↺');
+    }
+
+    // ---------- INITIALIZE ----------
+    window.addEventListener('hashchange', () => {
+      const hashPage = window.location.hash.replace('#', '');
+      if (validPages.includes(hashPage) && hashPage !== currentPage) {
+        navigateTo(hashPage, false);
+      }
+    });
+
+    window.addEventListener('load', async () => {
+      await loadInitialData();
+      setLanguage('uz');
+      updateHeroKPIs();
+      const initialHash = window.location.hash.replace('#', '');
+      navigateTo(validPages.includes(initialHash) ? initialHash : 'about', false);
+      runSplashAnimation();
+    });
+  </script>
+</body>
+</html>
