@@ -484,36 +484,53 @@
     </section>
 
     <!-- ====================================================================== -->
-    <!-- PAGE 3: UPCOMING EVENTS & LEADERBOARD (#events)                        -->
+    <!-- PAGE 3: PROJECTS, ECO-LESSONS, EVENTS & LEADERBOARD (#events)          -->
     <!-- ====================================================================== -->
     <section id="page-events" class="page-view">
       <div class="hero-eco-mesh text-white py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span data-i18n="events_tag" class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-200 bg-white/12 border border-white/20 px-3.5 py-1 rounded-full mb-3">
-            Harakat va Musobaqa
+            Loyihalar • Eko-darslar • Reyting
           </span>
           <h1 data-i18n="events_title" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
-            Yaqinlashayotgan tadbirlar va Sinflar reytingi
+            Eko-loyihalar, Darslar rejasi va Reyting
           </h1>
           <p data-i18n="events_sub" class="mt-2 text-sm sm:text-base text-emerald-100/90 max-w-2xl">
-            Eko-hasharlarda ishtirok eting va sinfingizni maktab reytingining eng yuqori pog‘onasiga olib chiqing.
+            Xalqaro va maktab eko-loyihalari, ustozlar o‘tadigan muhim atrof-muhit darslari rejasi hamda amaliy tadbirlar bilan tanishing.
           </p>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left Column: Upcoming Events -->
-        <div class="lg:col-span-5 space-y-5">
+        <!-- Left Column: Projects, Planned Eco-Lessons & Events (Read-only for visitors) -->
+        <div class="lg:col-span-6 space-y-5">
           <h2 data-i18n="upcoming_heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
-            Yaqinlashayotgan tadbirlar
+            Loyihalar, Eko-darslar va Tadbirlar
           </h2>
+
+          <!-- Category Filter Tabs -->
+          <div id="event-category-tabs" class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-eco-moss border border-eco-border">
+            <button type="button" data-ev-cat="all" onclick="filterEventsCategory('all')" class="ev-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-eco-deep text-white shadow-sm transition-all">
+              <span data-i18n="filter_all">Barchasi</span>
+            </button>
+            <button type="button" data-ev-cat="project" onclick="filterEventsCategory('project')" class="ev-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-eco-muted hover:text-eco-deep transition-all">
+              🌍 <span data-i18n="cat_projects">Loyihalar</span>
+            </button>
+            <button type="button" data-ev-cat="lesson" onclick="filterEventsCategory('lesson')" class="ev-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-eco-muted hover:text-eco-deep transition-all">
+              📚 <span data-i18n="cat_lessons">Eko-darslar</span>
+            </button>
+            <button type="button" data-ev-cat="cleanup" onclick="filterEventsCategory('cleanup')" class="ev-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-eco-muted hover:text-eco-deep transition-all">
+              🌿 <span data-i18n="cat_events">Tadbirlar</span>
+            </button>
+          </div>
+
           <div id="events-list" class="space-y-4">
             <!-- Rendered via JS -->
           </div>
         </div>
 
         <!-- Right Column: Leaderboard + Top 3 Podium -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 data-i18n="leaderboard_heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
               Sinflar reytingi
@@ -699,30 +716,26 @@
           </div>
         </div>
 
-        <!-- TAB 2: UPCOMING EVENTS MANAGEMENT -->
+        <!-- TAB 2: PROJECTS, ECO-LESSONS & EVENTS MANAGEMENT -->
         <div id="admin-tab-events" class="admin-pane hidden space-y-6">
-          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm">
-            <h3 data-i18n="ae_add_title" class="font-display font-bold text-lg text-eco-ink mb-4">Yangi tadbir qo‘shish</h3>
-            <form onsubmit="adminAddEvent(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <input id="new-ev-title-uz" type="text" placeholder="Tadbir nomi (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <input id="new-ev-title-en" type="text" placeholder="Event title (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <div class="grid grid-cols-3 gap-2">
-                <input id="new-ev-day" type="text" maxlength="2" placeholder="Kun (28)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-                <input id="new-ev-month-uz" type="text" maxlength="4" placeholder="Oy (YAN)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-                <input id="new-ev-time" type="text" placeholder="14:00" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              </div>
-              <input id="new-ev-loc-uz" type="text" placeholder="Manzil (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <input id="new-ev-loc-en" type="text" placeholder="Location (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <div class="grid grid-cols-2 gap-2">
-                <input id="new-ev-area" type="number" min="0" placeholder="Maqsad (m²)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-                <input id="new-ev-part" type="number" min="0" value="15" placeholder="Qatnashchilar" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              </div>
-              <textarea id="new-ev-desc-uz" rows="2" placeholder="Qisqa tavsif (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required></textarea>
-              <textarea id="new-ev-desc-en" rows="2" placeholder="Short description (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required></textarea>
-              <button type="submit" data-i18n="ae_add_btn" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm self-end">
-                + Tadbir qo‘shish
+          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 data-i18n="ae_add_title" class="font-display font-bold text-lg text-eco-ink">Loyihalar, Eko-darslar va Tadbirlarni boshqarish</h3>
+              <p data-i18n="ae_add_sub" class="text-xs sm:text-sm text-eco-muted mt-1">
+                Faqat nomini kiritish kifoya — kvadrat metr (m²) yoki boshqa majburiy maydonlar yo‘q.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openEventFormModal(null, 'project')" class="btn-shimmer px-3.5 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs">
+                🌍 + Loyiha qo‘shish
               </button>
-            </form>
+              <button type="button" onclick="openEventFormModal(null, 'lesson')" class="btn-shimmer px-3.5 py-2.5 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white font-bold text-xs">
+                📚 + Eko-dars rejalashtirish
+              </button>
+              <button type="button" onclick="openEventFormModal(null, 'cleanup')" class="px-3.5 py-2.5 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep border border-eco-border font-bold text-xs transition-colors">
+                🌿 + Tadbir qo‘shish
+              </button>
+            </div>
           </div>
 
           <div id="admin-events-list" class="space-y-3">
@@ -797,8 +810,8 @@
                 <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
               </div>
               <div class="sm:col-span-2">
-                <label data-i18n="gh_pin_label" class="block text-xs font-bold text-eco-muted mb-1">Admin PIN kodini o‘zgartirish (standart: 2026)</label>
-                <input id="gh-custom-pin" type="text" placeholder="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+                <label data-i18n="gh_pin_label" class="block text-xs font-bold text-eco-muted mb-1">Admin PIN kodini o‘zgartirish (standart: 1012)</label>
+                <input id="gh-custom-pin" type="text" placeholder="1012" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
               </div>
             </div>
 
@@ -910,6 +923,172 @@
     </div>
   </div>
 
+  <!-- ==================== PROJECT / LESSON / EVENT ADD & EDIT MODAL ==================== -->
+  <div id="event-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-eco-ink/75 backdrop-blur-sm" onclick="if(event.target===this) closeEventFormModal()">
+    <div class="bg-eco-card rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 border border-eco-border shadow-eco-lg relative">
+      <button type="button" onclick="closeEventFormModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold flex items-center justify-center">✕</button>
+
+      <div class="pr-10">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-eco-moss text-eco-emerald border border-eco-border mb-1.5" data-i18n="evf_badge">Rejalashtirish va Ma’lumot</span>
+        <h3 id="evf-modal-heading" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink">
+          Yangi loyiha, eko-dars yoki tadbir qo‘shish
+        </h3>
+        <p id="evf-modal-sub" class="text-xs text-eco-muted mt-1">
+          Faqat nomini kiritish majburiy — qolgan barcha maydonlar ixtiyoriy.
+        </p>
+      </div>
+
+      <form id="event-unified-form" onsubmit="saveEventFromModal(event)" class="mt-5 space-y-4">
+        <input id="evf-edit-id" type="hidden" value="" />
+        <input id="evf-category" type="hidden" value="project" />
+
+        <!-- Category Selector Cards -->
+        <div>
+          <label class="block text-xs font-bold text-eco-deep mb-2" data-i18n="evf_cat_label">Yo‘nalish turini tanlang:</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-cat-pick="project" onclick="selectEventFormCategory('project')" class="evf-cat-card text-left p-3 rounded-2xl border-2 border-eco-emerald bg-eco-moss/80 transition-all">
+              <div class="font-display font-extrabold text-sm text-eco-deep">🌍 Loyiha / Dastur</div>
+              <div class="text-[11px] text-eco-muted mt-0.5">FXB Climate Advocates va b.</div>
+            </button>
+            <button type="button" data-cat-pick="lesson" onclick="selectEventFormCategory('lesson')" class="evf-cat-card text-left p-3 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/50 transition-all">
+              <div class="font-display font-extrabold text-sm text-eco-deep">📚 Eko-dars (Reja)</div>
+              <div class="text-[11px] text-eco-muted mt-0.5">Ustozlar o‘tadigan darslar</div>
+            </button>
+            <button type="button" data-cat-pick="cleanup" onclick="selectEventFormCategory('cleanup')" class="evf-cat-card text-left p-3 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/50 transition-all">
+              <div class="font-display font-extrabold text-sm text-eco-deep">🌿 Eko-tadbir</div>
+              <div class="text-[11px] text-eco-muted mt-0.5">Aksiya, ko‘chat ekish, hashar</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ONLY REQUIRED FIELD: Title -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-8">
+            <label id="evf-title-label" for="evf-title-uz" class="block text-xs font-bold text-eco-deep mb-1">
+              Loyiha nomi <span class="text-red-600">*</span>
+            </label>
+            <input id="evf-title-uz" type="text" placeholder="Masalan: FXB Climate Advocates dasturi" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm text-eco-ink focus:outline-none focus:border-eco-emerald" required />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="evf-status" class="block text-xs font-bold text-eco-muted mb-1">Holati (ixtiyoriy)</label>
+            <select id="evf-status" class="w-full px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm text-eco-ink focus:outline-none focus:border-eco-emerald">
+              <option value="ongoing">🟢 Faol / Davom etmoqda</option>
+              <option value="planned">📌 Rejalashtirilgan</option>
+              <option value="upcoming">⏳ Yaqinda</option>
+              <option value="completed">✅ O‘tkazildi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Description / Project Info / Lesson Plan (Optional) -->
+        <div>
+          <label id="evf-desc-label" for="evf-desc-uz" class="block text-xs font-bold text-eco-muted mb-1">
+            Loyiha haqida ma’lumot (ixtiyoriy)
+          </label>
+          <textarea id="evf-desc-uz" rows="4" placeholder="Loyiha maqsadi, qanday qatnashish mumkinligi va muhim ma’lumotlarni yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm text-eco-ink focus:outline-none focus:border-eco-emerald"></textarea>
+        </div>
+
+        <!-- Teacher / Coordinator, Target Class & Topic (All Optional - great for Eco-Lessons & Projects) -->
+        <div class="p-4 rounded-2xl bg-eco-moss/45 border border-eco-border/80 space-y-3">
+          <div id="evf-people-heading" class="text-xs font-extrabold text-eco-deep">
+            📋 Qo‘shimcha tafsilotlar (barchasi ixtiyoriy)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label id="evf-teacher-label" for="evf-teacher" class="block text-[11px] font-bold text-eco-muted mb-1">Mas’ul / Koordinator</label>
+              <input id="evf-teacher" type="text" placeholder="Masalan: G. Karimova" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+            </div>
+            <div>
+              <label for="evf-target-class" class="block text-[11px] font-bold text-eco-muted mb-1">Sinf / Kimlar uchun</label>
+              <input id="evf-target-class" type="text" placeholder='Masalan: 8–11-sinflar' class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+            </div>
+            <div>
+              <label id="evf-subject-label" for="evf-subject" class="block text-[11px] font-bold text-eco-muted mb-1">Fan / Yo‘nalish</label>
+              <input id="evf-subject" type="text" placeholder="Masalan: Iqlim va ekologiya" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Schedule & Location -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-bold text-eco-muted mb-1">Kalendar kun / oy (ixtiyoriy)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="evf-day" type="text" maxlength="3" placeholder="Kun (15)" class="w-full px-3 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+              <input id="evf-month" type="text" maxlength="6" placeholder="Oy (FEB)" class="w-full px-3 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm uppercase focus:outline-none focus:border-eco-emerald" />
+            </div>
+          </div>
+          <div class="sm:col-span-4">
+            <label for="evf-date-text" class="block text-[11px] font-bold text-eco-muted mb-1">Muddat / Vaqt (ixtiyoriy)</label>
+            <input id="evf-date-text" type="text" placeholder="14:00 yoki Har chorshanba" class="w-full px-3 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="evf-loc-uz" class="block text-[11px] font-bold text-eco-muted mb-1">Joy / Xona (ixtiyoriy)</label>
+            <input id="evf-loc-uz" type="text" placeholder="204-xona / Faollar zali / Onlayn" class="w-full px-3 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+          </div>
+        </div>
+
+        <!-- Optional External Link -->
+        <div>
+          <label for="evf-link-url" class="block text-[11px] font-bold text-eco-muted mb-1">Havola / Sayt yoki taqdimot linki (ixtiyoriy)</label>
+          <input id="evf-link-url" type="text" placeholder="Masalan: https://fxbclimateadvocates.org" class="w-full px-3.5 py-2 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+        </div>
+
+        <!-- Optional Cleanup Metrics (ONLY shown when category === 'cleanup', still 100% optional!) -->
+        <div id="evf-cleanup-extras" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-eco-canvas border border-dashed border-eco-border">
+          <div>
+            <label for="evf-area" class="block text-[11px] font-bold text-eco-muted mb-1">Maydon m² (ixtiyoriy — bo‘sh qolsa ko‘rinmaydi)</label>
+            <input id="evf-area" type="number" min="0" placeholder="Faqat hashar bo‘lsa (masalan: 150)" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+          </div>
+          <div>
+            <label for="evf-part" class="block text-[11px] font-bold text-eco-muted mb-1">Qatnashchilar soni (ixtiyoriy)</label>
+            <input id="evf-part" type="number" min="0" placeholder="Bo‘sh qolsa ham bo‘ladi" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+          </div>
+        </div>
+
+        <!-- RSVP toggle + Collapsible Optional English Translation -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-eco-ink cursor-pointer">
+            <input id="evf-allow-rsvp" type="checkbox" checked class="w-4 h-4 rounded accent-eco-deep" />
+            <span>“Qatnashaman / Qiziqaman” tugmasini ko‘rsatish</span>
+          </label>
+        </div>
+
+        <details class="rounded-2xl bg-eco-canvas border border-eco-border px-4 py-2.5">
+          <summary class="text-xs font-bold text-eco-muted cursor-pointer select-none">
+            🌐 Inglizcha tarjima qo‘shish (ixtiyoriy — yozmasangiz o‘zbekchasi ko‘rinadi)
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <input id="evf-title-en" type="text" placeholder="Title in English (optional)" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+            <input id="evf-loc-en" type="text" placeholder="Location / Room in English (optional)" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+            <textarea id="evf-desc-en" rows="2" placeholder="Description in English (optional)" class="w-full px-3 py-2 rounded-xl bg-eco-card border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald"></textarea>
+          </div>
+        </details>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeEventFormModal()" class="px-4 py-2.5 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold text-xs sm:text-sm transition-colors">
+            Bekor qilish
+          </button>
+          <button type="submit" id="evf-submit-btn" class="btn-shimmer px-6 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs sm:text-sm shadow-eco-sm">
+            Saqlash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT / LESSON / EVENT DETAIL MODAL ==================== -->
+  <div id="event-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-eco-ink/75 backdrop-blur-sm" onclick="if(event.target===this) closeEventDetailModal()">
+    <div class="bg-eco-card rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 border border-eco-border shadow-eco-lg relative">
+      <button type="button" onclick="closeEventDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep font-bold flex items-center justify-center">✕</button>
+      <div id="edm-badges" class="flex flex-wrap items-center gap-2 pr-10 mb-3"></div>
+      <h3 id="edm-title" class="font-display font-extrabold text-xl sm:text-2xl text-eco-ink leading-snug"></h3>
+      <div id="edm-desc" class="mt-3 text-sm text-eco-muted leading-relaxed whitespace-pre-line"></div>
+      <div id="edm-meta-box" class="mt-5 space-y-2 text-xs sm:text-sm text-eco-ink bg-eco-moss/60 rounded-2xl p-4 border border-eco-border hidden"></div>
+      <div id="edm-actions" class="mt-5 flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-eco-border"></div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="eco-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-eco-deep text-white text-xs sm:text-sm font-semibold shadow-eco-lg border border-eco-leaf/40 flex items-center gap-2.5">
     <span id="eco-toast-icon">✅</span>
@@ -972,6 +1151,7 @@
     let currentLang = 'uz';
     let currentPage = 'about';
     let currentGradeFilter = 'all';
+    let currentEventCategory = 'all';
     let currentLbFilter = 'totalArea';
     let currentGalFilter = 'all';
     let currentAdminTab = 'classes';
@@ -1028,10 +1208,33 @@
         captain_label: "Eko-sardor:",
         weekly_goal: "Haftalik reja",
         details_btn: "Batafsil →",
-        events_tag: "Harakat va Musobaqa",
-        events_title: "Yaqinlashayotgan tadbirlar va Sinflar reytingi",
-        events_sub: "Eko-hasharlarda ishtirok eting va sinfingizni maktab reytingining eng yuqori pog‘onasiga olib chiqing.",
-        upcoming_heading: "Yaqinlashayotgan tadbirlar",
+        events_tag: "Loyihalar • Eko-darslar • Reyting",
+        events_title: "Eko-loyihalar, Darslar rejasi va Reyting",
+        events_sub: "Xalqaro va maktab eko-loyihalari, ustozlar o‘tadigan muhim atrof-muhit darslari rejasi hamda amaliy tadbirlar bilan tanishing.",
+        upcoming_heading: "Loyihalar, Eko-darslar va Tadbirlar",
+        btn_add_activity: "Loyiha / Dars / Tadbir qo‘shish",
+        btn_quick_add: "Qo‘shish",
+        quick_add_project: "+ Loyiha",
+        quick_add_lesson: "+ Eko-dars",
+        quick_add_event: "+ Tadbir",
+        cat_projects: "Loyihalar",
+        cat_lessons: "Eko-darslar",
+        cat_events: "Tadbirlar",
+        type_project: "Loyiha",
+        type_lesson: "Eko-dars",
+        type_cleanup: "Eko-tadbir",
+        status_ongoing: "Faol",
+        status_planned: "Rejada",
+        status_upcoming: "Yaqinda",
+        status_completed: "O‘tkazildi",
+        teacher_label: "Ustoz",
+        coord_label: "Mas’ul",
+        class_target_label: "Sinf",
+        subject_label: "Yo‘nalish",
+        link_open_btn: "Manbaga o‘tish ↗",
+        edit_btn: "Tahrirlash",
+        delete_btn: "O‘chirish",
+        empty_events_msg: "Bu bo‘limda hozircha ma’lumot yo‘q.",
         leaderboard_heading: "Sinflar reytingi",
         lb_area: "Maydon (m²)",
         lb_trees: "Ko‘chatlar",
@@ -1039,9 +1242,10 @@
         trees_unit: "dona",
         score_unit: "ball",
         join_btn: "Qatnashaman",
+        interest_btn: "Qiziqaman",
         joined_btn: "✓ Ro‘yxatdasiz",
-        participants_label: "qatnashchi",
-        target_label: "Maqsad",
+        participants_label: "ishtirokchi",
+        target_label: "Maydon",
         footages_tag: "Galereya",
         footages_title: "Eko-hasharlar va Fotolavhalar",
         footages_sub: "Maktabimiz hududida o‘tkazilgan tozalash va ko‘chat ekish jarayonlaridan eng yorqin lahzalar.",
@@ -1060,20 +1264,21 @@
         gate_desc: "Boshqaruv panelini ochish uchun Admin PIN kodini kiriting.",
         gate_btn: "Panelni ochish",
         atab_classes: "1. Sinflar natijalari",
-        atab_events: "2. Tadbirlar",
+        atab_events: "2. Loyihalar va Darslar",
         atab_footages: "3. Fotolavhalar",
         atab_github: "4. GitHub & Saqlash",
         ac_add_title: "Yangi sinf qo‘shish",
         ac_add_btn: "+ Sinf qo‘shish",
-        ae_add_title: "Yangi tadbir qo‘shish",
-        ae_add_btn: "+ Tadbir qo‘shish",
+        ae_add_title: "Loyihalar, Eko-darslar va Tadbirlarni boshqarish",
+        ae_add_sub: "Faqat nomini kiritish kifoya — kvadrat metr (m²) yoki boshqa majburiy maydonlar yo‘q.",
+        ae_add_btn: "+ Qo‘shish",
         af_add_title: "Yangi foto yoki video qo‘shish",
         af_upload_label: "Kompyuterdan rasm yuklash:",
         af_upload_hint: "Avtomatik siqiladi va GitHub ulangan bo‘lsa images/ papkasiga yuklanadi.",
         af_add_btn: "+ Fotolavha qo‘shish",
         gh_title: "GitHub API ulanishi",
         gh_sub: "Token faqat sizning brauzeringizda (localStorage) saqlanadi va sayt kodiga yozilmaydi.",
-        gh_pin_label: "Admin PIN kodini o‘zgartirish (standart: 2026)",
+        gh_pin_label: "Admin PIN kodini o‘zgartirish (standart: 1012)",
         gh_save_cfg: "Sozlamalarni saqlash",
         gh_test_btn: "Ulanishni tekshirish",
         offline_title: "data.json bilan ishlash (Oflayn)",
@@ -1121,20 +1326,44 @@
         captain_label: "Eco-Captain:",
         weekly_goal: "Weekly Goal",
         details_btn: "Details →",
-        events_tag: "Action & Competition",
-        events_title: "Upcoming Events & Class Leaderboard",
-        events_sub: "Join upcoming campus cleanups and help your class climb to the top of the podium.",
-        upcoming_heading: "Upcoming Events",
+        events_tag: "Projects • Eco-Lessons • Leaderboard",
+        events_title: "Eco-Projects, Planned Lessons & Leaderboard",
+        events_sub: "Explore international & school eco-projects (such as FXB Climate Advocates), planned teacher-led environmental lessons, and campus events.",
+        upcoming_heading: "Projects, Eco-Lessons & Events",
+        btn_add_activity: "Add Project / Lesson / Event",
+        btn_quick_add: "Add New",
+        quick_add_project: "+ Project",
+        quick_add_lesson: "+ Eco-Lesson",
+        quick_add_event: "+ Event",
+        cat_projects: "Projects",
+        cat_lessons: "Eco-Lessons",
+        cat_events: "Events",
+        type_project: "Project",
+        type_lesson: "Eco-Lesson",
+        type_cleanup: "Eco-Event",
+        status_ongoing: "Active",
+        status_planned: "Planned",
+        status_upcoming: "Upcoming",
+        status_completed: "Completed",
+        teacher_label: "Teacher",
+        coord_label: "Coordinator",
+        class_target_label: "Classes",
+        subject_label: "Topic",
+        link_open_btn: "Open Link ↗",
+        edit_btn: "Edit",
+        delete_btn: "Delete",
+        empty_events_msg: "No items in this category yet.",
         leaderboard_heading: "Class Leaderboard",
         lb_area: "Area (m²)",
         lb_trees: "Saplings",
         lb_score: "Activity Score",
         trees_unit: "trees",
         score_unit: "pts",
-        join_btn: "Join Event",
+        join_btn: "Join",
+        interest_btn: "Interested",
         joined_btn: "✓ Joined",
-        participants_label: "participants",
-        target_label: "Target",
+        participants_label: "joined",
+        target_label: "Area",
         footages_tag: "Gallery",
         footages_title: "Eco-Cleanups & Footages",
         footages_sub: "Highlights from our campus cleanups, tree-planting days, and student teamwork.",
@@ -1153,20 +1382,21 @@
         gate_desc: "Enter your Admin PIN to unlock the management dashboard.",
         gate_btn: "Unlock Panel",
         atab_classes: "1. Class Results",
-        atab_events: "2. Upcoming Events",
+        atab_events: "2. Projects & Lessons",
         atab_footages: "3. Footages",
         atab_github: "4. GitHub & Sync",
         ac_add_title: "Add New Class",
         ac_add_btn: "+ Add Class",
-        ae_add_title: "Add Upcoming Event",
-        ae_add_btn: "+ Add Event",
+        ae_add_title: "Manage Projects, Eco-Lessons & Events",
+        ae_add_sub: "Only the title is required — no forced square-meter (m²) or extra fields.",
+        ae_add_btn: "+ Add New",
         af_add_title: "Add Photo or Video",
         af_upload_label: "Upload image from computer:",
         af_upload_hint: "Auto-compressed and uploaded to images/ folder when GitHub API is connected.",
         af_add_btn: "+ Add Footage",
         gh_title: "GitHub API Configuration",
         gh_sub: "Your token is stored ONLY in your browser (localStorage) and is never hardcoded.",
-        gh_pin_label: "Change Admin PIN (default: 2026)",
+        gh_pin_label: "Change Admin PIN (default: 1012)",
         gh_save_cfg: "Save Settings",
         gh_test_btn: "Test Connection",
         offline_title: "Offline data.json Tools",
@@ -1284,45 +1514,72 @@
 
     const defaultEventsData = [
       {
-        id: 'ev_1',
-        day: '28',
-        month: { uz: 'DEK', en: 'DEC' },
-        time: '14:00',
-        targetArea: 400,
-        participants: 46,
-        location: { uz: 'Markaziy archa xiyoboni', en: 'Central Pine Alley' },
-        title: { uz: 'Yil yakuni “Yashil xiyobon” hashari', en: 'Year-End “Green Alley” Cleanup' },
+        id: 'ev_proj_fxb',
+        category: 'project',
+        status: 'ongoing',
+        day: '',
+        month: { uz: '', en: '' },
+        time: '',
+        targetArea: null,
+        participants: 24,
+        allowRsvp: true,
+        teacher: 'Eko-maktab koordinatorlari',
+        targetClass: '8–11-sinf o‘quvchilari',
+        subject: 'Iqlim o‘zgarishi va global tashabbuslar',
+        linkUrl: 'https://www.fxbclimateadvocates.org',
+        location: { uz: 'Maktab Eko-klubi / Onlayn', en: 'School Eco-Club / Online' },
+        title: {
+          uz: 'FXB Climate Advocates — Yosh iqlim himoyachilari',
+          en: 'FXB Climate Advocates — Youth Climate Program'
+        },
         desc: {
-          uz: 'Yangi yil oldidan maktab kirish xiyobonini tozalash va qishki parvarish ishlarini bajarish.',
-          en: 'Pre-New Year campus entrance cleanup and winter care for our evergreen pines.'
+          uz: 'Yoshlarni iqlim o‘zgarishiga qarshi amaliy loyihalar yaratishga tayyorlovchi xalqaro ta’lim va tashabbus dasturi.',
+          en: 'International youth program empowering students to design practical climate action projects at school and in the community.'
         }
       },
       {
-        id: 'ev_2',
-        day: '10',
+        id: 'ev_les_1',
+        category: 'lesson',
+        status: 'planned',
+        day: '15',
         month: { uz: 'YAN', en: 'JAN' },
-        time: '13:30',
-        targetArea: 300,
-        participants: 34,
-        location: { uz: 'Sport maydonchasi atrofi', en: 'Sports Ground Perimeter' },
-        title: { uz: 'Sinflararo “Toza hudud” musobaqasi', en: 'Inter-Class “Clean Zone” Challenge' },
+        time: '10:20 (3-soat)',
+        targetArea: null,
+        participants: null,
+        allowRsvp: false,
+        teacher: 'Tabiiy fanlar ustozlari',
+        targetClass: '9–10-sinflar',
+        subject: 'Atrof-muhit va suv resurslari',
+        linkUrl: '',
+        location: { uz: 'Biologiya xonasi', en: 'Biology Classroom' },
+        title: {
+          uz: 'Iqlim o‘zgarishi va suvni tejash madaniyati (Ochiq eko-dars)',
+          en: 'Climate Change & Water Conservation (Open Eco-Lesson)'
+        },
         desc: {
-          uz: 'Har bir sinf o‘ziga biriktirilgan hududni eng sifatli tozalash bo‘yicha bellashadi.',
-          en: 'Classes compete to achieve the cleanest and best-maintained campus eco-zone.'
+          uz: 'Ustozlar tomonidan o‘tiladigan maxsus ekologik dars: Oltinsoy hududida suv resurslarini asrash, chiqindilarni kamaytirish va kundalik eko-odatlar haqida taqdimot hamda muhokama.',
+          en: 'Teacher-led environmental lesson covering local water conservation, waste reduction, and daily sustainable habits.'
         }
       },
       {
         id: 'ev_3',
+        category: 'cleanup',
+        status: 'upcoming',
         day: '22',
         month: { uz: 'YAN', en: 'JAN' },
         time: '14:30',
-        targetArea: 250,
+        targetArea: null,
         participants: 29,
+        allowRsvp: true,
+        teacher: '',
+        targetClass: 'Barcha sinf sardorlari',
+        subject: 'Ko‘kalamzorlashtirish',
+        linkUrl: '',
         location: { uz: 'Kutubxona bog‘chasi', en: 'Library Courtyard Garden' },
-        title: { uz: 'Archa ko‘chatlarini ekish aksiyasi', en: 'Evergreen Sapling Planting Drive' },
+        title: { uz: 'Archa ko‘chatlarini ekish va parvarishlash aksiyasi', en: 'Evergreen Sapling Planting Drive' },
         desc: {
-          uz: 'Maktab hovlisiga 30 dona yangi archa ko‘chati ekish va ularga nomli yorliqlar o‘rnatish.',
-          en: 'Planting 30 new pine saplings across the campus with dedicated class name plaques.'
+          uz: 'Maktab hovlisiga yangi manzarali ko‘chatlar ekish va ularga sinf nomli yorliqlar o‘rnatish.',
+          en: 'Planting new ornamental saplings across the campus with dedicated class name plaques.'
         }
       }
     ];
@@ -1614,7 +1871,13 @@
         try {
           const parsed = JSON.parse(localRaw);
           if (Array.isArray(parsed.classes)) classesData = parsed.classes;
-          if (Array.isArray(parsed.events)) eventsData = parsed.events;
+          const isLegacyDefaultEvents =
+            Array.isArray(parsed.events) &&
+            parsed.events.length === 3 &&
+            parsed.events.every((e) => ['ev_1', 'ev_2', 'ev_3'].includes(e.id) && !e.category);
+          if (Array.isArray(parsed.events) && !isLegacyDefaultEvents) {
+            eventsData = parsed.events;
+          }
           if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
           updateSyncBadge('local');
           return;
@@ -1719,7 +1982,104 @@
       modal.classList.remove('flex');
     }
 
-    // ---------- PAGE 3: EVENTS & LEADERBOARD ----------
+    // ---------- PAGE 3: PROJECTS, ECO-LESSONS, EVENTS & LEADERBOARD ----------
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getLocalizedField(field) {
+      if (!field) return '';
+      if (typeof field === 'string') return field;
+      return field[currentLang] || field.uz || field.en || '';
+    }
+
+    function normalizeSafeUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function normalizeEventItem(ev) {
+      const cat = ['project', 'lesson', 'cleanup'].includes(ev.category) ? ev.category : 'cleanup';
+      const areaNum = ev.targetArea !== null && ev.targetArea !== undefined && ev.targetArea !== '' && Number(ev.targetArea) > 0
+        ? Number(ev.targetArea)
+        : null;
+      const hasPart = ev.participants !== null && ev.participants !== undefined && ev.participants !== '';
+      return {
+        ...ev,
+        category: cat,
+        status: ev.status || (cat === 'project' ? 'ongoing' : cat === 'lesson' ? 'planned' : 'upcoming'),
+        day: String(ev.day || '').trim(),
+        month: typeof ev.month === 'object' && ev.month ? ev.month : { uz: String(ev.month || ''), en: String(ev.month || '') },
+        time: String(ev.time || ev.dateText || '').trim(),
+        targetArea: areaNum,
+        participants: hasPart ? Number(ev.participants) : null,
+        allowRsvp: ev.allowRsvp !== undefined ? Boolean(ev.allowRsvp) : cat !== 'lesson',
+        teacher: String(ev.teacher || '').trim(),
+        targetClass: String(ev.targetClass || '').trim(),
+        subject: String(ev.subject || '').trim(),
+        linkUrl: String(ev.linkUrl || '').trim(),
+        location: typeof ev.location === 'object' && ev.location ? ev.location : { uz: String(ev.location || ''), en: String(ev.location || '') },
+        title: typeof ev.title === 'object' && ev.title ? ev.title : { uz: String(ev.title || ''), en: String(ev.title || '') },
+        desc: typeof ev.desc === 'object' && ev.desc ? ev.desc : { uz: String(ev.desc || ''), en: String(ev.desc || '') }
+      };
+    }
+
+    function getCategoryMeta(cat) {
+      const t = translations[currentLang];
+      if (cat === 'project') {
+        return {
+          icon: '🌍',
+          label: t.type_project,
+          pillCls: 'bg-emerald-100 text-eco-deep border-emerald-300',
+          boxCls: 'bg-gradient-to-br from-eco-deep to-eco-emerald text-white'
+        };
+      }
+      if (cat === 'lesson') {
+        return {
+          icon: '📚',
+          label: t.type_lesson,
+          pillCls: 'bg-amber-100/90 text-amber-900 border-amber-300',
+          boxCls: 'bg-gradient-to-br from-amber-600 to-amber-700 text-white'
+        };
+      }
+      return {
+        icon: '🌿',
+        label: t.type_cleanup,
+        pillCls: 'bg-eco-moss text-eco-deep border-eco-border',
+        boxCls: 'bg-eco-deep text-white'
+      };
+    }
+
+    function getStatusMeta(status) {
+      const t = translations[currentLang];
+      const map = {
+        ongoing: { label: '🟢 ' + t.status_ongoing, cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        planned: { label: '📌 ' + t.status_planned, cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        upcoming: { label: '⏳ ' + t.status_upcoming, cls: 'bg-sky-50 text-sky-800 border-sky-200' },
+        completed: { label: '✅ ' + t.status_completed, cls: 'bg-slate-100 text-slate-700 border-slate-300' }
+      };
+      return map[status] || null;
+    }
+
+    function filterEventsCategory(cat) {
+      currentEventCategory = cat;
+      document.querySelectorAll('.ev-cat-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-ev-cat') === cat;
+        btn.className = active
+          ? 'ev-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-eco-deep text-white shadow-sm transition-all'
+          : 'ev-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-eco-muted hover:text-eco-deep transition-all';
+      });
+      renderEvents();
+      attachInteractiveCardEffects();
+    }
+
     function toggleJoinEvent(eventId) {
       if (joinedEvents.has(eventId)) {
         joinedEvents.delete(eventId);
@@ -1736,33 +2096,381 @@
       if (!list) return;
       const t = translations[currentLang];
 
-      list.innerHTML = eventsData.map((ev) => {
+      const normalizedAll = eventsData.map(normalizeEventItem);
+      const filtered = normalizedAll.filter((ev) => currentEventCategory === 'all' || ev.category === currentEventCategory);
+
+      // Update counts on category filter buttons
+      const counts = {
+        all: normalizedAll.length,
+        project: normalizedAll.filter((e) => e.category === 'project').length,
+        lesson: normalizedAll.filter((e) => e.category === 'lesson').length,
+        cleanup: normalizedAll.filter((e) => e.category === 'cleanup').length
+      };
+      document.querySelectorAll('.ev-cat-btn').forEach((btn) => {
+        const cat = btn.getAttribute('data-ev-cat');
+        let badge = btn.querySelector('.ev-count-pill');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'ev-count-pill ml-1 px-1.5 py-0.2 rounded-md text-[10px] opacity-80 bg-black/10';
+          btn.appendChild(badge);
+        }
+        badge.textContent = counts[cat] ?? 0;
+      });
+
+      if (filtered.length === 0) {
+        const viewCat = currentEventCategory === 'all' ? 'project' : currentEventCategory;
+        list.innerHTML = `
+          <div class="bg-eco-card rounded-3xl p-8 border border-dashed border-eco-border text-center space-y-2">
+            <div class="text-3xl">${getCategoryMeta(viewCat).icon}</div>
+            <div class="font-display font-bold text-sm text-eco-muted">${escapeHtml(t.empty_events_msg)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map((ev) => {
         const isJoined = joinedEvents.has(ev.id);
-        const count = (Number(ev.participants) || 0) + (isJoined ? 1 : 0);
+        const baseCount = ev.participants !== null ? ev.participants : 0;
+        const count = baseCount + (isJoined ? 1 : 0);
+        const catMeta = getCategoryMeta(ev.category);
+        const statusMeta = getStatusMeta(ev.status);
+        const titleText = getLocalizedField(ev.title);
+        const descText = getLocalizedField(ev.desc);
+        const locText = getLocalizedField(ev.location);
+        const monthText = getLocalizedField(ev.month);
+        const safeId = escapeHtml(ev.id);
+
+        const leftBadgeHtml = ev.day
+          ? `<div class="w-16 h-16 rounded-2xl ${catMeta.boxCls} flex flex-col items-center justify-center shrink-0 shadow-eco-sm">
+               <span class="font-display font-extrabold text-xl leading-none">${escapeHtml(ev.day)}</span>
+               ${monthText ? `<span class="text-[10px] font-bold tracking-wider text-white/90 uppercase mt-1">${escapeHtml(monthText)}</span>` : ''}
+             </div>`
+          : `<div class="w-14 h-14 rounded-2xl ${catMeta.boxCls} flex items-center justify-center shrink-0 shadow-eco-sm text-2xl">
+               ${catMeta.icon}
+             </div>`;
+
+        const metaChips = [];
+        if (ev.teacher) {
+          const roleLbl = ev.category === 'lesson' ? t.teacher_label : t.coord_label;
+          metaChips.push(`<span>${ev.category === 'lesson' ? '👩‍🏫' : '👤'} ${escapeHtml(roleLbl)}: <strong class="text-eco-ink">${escapeHtml(ev.teacher)}</strong></span>`);
+        }
+        if (ev.targetClass) {
+          metaChips.push(`<span>🎓 ${escapeHtml(ev.targetClass)}</span>`);
+        }
+        if (ev.subject) {
+          metaChips.push(`<span>🏷️ ${escapeHtml(ev.subject)}</span>`);
+        }
+        if (ev.time) {
+          metaChips.push(`<span>🕒 ${escapeHtml(ev.time)}</span>`);
+        }
+        if (locText) {
+          metaChips.push(`<span>📍 ${escapeHtml(locText)}</span>`);
+        }
+        if (ev.targetArea) {
+          metaChips.push(`<span>📐 ${escapeHtml(t.target_label)}: ${escapeHtml(ev.targetArea)} m²</span>`);
+        }
+
+        const safeHref = ev.linkUrl ? normalizeSafeUrl(ev.linkUrl) : '';
+
         return `
           <div class="eco-card bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm flex gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-eco-deep text-white flex flex-col items-center justify-center shrink-0 shadow-eco-sm">
-              <span class="font-display font-extrabold text-xl leading-none">${ev.day}</span>
-              <span class="text-[10px] font-bold tracking-wider text-emerald-300 uppercase mt-1">${ev.month[currentLang]}</span>
-            </div>
+            ${leftBadgeHtml}
             <div class="flex-1 min-w-0">
-              <h3 class="font-display font-bold text-base text-eco-ink">${ev.title[currentLang]}</h3>
-              <p class="mt-1 text-xs text-eco-muted leading-relaxed">${ev.desc[currentLang]}</p>
-              <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-eco-muted">
-                <span>🕒 ${ev.time}</span>
-                <span>📍 ${ev.location[currentLang]}</span>
-                <span>🎯 ${t.target_label}: ${ev.targetArea} m²</span>
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${catMeta.pillCls}">
+                  ${catMeta.icon} ${escapeHtml(catMeta.label)}
+                </span>
+                ${statusMeta ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusMeta.cls}">${escapeHtml(statusMeta.label)}</span>` : ''}
               </div>
-              <div class="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-eco-border/70">
-                <span class="text-xs font-bold text-eco-deep">👥 ${count} ${t.participants_label}</span>
-                <button type="button" onclick="toggleJoinEvent('${ev.id}')" class="btn-shimmer px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${isJoined ? 'bg-eco-moss text-eco-deep border border-eco-emerald' : 'bg-eco-deep hover:bg-eco-emerald text-white'}">
-                  ${isJoined ? t.joined_btn : t.join_btn}
-                </button>
+
+              <h3 onclick="openEventDetailModal('${safeId}')" class="cursor-pointer font-display font-bold text-base text-eco-ink hover:text-eco-emerald transition-colors">
+                ${escapeHtml(titleText)}
+              </h3>
+              ${descText ? `<p class="mt-1 text-xs text-eco-muted leading-relaxed line-clamp-3 whitespace-pre-line">${escapeHtml(descText)}</p>` : ''}
+
+              ${metaChips.length > 0 ? `<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold text-eco-muted">${metaChips.join('')}</div>` : ''}
+
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-eco-border/70">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="openEventDetailModal('${safeId}')" class="text-xs font-extrabold text-eco-emerald hover:text-eco-deep transition-colors">
+                    ${escapeHtml(t.details_btn)}
+                  </button>
+                  ${safeHref ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-eco-deep underline hover:text-eco-emerald">${escapeHtml(t.link_open_btn)}</a>` : ''}
+                </div>
+
+                ${ev.allowRsvp ? `
+                  <div class="flex items-center gap-2.5">
+                    ${(ev.participants !== null || count > 0) ? `<span class="text-[11px] font-bold text-eco-muted">👥 ${count} ${escapeHtml(t.participants_label)}</span>` : ''}
+                    <button type="button" onclick="toggleJoinEvent('${safeId}')" class="btn-shimmer px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${isJoined ? 'bg-eco-moss text-eco-deep border border-eco-emerald' : 'bg-eco-deep hover:bg-eco-emerald text-white'}">
+                      ${escapeHtml(isJoined ? t.joined_btn : (ev.category === 'project' ? t.interest_btn : t.join_btn))}
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    // ---------- UNIFIED PROJECT / LESSON / EVENT FORM & DETAIL MODALS ----------
+    function selectEventFormCategory(cat) {
+      const validCat = ['project', 'lesson', 'cleanup'].includes(cat) ? cat : 'project';
+      document.getElementById('evf-category').value = validCat;
+
+      document.querySelectorAll('.evf-cat-card').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-cat-pick') === validCat;
+        btn.className = isSelected
+          ? 'evf-cat-card text-left p-3 rounded-2xl border-2 border-eco-emerald bg-eco-moss/80 shadow-eco-sm transition-all'
+          : 'evf-cat-card text-left p-3 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/50 transition-all';
+      });
+
+      const titleLabel = document.getElementById('evf-title-label');
+      const titleInput = document.getElementById('evf-title-uz');
+      const descLabel = document.getElementById('evf-desc-label');
+      const descInput = document.getElementById('evf-desc-uz');
+      const teacherLabel = document.getElementById('evf-teacher-label');
+      const teacherInput = document.getElementById('evf-teacher');
+      const subjectLabel = document.getElementById('evf-subject-label');
+      const subjectInput = document.getElementById('evf-subject');
+      const cleanupExtras = document.getElementById('evf-cleanup-extras');
+      const statusSelect = document.getElementById('evf-status');
+      const rsvpCheck = document.getElementById('evf-allow-rsvp');
+      const isEditing = Boolean(document.getElementById('evf-edit-id').value);
+
+      if (validCat === 'project') {
+        titleLabel.innerHTML = 'Loyiha nomi <span class="text-red-600">*</span>';
+        titleInput.placeholder = 'Masalan: FXB Climate Advocates dasturi';
+        descLabel.textContent = 'Loyiha haqida ma’lumot (ixtiyoriy)';
+        descInput.placeholder = 'Loyiha maqsadi, bosqichlari, qanday qatnashish mumkinligi haqida batafsil...';
+        teacherLabel.textContent = 'Koordinator / Mas’ul (ixtiyoriy)';
+        teacherInput.placeholder = 'Masalan: Eko-klub rahbari';
+        subjectLabel.textContent = 'Yo‘nalish (ixtiyoriy)';
+        subjectInput.placeholder = 'Masalan: Iqlim advokatsiyasi';
+        cleanupExtras.classList.add('hidden');
+        cleanupExtras.classList.remove('grid');
+        if (!isEditing) {
+          statusSelect.value = 'ongoing';
+          rsvpCheck.checked = true;
+        }
+      } else if (validCat === 'lesson') {
+        titleLabel.innerHTML = 'Eko-dars mavzusi <span class="text-red-600">*</span>';
+        titleInput.placeholder = 'Masalan: Iqlim o‘zgarishi va suv resurslarini asrash';
+        descLabel.textContent = 'Dars rejasi / muhim ekologik nuqtalar (ixtiyoriy)';
+        descInput.placeholder = 'Ustoz darsda qaysi ekologik mavzularni yoritishi va amaliy topshiriqlar...';
+        teacherLabel.textContent = 'Dars o‘tuvchi ustoz (ixtiyoriy)';
+        teacherInput.placeholder = 'Masalan: G. Karimova (Biologiya)';
+        subjectLabel.textContent = 'Fan / Dars turi (ixtiyoriy)';
+        subjectInput.placeholder = 'Masalan: Ekologiya soati / Biologiya';
+        cleanupExtras.classList.add('hidden');
+        cleanupExtras.classList.remove('grid');
+        if (!isEditing) {
+          statusSelect.value = 'planned';
+          rsvpCheck.checked = false;
+        }
+      } else {
+        titleLabel.innerHTML = 'Tadbir nomi <span class="text-red-600">*</span>';
+        titleInput.placeholder = 'Masalan: Bahorgi ko‘chat ekish aksiyasi';
+        descLabel.textContent = 'Tadbir tavsifi (ixtiyoriy)';
+        descInput.placeholder = 'Tadbir haqida qisqacha izoh...';
+        teacherLabel.textContent = 'Mas’ul ustoz yoki sardor (ixtiyoriy)';
+        teacherInput.placeholder = 'Masalan: Maktab eko-sardori';
+        subjectLabel.textContent = 'Yo‘nalish (ixtiyoriy)';
+        subjectInput.placeholder = 'Masalan: Ko‘kalamzorlashtirish';
+        cleanupExtras.classList.remove('hidden');
+        cleanupExtras.classList.add('grid');
+        if (!isEditing) {
+          statusSelect.value = 'upcoming';
+          rsvpCheck.checked = true;
+        }
+      }
+    }
+
+    function openEventFormModal(editId = null, presetCategory = null) {
+      if (!isAdminUnlocked) return;
+      const form = document.getElementById('event-unified-form');
+      form.reset();
+      document.getElementById('evf-edit-id').value = '';
+
+      const heading = document.getElementById('evf-modal-heading');
+      const submitBtn = document.getElementById('evf-submit-btn');
+
+      if (editId) {
+        const raw = eventsData.find((item) => item.id === editId);
+        if (!raw) return;
+        const ev = normalizeEventItem(raw);
+        document.getElementById('evf-edit-id').value = ev.id;
+        selectEventFormCategory(ev.category);
+
+        document.getElementById('evf-title-uz').value = ev.title.uz || ev.title.en || '';
+        document.getElementById('evf-title-en').value = ev.title.en !== ev.title.uz ? (ev.title.en || '') : '';
+        document.getElementById('evf-status').value = ev.status || 'ongoing';
+        document.getElementById('evf-desc-uz').value = ev.desc.uz || ev.desc.en || '';
+        document.getElementById('evf-desc-en').value = ev.desc.en !== ev.desc.uz ? (ev.desc.en || '') : '';
+        document.getElementById('evf-teacher').value = ev.teacher || '';
+        document.getElementById('evf-target-class').value = ev.targetClass || '';
+        document.getElementById('evf-subject').value = ev.subject || '';
+        document.getElementById('evf-day').value = ev.day || '';
+        document.getElementById('evf-month').value = ev.month.uz || ev.month.en || '';
+        document.getElementById('evf-date-text').value = ev.time || '';
+        document.getElementById('evf-loc-uz').value = ev.location.uz || ev.location.en || '';
+        document.getElementById('evf-loc-en').value = ev.location.en !== ev.location.uz ? (ev.location.en || '') : '';
+        document.getElementById('evf-link-url').value = ev.linkUrl || '';
+        document.getElementById('evf-area').value = ev.targetArea ? ev.targetArea : '';
+        document.getElementById('evf-part').value = ev.participants !== null ? ev.participants : '';
+        document.getElementById('evf-allow-rsvp').checked = Boolean(ev.allowRsvp);
+
+        heading.textContent = currentLang === 'uz' ? 'Ma’lumotni tahrirlash' : 'Edit Item';
+        submitBtn.textContent = currentLang === 'uz' ? 'O‘zgarishlarni saqlash' : 'Save Changes';
+      } else {
+        const defaultCat = presetCategory || (currentEventCategory !== 'all' ? currentEventCategory : 'project');
+        selectEventFormCategory(defaultCat);
+        heading.textContent = currentLang === 'uz'
+          ? 'Yangi loyiha, eko-dars yoki tadbir qo‘shish'
+          : 'Add Project, Eco-Lesson, or Event';
+        submitBtn.textContent = currentLang === 'uz' ? 'Qo‘shish va saqlash' : 'Add & Save';
+      }
+
+      const modal = document.getElementById('event-form-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('evf-title-uz')?.focus(), 80);
+    }
+
+    function closeEventFormModal() {
+      const modal = document.getElementById('event-form-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEventFromModal(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const editId = document.getElementById('evf-edit-id').value.trim();
+      const category = document.getElementById('evf-category').value || 'project';
+      const titleUz = document.getElementById('evf-title-uz').value.trim();
+      if (!titleUz) return;
+
+      const titleEn = document.getElementById('evf-title-en').value.trim() || titleUz;
+      const descUz = document.getElementById('evf-desc-uz').value.trim();
+      const descEn = document.getElementById('evf-desc-en').value.trim() || descUz;
+      const locUz = document.getElementById('evf-loc-uz').value.trim();
+      const locEn = document.getElementById('evf-loc-en').value.trim() || locUz;
+      const monthRaw = document.getElementById('evf-month').value.trim().toUpperCase();
+      const areaRaw = document.getElementById('evf-area').value.trim();
+      const partRaw = document.getElementById('evf-part').value.trim();
+
+      const itemPayload = {
+        id: editId || ('ev_' + Date.now()),
+        category,
+        status: document.getElementById('evf-status').value || 'ongoing',
+        day: document.getElementById('evf-day').value.trim(),
+        month: { uz: monthRaw, en: monthRaw },
+        time: document.getElementById('evf-date-text').value.trim(),
+        targetArea: category === 'cleanup' && areaRaw !== '' && Number(areaRaw) > 0 ? Number(areaRaw) : null,
+        participants: partRaw !== '' && Number(partRaw) >= 0 ? Number(partRaw) : null,
+        allowRsvp: document.getElementById('evf-allow-rsvp').checked,
+        teacher: document.getElementById('evf-teacher').value.trim(),
+        targetClass: document.getElementById('evf-target-class').value.trim(),
+        subject: document.getElementById('evf-subject').value.trim(),
+        linkUrl: document.getElementById('evf-link-url').value.trim(),
+        location: { uz: locUz, en: locEn },
+        title: { uz: titleUz, en: titleEn },
+        desc: { uz: descUz, en: descEn }
+      };
+
+      if (editId) {
+        const idx = eventsData.findIndex((x) => x.id === editId);
+        if (idx !== -1) {
+          eventsData[idx] = itemPayload;
+        }
+        showToast(currentLang === 'uz' ? 'Ma’lumot yangilandi!' : 'Updated successfully!', '✅');
+      } else {
+        eventsData.unshift(itemPayload);
+        if (currentEventCategory !== 'all' && currentEventCategory !== category) {
+          currentEventCategory = 'all';
+          filterEventsCategory('all');
+        }
+        const icon = category === 'project' ? '🌍' : category === 'lesson' ? '📚' : '🌿';
+        showToast(currentLang === 'uz' ? 'Muvaffaqiyatli qo‘shildi!' : 'Added successfully!', icon);
+      }
+
+      closeEventFormModal();
+      saveLocalData();
+    }
+
+    function openEventDetailModal(id) {
+      const raw = eventsData.find((x) => x.id === id);
+      if (!raw) return;
+      const ev = normalizeEventItem(raw);
+      const t = translations[currentLang];
+      const catMeta = getCategoryMeta(ev.category);
+      const statusMeta = getStatusMeta(ev.status);
+
+      const badgesEl = document.getElementById('edm-badges');
+      badgesEl.innerHTML = `
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border ${catMeta.pillCls}">
+          ${catMeta.icon} ${escapeHtml(catMeta.label)}
+        </span>
+        ${statusMeta ? `<span class="text-xs font-bold px-3 py-1 rounded-full border ${statusMeta.cls}">${escapeHtml(statusMeta.label)}</span>` : ''}
+      `;
+
+      document.getElementById('edm-title').textContent = getLocalizedField(ev.title);
+      const descEl = document.getElementById('edm-desc');
+      const descText = getLocalizedField(ev.desc);
+      descEl.textContent = descText || (currentLang === 'uz' ? 'Qo‘shimcha tavsif kiritilmagan.' : 'No additional description provided.');
+
+      const rows = [];
+      if (ev.teacher) {
+        const lbl = ev.category === 'lesson' ? t.teacher_label : t.coord_label;
+        rows.push(`<div><span class="font-bold text-eco-muted">${ev.category === 'lesson' ? '👩‍🏫' : '👤'} ${escapeHtml(lbl)}:</span> <span class="font-semibold">${escapeHtml(ev.teacher)}</span></div>`);
+      }
+      if (ev.targetClass) {
+        rows.push(`<div><span class="font-bold text-eco-muted">🎓 ${escapeHtml(t.class_target_label)}:</span> <span class="font-semibold">${escapeHtml(ev.targetClass)}</span></div>`);
+      }
+      if (ev.subject) {
+        rows.push(`<div><span class="font-bold text-eco-muted">🏷️ ${escapeHtml(t.subject_label)}:</span> <span class="font-semibold">${escapeHtml(ev.subject)}</span></div>`);
+      }
+      const dateParts = [ev.day, getLocalizedField(ev.month)].filter(Boolean).join(' ');
+      if (dateParts || ev.time) {
+        rows.push(`<div><span class="font-bold text-eco-muted">🕒 Vaqt / Sana:</span> <span class="font-semibold">${escapeHtml([dateParts, ev.time].filter(Boolean).join(' • '))}</span></div>`);
+      }
+      const locText = getLocalizedField(ev.location);
+      if (locText) {
+        rows.push(`<div><span class="font-bold text-eco-muted">📍 Joy / Xona:</span> <span class="font-semibold">${escapeHtml(locText)}</span></div>`);
+      }
+      if (ev.targetArea) {
+        rows.push(`<div><span class="font-bold text-eco-muted">📐 ${escapeHtml(t.target_label)}:</span> <span class="font-semibold">${escapeHtml(ev.targetArea)} m²</span></div>`);
+      }
+
+      const metaBox = document.getElementById('edm-meta-box');
+      if (rows.length > 0) {
+        metaBox.innerHTML = rows.join('');
+        metaBox.classList.remove('hidden');
+      } else {
+        metaBox.innerHTML = '';
+        metaBox.classList.add('hidden');
+      }
+
+      const safeHref = ev.linkUrl ? normalizeSafeUrl(ev.linkUrl) : '';
+      const actionsEl = document.getElementById('edm-actions');
+      if (safeHref) {
+        actionsEl.innerHTML = `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-4 py-2 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-xs">${escapeHtml(t.link_open_btn)}</a>`;
+        actionsEl.classList.remove('hidden');
+      } else {
+        actionsEl.innerHTML = '';
+        actionsEl.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('event-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEventDetailModal() {
+      const modal = document.getElementById('event-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function setLeaderboardMetric(metric) {
@@ -1968,9 +2676,15 @@
 
     function getGitHubConfig() {
       try {
-        return JSON.parse(safeGetItem(STORAGE_GH_KEY, '{"owner":"","repo":"","branch":"main","path":"data.json","token":"","pin":"2026"}'));
+        const parsed = JSON.parse(safeGetItem(STORAGE_GH_KEY, '{"owner":"","repo":"","branch":"main","path":"data.json","token":"","pin":"1012","pinVersion":2}'));
+        if (!parsed.pinVersion || parsed.pin === '2026') {
+          parsed.pin = '1012';
+          parsed.pinVersion = 2;
+          safeSetItem(STORAGE_GH_KEY, JSON.stringify(parsed));
+        }
+        return parsed;
       } catch (e) {
-        return { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', pin: '2026' };
+        return { owner: '', repo: '', branch: 'main', path: 'data.json', token: '', pin: '1012', pinVersion: 2 };
       }
     }
 
@@ -1981,7 +2695,7 @@
       document.getElementById('gh-branch').value = cfg.branch || 'main';
       document.getElementById('gh-path').value = cfg.path || 'data.json';
       document.getElementById('gh-token').value = cfg.token || '';
-      document.getElementById('gh-custom-pin').value = cfg.pin || '2026';
+      document.getElementById('gh-custom-pin').value = cfg.pin || '1012';
     }
 
     function unlockAdmin(e) {
@@ -2000,7 +2714,7 @@
 
       const inputPin = document.getElementById('admin-pin-input').value.trim();
       const cfg = getGitHubConfig();
-      const validPin = cfg.pin || '2026';
+      const validPin = cfg.pin || '1012';
 
       if (inputPin === validPin) {
         failedAdminAttempts = 0;
@@ -2144,61 +2858,61 @@
       showToast(`${name} sinfi qo‘shildi!`, '🌱');
     }
 
-    // ---------- ADMIN TAB 2: EVENTS CRUD ----------
+    // ---------- ADMIN TAB 2: PROJECTS, ECO-LESSONS & EVENTS CRUD ----------
     function renderAdminEvents() {
       const el = document.getElementById('admin-events-list');
       if (!el) return;
-      el.innerHTML = eventsData.map((ev) => `
-        <div class="bg-eco-card rounded-2xl p-4 border border-eco-border flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-11 h-11 rounded-xl bg-eco-deep text-white flex flex-col items-center justify-center shrink-0 text-xs font-bold">
-              <span>${ev.day}</span>
-              <span class="text-[9px] text-emerald-300">${ev.month.uz}</span>
+      const t = translations[currentLang];
+
+      if (eventsData.length === 0) {
+        el.innerHTML = `<div class="bg-eco-card rounded-2xl p-6 border border-dashed border-eco-border text-center text-xs text-eco-muted">${escapeHtml(t.empty_events_msg)}</div>`;
+        return;
+      }
+
+      el.innerHTML = eventsData.map(normalizeEventItem).map((ev) => {
+        const catMeta = getCategoryMeta(ev.category);
+        const titleText = getLocalizedField(ev.title);
+        const subParts = [
+          ev.teacher ? `${ev.category === 'lesson' ? '👩‍🏫 ' : '👤 '}${ev.teacher}` : '',
+          ev.targetClass ? `🎓 ${ev.targetClass}` : '',
+          ev.time || '',
+          getLocalizedField(ev.location),
+          ev.targetArea ? `${ev.targetArea} m²` : ''
+        ].filter(Boolean);
+        const safeId = escapeHtml(ev.id);
+
+        return `
+          <div class="bg-eco-card rounded-2xl p-4 border border-eco-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl ${catMeta.boxCls} flex flex-col items-center justify-center shrink-0 text-xs font-bold">
+                ${ev.day ? `<span>${escapeHtml(ev.day)}</span><span class="text-[9px] opacity-85">${escapeHtml(getLocalizedField(ev.month))}</span>` : `<span class="text-lg">${catMeta.icon}</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${catMeta.pillCls}">${escapeHtml(catMeta.label)}</span>
+                  <div class="font-display font-bold text-sm text-eco-ink truncate">${escapeHtml(titleText)}</div>
+                </div>
+                ${subParts.length > 0 ? `<div class="text-xs text-eco-muted mt-0.5 truncate">${escapeHtml(subParts.join(' • '))}</div>` : ''}
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="font-display font-bold text-sm text-eco-ink truncate">${ev.title[currentLang]}</div>
-              <div class="text-xs text-eco-muted">${ev.time} • ${ev.location[currentLang]} • ${ev.targetArea} m²</div>
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+              <button type="button" onclick="openEventFormModal('${safeId}')" class="px-3 py-1.5 rounded-xl bg-eco-moss hover:bg-eco-border text-eco-deep text-xs font-bold transition-colors">
+                ✎ ${escapeHtml(t.edit_btn)}
+              </button>
+              <button type="button" onclick="adminDeleteEvent('${safeId}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 transition-colors">
+                ${escapeHtml(t.delete_btn)}
+              </button>
             </div>
           </div>
-          <button type="button" onclick="adminDeleteEvent('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 shrink-0">
-            O‘chirish
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function adminAddEvent(e) {
-      e.preventDefault();
-      const monthUz = document.getElementById('new-ev-month-uz').value.trim().toUpperCase();
-      eventsData.unshift({
-        id: 'ev_' + Date.now(),
-        day: document.getElementById('new-ev-day').value.trim(),
-        month: { uz: monthUz, en: monthUz },
-        time: document.getElementById('new-ev-time').value.trim(),
-        targetArea: Number(document.getElementById('new-ev-area').value) || 100,
-        participants: Number(document.getElementById('new-ev-part').value) || 10,
-        location: {
-          uz: document.getElementById('new-ev-loc-uz').value.trim(),
-          en: document.getElementById('new-ev-loc-en').value.trim()
-        },
-        title: {
-          uz: document.getElementById('new-ev-title-uz').value.trim(),
-          en: document.getElementById('new-ev-title-en').value.trim()
-        },
-        desc: {
-          uz: document.getElementById('new-ev-desc-uz').value.trim(),
-          en: document.getElementById('new-ev-desc-en').value.trim()
-        }
-      });
-      e.target.reset();
-      saveLocalData();
-      showToast('Yangi tadbir qo‘shildi!', '📅');
+        `;
+      }).join('');
     }
 
     function adminDeleteEvent(id) {
+      if (!isAdminUnlocked) return;
       eventsData = eventsData.filter((ev) => ev.id !== id);
       saveLocalData();
-      showToast('Tadbir o‘chirildi', '🗑️');
+      showToast(currentLang === 'uz' ? 'O‘chirildi' : 'Deleted', '🗑️');
     }
 
     // ---------- ADMIN TAB 3: FOOTAGES CRUD & IMAGE COMPRESSION ----------
@@ -2341,7 +3055,8 @@
         branch: document.getElementById('gh-branch').value.trim() || 'main',
         path: document.getElementById('gh-path').value.trim() || 'data.json',
         token: document.getElementById('gh-token').value.trim(),
-        pin: document.getElementById('gh-custom-pin').value.trim() || '2026'
+        pin: document.getElementById('gh-custom-pin').value.trim() || '1012',
+        pinVersion: 2
       };
       safeSetItem(STORAGE_GH_KEY, JSON.stringify(cfg));
       setGhStatus('Sozlamalar brauzeringizda xavfsiz saqlandi.');
