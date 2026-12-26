@@ -130,3 +130,45 @@ grant execute on function public.is_username_taken(text) to anon, authenticated;
 alter table public.profiles enable row level security;
 alter table public.event_participants enable row level security;
 alter table public.site_visits enable row level security;
+
+-- EVENT COMMENTS TABLE (Loyihalar, eko-darslar va tadbirlar izohlari)
+create table if not exists public.event_comments (
+  id bigint generated always as identity primary key,
+  event_id text not null,
+  user_id uuid references public.profiles(id) on delete set null,
+  author_name text not null check (char_length(trim(author_name)) between 1 and 80),
+  author_username text not null default '',
+  author_role text not null default 'guest',
+  author_class text not null default '',
+  content text not null check (char_length(trim(content)) between 1 and 1000),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_event_comments_event_id on public.event_comments (event_id, created_at desc);
+create index if not exists idx_event_comments_user_id on public.event_comments (user_id);
+
+grant select, insert, delete on public.event_comments to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
+alter table public.event_comments enable row level security;
+
+drop policy if exists "Event comments viewable by everyone" on public.event_comments;
+create policy "Event comments viewable by everyone"
+  on public.event_comments for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "Anyone can post event comments" on public.event_comments;
+create policy "Anyone can post event comments"
+  on public.event_comments for insert
+  to anon, authenticated
+  with check (
+    char_length(trim(content)) >= 1
+    and ((user_id is null) or ((select auth.uid()) = user_id))
+  );
+
+drop policy if exists "Users can delete own event comments" on public.event_comments;
+create policy "Users can delete own event comments"
+  on public.event_comments for delete
+  to authenticated
+  using ((select auth.uid()) = user_id);

@@ -87,14 +87,22 @@
   </script>
 
   <style>
-    /* Smooth scrolling and base eco canvas */
-    html {
+    /* Smooth scrolling and strict mobile viewport containment (zero right-side overflow) */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
       scroll-behavior: smooth;
     }
     body {
       background-color: #EBF3EC;
       color: #132A18;
-      overflow-x: hidden;
+      position: relative;
+    }
+    header, main, footer, section {
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     /* Splash Screen Zoom-In Animation */
@@ -274,55 +282,80 @@
     </div>
   </div>
 
-  <!-- ==================== STICKY HEADER NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 bg-eco-canvas/90 backdrop-blur-md border-b border-eco-border/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <button type="button" onclick="navigateTo('about')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-eco-deep p-1.5 flex items-center justify-center shadow-eco-sm group-hover:scale-105 transition-transform">
-          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M60 10L41 36H51L33 60H44L25 84H95L76 60H87L69 36H79L60 10Z" fill="#66BB6A"/>
-            <path d="M60 10L79 36H69L87 60H76L95 84H60V10Z" fill="#2E7D32"/>
-            <path d="M44 63L60 51L76 63V76H44V63Z" fill="#FFFFFF"/>
-            <path d="M16 92C30 85 46 86 60 95C74 86 90 85 104 92L99 103C86 97 72 98 60 106C48 98 34 97 21 103L16 92Z" fill="#A5D6A7"/>
-          </svg>
-        </div>
-        <div>
-          <div class="font-display font-extrabold text-base sm:text-lg leading-none text-eco-deep">
-            ECO <span class="text-eco-emerald">school</span>
+  <!-- ==================== STICKY HEADER & ALWAYS-VISIBLE NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-eco-canvas/95 backdrop-blur-md border-b border-eco-border/90 shadow-eco-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 space-y-2 md:space-y-0 md:h-18 md:flex md:items-center md:justify-between md:gap-3">
+      <!-- Top Row: Brand Logo + Quick Utility Controls -->
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <!-- Brand Logo -->
+        <button type="button" onclick="navigateTo('about')" class="flex items-center gap-2 text-left group focus:outline-none min-w-0 shrink">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-eco-deep p-1.5 flex items-center justify-center shadow-eco-sm shrink-0 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 10L41 36H51L33 60H44L25 84H95L76 60H87L69 36H79L60 10Z" fill="#66BB6A"/>
+              <path d="M60 10L79 36H69L87 60H76L95 84H60V10Z" fill="#2E7D32"/>
+              <path d="M44 63L60 51L76 63V76H44V63Z" fill="#FFFFFF"/>
+              <path d="M16 92C30 85 46 86 60 95C74 86 90 85 104 92L99 103C86 97 72 98 60 106C48 98 34 97 21 103L16 92Z" fill="#A5D6A7"/>
+            </svg>
           </div>
-          <div class="text-[10px] font-bold tracking-[0.26em] text-eco-muted uppercase mt-0.5">
-            OLTINSOY
+          <div class="min-w-0">
+            <div class="font-display font-extrabold text-sm sm:text-lg leading-none text-eco-deep truncate">
+              ECO <span class="text-eco-emerald">school</span>
+            </div>
+            <div class="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] text-eco-muted uppercase mt-0.5 truncate">
+              OLTINSOY
+            </div>
           </div>
-        </div>
-      </button>
+        </button>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1">
-        <button type="button" data-nav="about" onclick="navigateTo('about')" data-i18n="nav_about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
-          Maktab haqida
+        <!-- Mobile Compact Utility Actions (shown on < md so top row never overflows) -->
+        <div class="flex md:hidden items-center gap-1 shrink-0">
+          <button type="button" id="mobile-install-btn" onclick="handleInstallAppClick()" class="p-1.5 rounded-xl bg-eco-deep text-white text-xs font-extrabold shadow-sm" title="Ilovani yuklab olish" aria-label="Install App">
+            📲
+          </button>
+          <button type="button" onclick="openPwaModal()" class="relative p-1.5 rounded-xl bg-eco-moss border border-eco-border text-eco-deep" aria-label="Notifications">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+          </button>
+          <div class="inline-flex items-center p-0.5 rounded-xl bg-eco-moss border border-eco-border">
+            <button type="button" onclick="setLanguage('uz')" class="lang-pill-uz px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all bg-eco-deep text-white">UZ</button>
+            <button type="button" onclick="setLanguage('en')" class="lang-pill-en px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all text-eco-muted">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALWAYS-VISIBLE PROMINENT SECTIONS MENU (Both Mobile & Desktop!) -->
+      <nav aria-label="Asosiy bo'limlar" class="grid grid-cols-5 md:flex md:items-center gap-1 p-1 rounded-2xl bg-eco-moss/95 border border-eco-border shadow-inner">
+        <button type="button" data-nav="about" onclick="navigateTo('about')" class="eco-nav-pill flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[10px] sm:text-xs md:text-sm font-extrabold transition-all bg-eco-deep text-white shadow-sm min-w-0">
+          <span class="text-sm md:text-xs leading-none">🌿</span>
+          <span data-i18n="nav_about_short" class="md:hidden truncate w-full text-center">Maktab</span>
+          <span data-i18n="nav_about" class="hidden md:inline">Maktab haqida</span>
         </button>
-        <button type="button" data-nav="classes" onclick="navigateTo('classes')" data-i18n="nav_classes" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
-          Sinflar
+        <button type="button" data-nav="classes" onclick="navigateTo('classes')" class="eco-nav-pill flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[10px] sm:text-xs md:text-sm font-extrabold transition-all text-eco-deep/80 hover:bg-white/60 hover:text-eco-deep min-w-0">
+          <span class="text-sm md:text-xs leading-none">🏫</span>
+          <span data-i18n="nav_classes" class="truncate w-full md:w-auto text-center">Sinflar</span>
         </button>
-        <button type="button" data-nav="events" onclick="navigateTo('events')" data-i18n="nav_events" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
-          Tadbirlar va Reyting
+        <button type="button" data-nav="events" onclick="navigateTo('events')" class="eco-nav-pill flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[10px] sm:text-xs md:text-sm font-extrabold transition-all text-eco-deep/80 hover:bg-white/60 hover:text-eco-deep min-w-0">
+          <span class="text-sm md:text-xs leading-none">🌍</span>
+          <span data-i18n="nav_events_short" class="md:hidden truncate w-full text-center">Tadbirlar</span>
+          <span data-i18n="nav_events" class="hidden md:inline">Tadbirlar va Reyting</span>
         </button>
-        <button type="button" data-nav="footages" onclick="navigateTo('footages')" data-i18n="nav_footages" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-eco-muted hover:text-eco-deep transition-colors">
-          Fotolavhalar
+        <button type="button" data-nav="footages" onclick="navigateTo('footages')" class="eco-nav-pill flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[10px] sm:text-xs md:text-sm font-extrabold transition-all text-eco-deep/80 hover:bg-white/60 hover:text-eco-deep min-w-0">
+          <span class="text-sm md:text-xs leading-none">📸</span>
+          <span data-i18n="nav_footages_short" class="md:hidden truncate w-full text-center">Lavhalar</span>
+          <span data-i18n="nav_footages" class="hidden md:inline">Fotolavhalar</span>
+        </button>
+        <button type="button" data-nav="cabinet" onclick="handleHeaderAuthClick()" class="eco-nav-pill flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[10px] sm:text-xs md:text-sm font-extrabold transition-all text-eco-emerald hover:bg-white/60 hover:text-eco-deep min-w-0">
+          <span id="header-auth-icon" class="text-sm md:text-xs leading-none">👤</span>
+          <span id="mobile-auth-label" class="md:hidden truncate w-full text-center">Kabinet</span>
+          <span id="header-auth-label" data-i18n="btn_login_nav" class="hidden md:inline max-w-[110px] truncate">Kirish</span>
         </button>
       </nav>
 
-      <!-- Right Controls: Cabinet, Install App, Notifications, Language Switcher & Mobile Menu -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Personal Cabinet / Login Button -->
-        <button type="button" id="header-auth-btn" onclick="handleHeaderAuthClick()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white text-xs font-extrabold shadow-eco-sm transition-colors">
-          <span id="header-auth-icon">👤</span>
-          <span id="header-auth-label" data-i18n="btn_login_nav" class="max-w-[105px] truncate">Kirish</span>
-        </button>
-
+      <!-- Desktop Right Controls (md+) -->
+      <div class="hidden md:flex items-center gap-2 shrink-0">
         <!-- Install Web App Button -->
-        <button type="button" id="header-install-btn" onclick="handleInstallAppClick()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-extrabold shadow-eco-sm transition-colors" title="Ilovani yuklab olish">
+        <button type="button" id="header-install-btn" onclick="handleInstallAppClick()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-extrabold shadow-eco-sm transition-colors" title="Ilovani yuklab olish">
           <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
           </svg>
@@ -331,7 +364,7 @@
 
         <!-- Notifications Bell Button -->
         <button type="button" id="header-notif-btn" onclick="openPwaModal()" class="relative p-2 rounded-xl bg-eco-moss hover:bg-eco-border/70 border border-eco-border text-eco-deep transition-colors" aria-label="Notifications" title="Bildirishnomalar va Ilova">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
           </svg>
           <span id="notif-active-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-eco-emerald ring-2 ring-eco-canvas"></span>
@@ -339,46 +372,13 @@
         </button>
 
         <div class="inline-flex items-center p-1 rounded-xl bg-eco-moss border border-eco-border">
-          <button type="button" id="lang-btn-uz" onclick="setLanguage('uz')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm">
+          <button type="button" id="lang-btn-uz" onclick="setLanguage('uz')" class="lang-pill-uz px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm">
             UZ
           </button>
-          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep">
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="lang-pill-en px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep">
             EN
           </button>
         </div>
-
-        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-eco-moss border border-eco-border text-eco-deep" aria-label="Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-eco-border bg-eco-card px-4 py-3 space-y-1.5 shadow-eco-md">
-      <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false);" data-i18n="nav_about" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
-        Maktab haqida
-      </button>
-      <button type="button" data-nav="classes" onclick="navigateTo('classes'); toggleMobileMenu(false);" data-i18n="nav_classes" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
-        Sinflar
-      </button>
-      <button type="button" data-nav="events" onclick="navigateTo('events'); toggleMobileMenu(false);" data-i18n="nav_events" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
-        Tadbirlar va Reyting
-      </button>
-      <button type="button" data-nav="footages" onclick="navigateTo('footages'); toggleMobileMenu(false);" data-i18n="nav_footages" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-eco-deep hover:bg-eco-moss">
-        Fotolavhalar
-      </button>
-      <button type="button" id="mobile-cabinet-btn" onclick="toggleMobileMenu(false); handleHeaderAuthClick();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-eco-emerald bg-eco-moss/70 hover:bg-eco-moss">
-        👤 <span id="mobile-auth-label" data-i18n="nav_cabinet">Shaxsiy kabinet / Kirish</span>
-      </button>
-      <div class="pt-1.5 border-t border-eco-border flex gap-2">
-        <button type="button" onclick="toggleMobileMenu(false); handleInstallAppClick();" class="flex-1 px-3.5 py-2.5 rounded-xl bg-eco-deep text-white text-xs font-extrabold text-center">
-          📲 <span data-i18n="btn_install_app">Ilovani yuklab olish</span>
-        </button>
-        <button type="button" onclick="toggleMobileMenu(false); openPwaModal();" class="px-3.5 py-2.5 rounded-xl bg-eco-moss border border-eco-border text-eco-deep text-xs font-extrabold">
-          🔔
-        </button>
       </div>
     </div>
   </header>
@@ -944,26 +944,52 @@
           </button>
         </div>
 
-        <!-- TAB 1: CLASSES MANAGEMENT -->
+        <!-- TAB 1: CLASSES & STUDENTS MANAGEMENT -->
         <div id="admin-tab-classes" class="admin-pane space-y-6">
-          <div class="bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm">
-            <h3 data-i18n="ac_add_title" class="font-display font-bold text-lg text-eco-ink mb-4">Yangi sinf qo‘shish</h3>
-            <form onsubmit="adminAddClass(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input id="new-cls-name" type="text" placeholder='Sinf nomi (masalan: 8-"A")' class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <select id="new-cls-grade" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald">
-                <option value="7-8">7–8 sinflar</option>
-                <option value="9-10">9–10 sinflar</option>
-                <option value="11">11-sinflar</option>
-              </select>
-              <input id="new-cls-captain" type="text" placeholder="Eko-sardor F.I.Sh." class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <input id="new-cls-zone-uz" type="text" placeholder="Hudud nomi (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <input id="new-cls-zone-en" type="text" placeholder="Zone name (EN)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <input id="new-cls-area" type="number" min="0" placeholder="Maydon (m²)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <input id="new-cls-trees" type="number" min="0" placeholder="Ko‘chatlar (dona)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
-              <button type="submit" data-i18n="ac_add_btn" class="btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm">
-                + Sinf qo‘shish
-              </button>
-            </form>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Add New Class -->
+            <div class="lg:col-span-7 bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm">
+              <h3 data-i18n="ac_add_title" class="font-display font-bold text-lg text-eco-ink mb-4">Yangi sinf qo‘shish</h3>
+              <form onsubmit="adminAddClass(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="new-cls-name" type="text" placeholder='Sinf nomi (masalan: 8-"A")' class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <select id="new-cls-grade" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald">
+                  <option value="7-8">7–8 sinflar</option>
+                  <option value="9-10">9–10 sinflar</option>
+                  <option value="11">11-sinflar</option>
+                </select>
+                <input id="new-cls-captain" type="text" placeholder="Eko-sardor F.I.Sh." class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <input id="new-cls-zone-uz" type="text" placeholder="Hudud nomi (UZ)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <input id="new-cls-zone-en" type="text" placeholder="Zone name (EN — ixtiyoriy)" class="px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="new-cls-area" type="number" min="0" placeholder="Maydon (m²)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                  <input id="new-cls-trees" type="number" min="0" placeholder="Ko‘chat (dona)" class="px-3 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                </div>
+                <button type="submit" data-i18n="ac_add_btn" class="sm:col-span-2 btn-shimmer px-4 py-2.5 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white font-bold text-sm">
+                  + Sinf qo‘shish
+                </button>
+              </form>
+            </div>
+
+            <!-- Add Students to Any Class -->
+            <div class="lg:col-span-5 bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-eco-moss text-eco-emerald border border-eco-border mb-2">
+                  🎓 Sinf o‘quvchilari
+                </div>
+                <h3 class="font-display font-bold text-lg text-eco-ink">Sinfga o‘quvchi qo‘shish</h3>
+                <p class="text-xs text-eco-muted mt-1 leading-relaxed">
+                  Sinfni tanlang va o‘quvchi ismini kiriting (vergul bilan bir nechta o‘quvchini birdan qo‘shish ham mumkin).
+                </p>
+              </div>
+              <form onsubmit="adminQuickAddStudent(event)" class="mt-4 space-y-3">
+                <select id="adm-stu-class-select" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-eco-border text-sm font-bold text-slate-900 focus:outline-none focus:border-eco-emerald" required></select>
+                <input id="adm-stu-name-input" type="text" placeholder="O‘quvchi F.I.Sh. (masalan: Jasur Karimov)" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-sm focus:outline-none focus:border-eco-emerald" required />
+                <input id="adm-stu-role-input" type="text" placeholder="Vazifasi (ixtiyoriy: Faol a’zo, Ko‘chat mas’uli...)" class="w-full px-3.5 py-2.5 rounded-xl bg-eco-canvas border border-eco-border text-xs sm:text-sm focus:outline-none focus:border-eco-emerald" />
+                <button type="submit" class="btn-shimmer w-full py-2.5 px-4 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white font-bold text-sm">
+                  🎓 + O‘quvchi biriktirish
+                </button>
+              </form>
+            </div>
           </div>
 
           <div id="admin-classes-list" class="space-y-4">
@@ -1250,6 +1276,15 @@
           </div>
         </div>
       </div>
+
+      <!-- Class Active Students List -->
+      <div id="cm-students-section" class="mt-4 rounded-2xl bg-eco-canvas border border-eco-border p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-extrabold text-eco-deep">🎓 Sinfning faol o‘quvchilari</span>
+          <span id="cm-students-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-eco-moss text-eco-emerald border border-eco-border">0 nafar</span>
+        </div>
+        <div id="cm-students-list" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto"></div>
+      </div>
     </div>
   </div>
 
@@ -1433,6 +1468,9 @@
       <div id="edm-desc" class="mt-3 text-sm text-eco-muted leading-relaxed whitespace-pre-line"></div>
       <div id="edm-meta-box" class="mt-5 space-y-2 text-xs sm:text-sm text-eco-ink bg-eco-moss/60 rounded-2xl p-4 border border-eco-border hidden"></div>
       <div id="edm-actions" class="mt-5 flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-eco-border"></div>
+
+      <!-- Comments inside Detail Modal -->
+      <div id="edm-comments-wrap" class="mt-5 pt-4 border-t border-eco-border"></div>
     </div>
   </div>
 
@@ -1744,6 +1782,10 @@
     let pendingOtpRegistration = null;
     let remoteEventCounts = {};
     let adminLoadedProfiles = [];
+    let eventCommentsMap = {};
+    let expandedCommentEvents = new Set();
+    let moderatedCommentIds = [];
+    let activeDetailEventId = null;
 
     let deferredInstallPrompt = null;
     let swRegistration = null;
@@ -1762,11 +1804,20 @@
     const translations = {
       uz: {
         nav_about: "Maktab haqida",
+        nav_about_short: "Maktab",
         nav_classes: "Sinflar",
         nav_events: "Tadbirlar va Reyting",
+        nav_events_short: "Tadbirlar",
         nav_footages: "Fotolavhalar",
+        nav_footages_short: "Lavhalar",
         nav_cabinet: "Shaxsiy kabinet",
         btn_login_nav: "Kirish",
+        comments_btn: "Izohlar",
+        comments_placeholder: "Fikr yoki savolingizni yozing...",
+        comment_name_placeholder: "Ismingiz",
+        comment_send_btn: "Yuborish",
+        no_comments_yet: "Hozircha izohlar yo‘q — birinchi bo‘lib fikr bildiring!",
+        students_unit: "o‘quvchi",
         atab_users: "5. Kabinetlar va Tashriflar",
         hero_badge: "🌿 Oltinsoy tumani • Yashil Maktab Tashabbusi",
         hero_title: "Toza hudud, yashil kelajak — bizning maktabdan boshlanadi",
@@ -1893,11 +1944,20 @@
       },
       en: {
         nav_about: "About School",
+        nav_about_short: "School",
         nav_classes: "Classes",
         nav_events: "Events & Leaderboard",
+        nav_events_short: "Events",
         nav_footages: "Footages",
+        nav_footages_short: "Photos",
         nav_cabinet: "Personal Cabinet",
         btn_login_nav: "Sign In",
+        comments_btn: "Comments",
+        comments_placeholder: "Write a comment or question...",
+        comment_name_placeholder: "Your name",
+        comment_send_btn: "Post",
+        no_comments_yet: "No comments yet — be the first to share your thoughts!",
+        students_unit: "students",
         atab_users: "5. Users & Visitors",
         hero_badge: "🌿 Oltinsoy District • Green School Initiative",
         hero_title: "Clean campus, green future — starting from our school",
@@ -2307,14 +2367,16 @@
       currentLang = lang === 'en' ? 'en' : 'uz';
       document.documentElement.lang = currentLang;
 
-      const btnUz = document.getElementById('lang-btn-uz');
-      const btnEn = document.getElementById('lang-btn-en');
-      if (btnUz && btnEn) {
-        const activeCls = 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm';
-        const idleCls = 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep';
-        btnUz.className = currentLang === 'uz' ? activeCls : idleCls;
-        btnEn.className = currentLang === 'en' ? activeCls : idleCls;
-      }
+      document.querySelectorAll('.lang-pill-uz').forEach((btn) => {
+        btn.className = currentLang === 'uz'
+          ? 'lang-pill-uz px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm'
+          : 'lang-pill-uz px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep';
+      });
+      document.querySelectorAll('.lang-pill-en').forEach((btn) => {
+        btn.className = currentLang === 'en'
+          ? 'lang-pill-en px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-extrabold transition-all bg-eco-deep text-white shadow-sm'
+          : 'lang-pill-en px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-extrabold transition-all text-eco-muted hover:text-eco-deep';
+      });
 
       const dict = translations[currentLang] || translations.uz;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -2350,8 +2412,11 @@
       `;
     }
 
-    // ---------- INTERACTIVE CARD EFFECTS (SPOTLIGHT + 3D TILT) ----------
+    // ---------- INTERACTIVE CARD EFFECTS (SPOTLIGHT + DESKTOP-ONLY 3D TILT) ----------
     function attachInteractiveCardEffects() {
+      const isTouchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (isTouchDevice) return;
+
       document.querySelectorAll('.eco-card').forEach((card) => {
         if (card.dataset.fxBound === '1') return;
         card.dataset.fxBound = '1';
@@ -2397,17 +2462,7 @@
       runSplashAnimation();
     }
 
-    // ---------- SPA ROUTING & MOBILE MENU ----------
-    function toggleMobileMenu(forceState) {
-      const menu = document.getElementById('mobile-menu');
-      if (!menu) return;
-      if (typeof forceState === 'boolean') {
-        menu.classList.toggle('hidden', !forceState);
-      } else {
-        menu.classList.toggle('hidden');
-      }
-    }
-
+    // ---------- SPA ROUTING ----------
     function navigateTo(page, updateHash = true) {
       const target = validPages.includes(page) ? page : 'about';
       currentPage = target;
@@ -2417,9 +2472,14 @@
       });
 
       document.querySelectorAll('[data-nav]').forEach((btn) => {
-        const isActive = btn.getAttribute('data-nav') === target;
-        btn.classList.toggle('active', isActive);
-        btn.classList.toggle('text-eco-deep', isActive);
+        const navKey = btn.getAttribute('data-nav');
+        const isActive = navKey === target;
+        btn.classList.toggle('bg-eco-deep', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+        btn.classList.toggle('text-eco-deep/80', !isActive && navKey !== 'cabinet');
+        btn.classList.toggle('text-eco-emerald', !isActive && navKey === 'cabinet');
+        btn.classList.toggle('hover:bg-white/60', !isActive);
       });
 
       if (updateHash && window.location.hash !== `#${target}`) {
@@ -2451,6 +2511,7 @@
         classes: classesData,
         events: eventsData,
         gallery: galleryData,
+        moderatedCommentIds,
         ...(publicSupabaseConfig && publicSupabaseConfig.url && publicSupabaseConfig.anonKey
           ? { supabaseConfig: publicSupabaseConfig }
           : {})
@@ -2464,7 +2525,8 @@
       const totalArea = classesData.reduce((sum, c) => sum + (Number(c.totalArea) || 0), 0);
       const totalTrees = classesData.reduce((sum, c) => sum + (Number(c.trees) || 0), 0);
       const totalZones = classesData.length;
-      const totalStudents = Math.max(120, classesData.length * 52);
+      const addedStudentsCount = classesData.reduce((sum, c) => sum + (Array.isArray(c.students) ? c.students.length : 0), 0);
+      const totalStudents = Math.max(120, classesData.length * 45 + addedStudentsCount);
 
       const elArea = document.getElementById('kpi-total-area');
       const elZones = document.getElementById('kpi-total-zones');
@@ -2517,6 +2579,7 @@
             eventsData = parsed.events;
           }
           if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+          if (Array.isArray(parsed.moderatedCommentIds)) moderatedCommentIds = parsed.moderatedCommentIds;
           if (parsed.supabaseConfig && parsed.supabaseConfig.url && parsed.supabaseConfig.anonKey) {
             publicSupabaseConfig = parsed.supabaseConfig;
           }
@@ -2538,6 +2601,7 @@
             if (Array.isArray(parsed.classes)) classesData = parsed.classes;
             if (Array.isArray(parsed.events)) eventsData = parsed.events;
             if (Array.isArray(parsed.gallery)) galleryData = parsed.gallery;
+            if (Array.isArray(parsed.moderatedCommentIds)) moderatedCommentIds = parsed.moderatedCommentIds;
             updateSyncBadge('github');
           }
         }
@@ -2567,38 +2631,46 @@
 
       const filtered = classesData.filter((cls) => {
         const matchGrade = currentGradeFilter === 'all' || cls.gradeGroup === currentGradeFilter;
-        const matchQuery = !q || cls.name.toLowerCase().includes(q) || cls.captain.toLowerCase().includes(q) || cls.zone[currentLang].toLowerCase().includes(q);
+        const studentsList = Array.isArray(cls.students) ? cls.students : [];
+        const matchStudent = q && studentsList.some((s) => String(s.name || '').toLowerCase().includes(q));
+        const matchQuery = !q || cls.name.toLowerCase().includes(q) || cls.captain.toLowerCase().includes(q) || getLocalizedField(cls.zone).toLowerCase().includes(q) || matchStudent;
         return matchGrade && matchQuery;
       });
 
-      grid.innerHTML = filtered.map((cls) => `
-        <div onclick="openClassModal('${cls.id}')" class="eco-card cursor-pointer bg-eco-card rounded-3xl p-6 border border-eco-border shadow-eco-sm flex flex-col justify-between gap-4">
+      grid.innerHTML = filtered.map((cls) => {
+        const stuCount = Array.isArray(cls.students) ? cls.students.length : 0;
+        return `
+        <div onclick="openClassModal('${escapeHtml(cls.id)}')" class="eco-card cursor-pointer bg-eco-card rounded-3xl p-5 sm:p-6 border border-eco-border shadow-eco-sm flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="font-display font-extrabold text-2xl text-eco-deep">${cls.name}</div>
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-eco-moss text-eco-emerald border border-eco-border">${cls.badge[currentLang]}</span>
+              <div class="font-display font-extrabold text-2xl text-eco-deep">${escapeHtml(cls.name)}</div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-eco-moss text-eco-emerald border border-eco-border">${escapeHtml(getLocalizedField(cls.badge))}</span>
             </div>
-            <div class="text-xs font-semibold text-eco-muted mb-1">📍 ${cls.zone[currentLang]}</div>
-            <div class="text-xs text-eco-muted">👤 ${cls.captain}</div>
+            <div class="text-xs font-semibold text-eco-muted mb-1">📍 ${escapeHtml(getLocalizedField(cls.zone))}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-eco-muted">
+              <span>👤 ${escapeHtml(cls.captain)}</span>
+              ${stuCount > 0 ? `<span class="text-[11px] font-extrabold text-eco-emerald bg-eco-moss px-2.5 py-0.5 rounded-full border border-eco-border">🎓 ${stuCount} ${escapeHtml(t.students_unit)}</span>` : ''}
+            </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-eco-border/70">
             <div class="p-3 rounded-2xl bg-eco-canvas">
-              <div class="font-display font-extrabold text-lg text-eco-deep">${cls.totalArea} <span class="text-xs font-bold text-eco-emerald">m²</span></div>
-              <div class="text-[11px] text-eco-muted">${t.stat_area}</div>
+              <div class="font-display font-extrabold text-lg text-eco-deep">${escapeHtml(cls.totalArea)} <span class="text-xs font-bold text-eco-emerald">m²</span></div>
+              <div class="text-[11px] text-eco-muted">${escapeHtml(t.stat_area)}</div>
             </div>
             <div class="p-3 rounded-2xl bg-eco-canvas">
-              <div class="font-display font-extrabold text-lg text-eco-emerald">${cls.trees} <span class="text-xs font-bold">${t.trees_unit}</span></div>
-              <div class="text-[11px] text-eco-muted">${t.lb_trees}</div>
+              <div class="font-display font-extrabold text-lg text-eco-emerald">${escapeHtml(cls.trees)} <span class="text-xs font-bold">${escapeHtml(t.trees_unit)}</span></div>
+              <div class="text-[11px] text-eco-muted">${escapeHtml(t.lb_trees)}</div>
             </div>
           </div>
 
           <div class="flex items-center justify-between text-xs font-bold text-eco-emerald pt-1">
-            <span>${t.weekly_goal}: ${cls.weeklyProgress}%</span>
-            <span>${t.details_btn}</span>
+            <span>${escapeHtml(t.weekly_goal)}: ${escapeHtml(cls.weeklyProgress)}%</span>
+            <span>${escapeHtml(t.details_btn)}</span>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function openClassModal(id) {
@@ -2607,15 +2679,33 @@
       const t = translations[currentLang];
 
       document.getElementById('cm-name').textContent = cls.name;
-      document.getElementById('cm-badge').textContent = cls.badge[currentLang];
-      document.getElementById('cm-summary').textContent = cls.summary[currentLang];
+      document.getElementById('cm-badge').textContent = getLocalizedField(cls.badge);
+      document.getElementById('cm-summary').textContent = getLocalizedField(cls.summary);
       document.getElementById('cm-area').textContent = `${cls.totalArea} m²`;
       document.getElementById('cm-trees').textContent = `${cls.trees} ${t.trees_unit}`;
       document.getElementById('cm-score').textContent = `${cls.activityScore}`;
-      document.getElementById('cm-zone').textContent = cls.zone[currentLang];
+      document.getElementById('cm-zone').textContent = getLocalizedField(cls.zone);
       document.getElementById('cm-captain').textContent = cls.captain;
       document.getElementById('cm-progress-text').textContent = `${cls.weeklyProgress}%`;
       document.getElementById('cm-progress-bar').style.width = `${cls.weeklyProgress}%`;
+
+      const students = Array.isArray(cls.students) ? cls.students : [];
+      const stuCountEl = document.getElementById('cm-students-count');
+      const stuListEl = document.getElementById('cm-students-list');
+      if (stuCountEl && stuListEl) {
+        stuCountEl.textContent = `${students.length} ${t.students_unit}`;
+        if (students.length === 0) {
+          stuListEl.innerHTML = `<span class="text-xs text-eco-muted">${currentLang === 'uz' ? 'Sardor: ' + escapeHtml(cls.captain) + ' (qo‘shimcha ro‘yxat tez orada kiritiladi)' : 'Captain: ' + escapeHtml(cls.captain)}</span>`;
+        } else {
+          stuListEl.innerHTML = students.map((st, idx) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-eco-card border border-eco-border text-xs font-semibold text-eco-ink">
+              <span class="text-[10px] font-extrabold text-eco-emerald">${idx + 1}.</span>
+              <span>${escapeHtml(st.name)}</span>
+              ${st.role ? `<span class="text-[10px] text-eco-muted">• ${escapeHtml(st.role)}</span>` : ''}
+            </span>
+          `).join('');
+        }
+      }
 
       const modal = document.getElementById('class-modal');
       modal.classList.remove('hidden');
@@ -2832,11 +2922,11 @@
         const safeId = escapeHtml(ev.id);
 
         const leftBadgeHtml = ev.day
-          ? `<div class="w-16 h-16 rounded-2xl ${catMeta.boxCls} flex flex-col items-center justify-center shrink-0 shadow-eco-sm">
-               <span class="font-display font-extrabold text-xl leading-none">${escapeHtml(ev.day)}</span>
-               ${monthText ? `<span class="text-[10px] font-bold tracking-wider text-white/90 uppercase mt-1">${escapeHtml(monthText)}</span>` : ''}
+          ? `<div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl ${catMeta.boxCls} flex flex-col items-center justify-center shrink-0 shadow-eco-sm">
+               <span class="font-display font-extrabold text-base sm:text-xl leading-none">${escapeHtml(ev.day)}</span>
+               ${monthText ? `<span class="text-[9px] sm:text-[10px] font-bold tracking-wider text-white/90 uppercase mt-0.5 sm:mt-1">${escapeHtml(monthText)}</span>` : ''}
              </div>`
-          : `<div class="w-14 h-14 rounded-2xl ${catMeta.boxCls} flex items-center justify-center shrink-0 shadow-eco-sm text-2xl">
+          : `<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${catMeta.boxCls} flex items-center justify-center shrink-0 shadow-eco-sm text-xl sm:text-2xl">
                ${catMeta.icon}
              </div>`;
 
@@ -2862,46 +2952,251 @@
         }
 
         const safeHref = ev.linkUrl ? normalizeSafeUrl(ev.linkUrl) : '';
+        const commentsForEv = getVisibleCommentsForEvent(ev.id);
+        const isCommentsOpen = expandedCommentEvents.has(ev.id);
 
         return `
-          <div class="eco-card bg-eco-card rounded-3xl p-5 border border-eco-border shadow-eco-sm flex gap-4">
-            ${leftBadgeHtml}
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${catMeta.pillCls}">
-                  ${catMeta.icon} ${escapeHtml(catMeta.label)}
-                </span>
-                ${statusMeta ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusMeta.cls}">${escapeHtml(statusMeta.label)}</span>` : ''}
-              </div>
-
-              <h3 onclick="openEventDetailModal('${safeId}')" class="cursor-pointer font-display font-bold text-base text-eco-ink hover:text-eco-emerald transition-colors">
-                ${escapeHtml(titleText)}
-              </h3>
-              ${descText ? `<p class="mt-1 text-xs text-eco-muted leading-relaxed line-clamp-3 whitespace-pre-line">${escapeHtml(descText)}</p>` : ''}
-
-              ${metaChips.length > 0 ? `<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold text-eco-muted">${metaChips.join('')}</div>` : ''}
-
-              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-eco-border/70">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <button type="button" onclick="openEventDetailModal('${safeId}')" class="text-xs font-extrabold text-eco-emerald hover:text-eco-deep transition-colors">
-                    ${escapeHtml(t.details_btn)}
-                  </button>
-                  ${safeHref ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-eco-deep underline hover:text-eco-emerald">${escapeHtml(t.link_open_btn)}</a>` : ''}
+          <div class="eco-card bg-eco-card rounded-3xl p-4 sm:p-5 border border-eco-border shadow-eco-sm space-y-3">
+            <div class="flex gap-3 sm:gap-4">
+              ${leftBadgeHtml}
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${catMeta.pillCls}">
+                    ${catMeta.icon} ${escapeHtml(catMeta.label)}
+                  </span>
+                  ${statusMeta ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusMeta.cls}">${escapeHtml(statusMeta.label)}</span>` : ''}
                 </div>
 
-                ${ev.allowRsvp ? `
-                  <div class="flex items-center gap-2.5">
-                    ${(ev.participants !== null || count > 0) ? `<span class="text-[11px] font-bold text-eco-muted">👥 ${count} ${escapeHtml(t.participants_label)}</span>` : ''}
-                    <button type="button" onclick="toggleJoinEvent('${safeId}')" class="btn-shimmer px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${isJoined ? 'bg-eco-moss text-eco-deep border border-eco-emerald' : 'bg-eco-deep hover:bg-eco-emerald text-white'}">
-                      ${escapeHtml(isJoined ? t.joined_btn : (ev.category === 'project' ? t.interest_btn : t.join_btn))}
-                    </button>
-                  </div>
-                ` : ''}
+                <h3 onclick="openEventDetailModal('${safeId}')" class="cursor-pointer font-display font-bold text-sm sm:text-base text-eco-ink hover:text-eco-emerald transition-colors break-words">
+                  ${escapeHtml(titleText)}
+                </h3>
+                ${descText ? `<p class="mt-1 text-xs text-eco-muted leading-relaxed line-clamp-3 whitespace-pre-line break-words">${escapeHtml(descText)}</p>` : ''}
+
+                ${metaChips.length > 0 ? `<div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-eco-muted">${metaChips.join('')}</div>` : ''}
               </div>
             </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-eco-border/70">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="openEventDetailModal('${safeId}')" class="text-xs font-extrabold text-eco-emerald hover:text-eco-deep transition-colors">
+                  ${escapeHtml(t.details_btn)}
+                </button>
+                <button type="button" onclick="toggleEventCommentsDrawer('${safeId}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors ${isCommentsOpen ? 'bg-eco-deep text-white border-eco-deep' : 'bg-eco-moss/80 hover:bg-eco-moss text-eco-deep border-eco-border'}">
+                  <span>💬</span>
+                  <span>${escapeHtml(t.comments_btn)}</span>
+                  <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isCommentsOpen ? 'bg-white/20 text-white' : 'bg-eco-card text-eco-emerald'}">${commentsForEv.length}</span>
+                </button>
+                ${safeHref ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-eco-deep underline hover:text-eco-emerald">${escapeHtml(t.link_open_btn)}</a>` : ''}
+              </div>
+
+              ${ev.allowRsvp ? `
+                <div class="flex items-center gap-2">
+                  ${(ev.participants !== null || count > 0) ? `<span class="text-[11px] font-bold text-eco-muted">👥 ${count}</span>` : ''}
+                  <button type="button" onclick="toggleJoinEvent('${safeId}')" class="btn-shimmer px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${isJoined ? 'bg-eco-moss text-eco-deep border border-eco-emerald' : 'bg-eco-deep hover:bg-eco-emerald text-white'}">
+                    ${escapeHtml(isJoined ? t.joined_btn : (ev.category === 'project' ? t.interest_btn : t.join_btn))}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            ${isCommentsOpen ? renderEventCommentsSectionHtml(ev.id, 'card') : ''}
           </div>
         `;
       }).join('');
+    }
+
+    // ---------- COMMENTS FOR PROJECTS, ECO-LESSONS & EVENTS ----------
+    function getVisibleCommentsForEvent(eventId) {
+      const list = eventCommentsMap[eventId] || [];
+      const hiddenSet = new Set((moderatedCommentIds || []).map(String));
+      return list.filter((c) => !hiddenSet.has(String(c.id)));
+    }
+
+    function toggleEventCommentsDrawer(eventId) {
+      if (expandedCommentEvents.has(eventId)) {
+        expandedCommentEvents.delete(eventId);
+      } else {
+        expandedCommentEvents.add(eventId);
+      }
+      renderEvents();
+    }
+
+    function renderEventCommentsSectionHtml(eventId, contextPrefix = 'card') {
+      const t = translations[currentLang];
+      const safeId = escapeHtml(eventId);
+      const inputPrefix = `${contextPrefix}-cmt-${safeId}`;
+      const comments = getVisibleCommentsForEvent(eventId);
+
+      const commentsListHtml = comments.length === 0
+        ? `<div class="text-center py-3 text-xs text-eco-muted">${escapeHtml(t.no_comments_yet)}</div>`
+        : `<div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+            ${comments.map((c) => {
+              const canDelete =
+                isAdminUnlocked ||
+                (currentUserProfile && c.user_id && String(c.user_id) === String(currentUserProfile.id));
+              const roleBadge = c.author_role === 'member'
+                ? `🌱 ${escapeHtml(c.author_class || 'Faol a’zo')}`
+                : (c.author_role === 'observer_adult' || c.author_role === 'observer_junior')
+                  ? '👁️ Kuzatuvchi'
+                  : '';
+              const timeStr = c.created_at
+                ? new Date(c.created_at).toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+                : '';
+              return `
+                <div class="p-3 rounded-2xl bg-eco-card border border-eco-border/90 text-xs space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                      <span class="font-extrabold text-eco-deep truncate">${escapeHtml(c.author_name)}</span>
+                      ${c.author_username ? `<span class="text-[11px] font-semibold text-eco-emerald">@${escapeHtml(c.author_username)}</span>` : ''}
+                      ${roleBadge ? `<span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-eco-moss text-eco-deep border border-eco-border">${roleBadge}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="text-[10px] text-eco-muted">${escapeHtml(timeStr)}</span>
+                      ${canDelete ? `<button type="button" onclick="deleteEventComment('${escapeHtml(c.id)}', '${safeId}')" class="text-red-500 hover:text-red-700 font-bold px-1" title="O‘chirish">✕</button>` : ''}
+                    </div>
+                  </div>
+                  <p class="text-eco-ink leading-relaxed whitespace-pre-line break-words">${escapeHtml(c.content)}</p>
+                </div>
+              `;
+            }).join('')}
+           </div>`;
+
+      const formHtml = currentUserProfile
+        ? `<form onsubmit="submitEventComment(event, '${safeId}', '${contextPrefix}')" class="flex items-center gap-2 pt-1">
+             <input id="${inputPrefix}-text" type="text" maxlength="1000" placeholder="@${escapeHtml(currentUserProfile.username)}: ${escapeHtml(t.comments_placeholder)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-eco-border text-xs text-slate-900 focus:outline-none focus:border-eco-emerald" required />
+             <button type="submit" class="btn-shimmer px-3.5 py-2 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-extrabold shrink-0">
+               ${escapeHtml(t.comment_send_btn)}
+             </button>
+           </form>`
+        : `<form onsubmit="submitEventComment(event, '${safeId}', '${contextPrefix}')" class="space-y-2 pt-1">
+             <div class="flex flex-col sm:flex-row gap-2">
+               <input id="${inputPrefix}-guest" type="text" maxlength="60" placeholder="${escapeHtml(t.comment_name_placeholder)}" class="sm:w-36 px-3 py-2 rounded-xl bg-white border border-eco-border text-xs text-slate-900 focus:outline-none focus:border-eco-emerald" required />
+               <div class="flex-1 flex items-center gap-2 min-w-0">
+                 <input id="${inputPrefix}-text" type="text" maxlength="1000" placeholder="${escapeHtml(t.comments_placeholder)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-eco-border text-xs text-slate-900 focus:outline-none focus:border-eco-emerald" required />
+                 <button type="submit" class="btn-shimmer px-3.5 py-2 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-extrabold shrink-0">
+                   ${escapeHtml(t.comment_send_btn)}
+                 </button>
+               </div>
+             </div>
+           </form>`;
+
+      return `
+        <div class="rounded-2xl bg-eco-canvas/90 border border-eco-border p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-eco-deep">💬 ${escapeHtml(t.comments_btn)} (${comments.length})</span>
+            ${!currentUserProfile ? `<button type="button" onclick="openAuthModal('login')" class="text-[11px] font-bold text-eco-emerald hover:underline">Kabinet orqali yozish →</button>` : ''}
+          </div>
+          ${commentsListHtml}
+          ${formHtml}
+        </div>
+      `;
+    }
+
+    async function loadAllEventComments() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('event_comments')
+          .select('*')
+          .order('created_at', { ascending: true });
+        if (!error && Array.isArray(data)) {
+          const grouped = {};
+          data.forEach((row) => {
+            if (!grouped[row.event_id]) grouped[row.event_id] = [];
+            grouped[row.event_id].push(row);
+          });
+          eventCommentsMap = grouped;
+          renderEvents();
+          if (activeDetailEventId) refreshDetailModalComments(activeDetailEventId);
+        }
+      } catch (e) {
+        // ignore if offline
+      }
+    }
+
+    function refreshDetailModalComments(eventId) {
+      const wrap = document.getElementById('edm-comments-wrap');
+      if (wrap && eventId) {
+        wrap.innerHTML = renderEventCommentsSectionHtml(eventId, 'modal');
+      }
+    }
+
+    async function submitEventComment(e, eventId, contextPrefix) {
+      e.preventDefault();
+      const inputPrefix = `${contextPrefix}-cmt-${eventId}`;
+      const textInp = document.getElementById(`${inputPrefix}-text`);
+      const guestInp = document.getElementById(`${inputPrefix}-guest`);
+      const content = (textInp?.value || '').trim();
+      if (!content) return;
+
+      const authorName = currentUserProfile
+        ? currentUserProfile.full_name
+        : ((guestInp?.value || '').trim() || 'Mehmon');
+
+      const newRowPayload = {
+        event_id: eventId,
+        user_id: currentUserProfile ? currentUserProfile.id : null,
+        author_name: authorName,
+        author_username: currentUserProfile ? currentUserProfile.username : '',
+        author_role: currentUserProfile ? currentUserProfile.role : 'guest',
+        author_class: currentUserProfile ? (currentUserProfile.class_name || '') : '',
+        content
+      };
+
+      if (textInp) textInp.value = '';
+
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('event_comments')
+            .insert(newRowPayload)
+            .select('*')
+            .single();
+          if (!error && data) {
+            if (!eventCommentsMap[eventId]) eventCommentsMap[eventId] = [];
+            eventCommentsMap[eventId].push(data);
+          } else {
+            showToast('Izoh yuborishda xatolik', '⚠️');
+            return;
+          }
+        } catch (err) {
+          showToast('Tarmoq xatoligi', '⚠️');
+          return;
+        }
+      } else {
+        if (!eventCommentsMap[eventId]) eventCommentsMap[eventId] = [];
+        eventCommentsMap[eventId].push({ ...newRowPayload, id: 'local_' + Date.now(), created_at: new Date().toISOString() });
+      }
+
+      expandedCommentEvents.add(eventId);
+      renderEvents();
+      if (activeDetailEventId === eventId) refreshDetailModalComments(eventId);
+      showToast(currentLang === 'uz' ? 'Izohingiz qo‘shildi!' : 'Comment posted!', '💬');
+    }
+
+    async function deleteEventComment(commentId, eventId) {
+      if (supabaseClient && currentUserProfile) {
+        await supabaseClient
+          .from('event_comments')
+          .delete()
+          .eq('id', commentId)
+          .eq('user_id', currentUserProfile.id)
+          .catch(() => {});
+      }
+
+      if (isAdminUnlocked) {
+        if (!moderatedCommentIds.includes(String(commentId))) {
+          moderatedCommentIds.push(String(commentId));
+          saveLocalData();
+        }
+      }
+
+      if (eventCommentsMap[eventId]) {
+        eventCommentsMap[eventId] = eventCommentsMap[eventId].filter((c) => String(c.id) !== String(commentId));
+      }
+      renderEvents();
+      if (activeDetailEventId === eventId) refreshDetailModalComments(eventId);
+      showToast(currentLang === 'uz' ? 'Izoh o‘chirildi' : 'Comment deleted', '🗑️');
     }
 
     // ---------- UNIFIED PROJECT / LESSON / EVENT FORM & DETAIL MODALS ----------
@@ -3160,12 +3455,16 @@
         actionsEl.classList.add('hidden');
       }
 
+      activeDetailEventId = ev.id;
+      refreshDetailModalComments(ev.id);
+
       const modal = document.getElementById('event-detail-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeEventDetailModal() {
+      activeDetailEventId = null;
       const modal = document.getElementById('event-detail-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -3204,23 +3503,23 @@
       const third = sorted[2] || sorted[0];
 
       podiumEl.innerHTML = `
-        <div class="eco-card bg-eco-card rounded-2xl p-4 border border-eco-border text-center shadow-eco-sm">
-          <div class="text-xl mb-1">🥈</div>
-          <div class="font-display font-extrabold text-base sm:text-lg text-eco-deep">${second.name}</div>
-          <div class="text-xs font-bold text-eco-emerald mt-0.5">${second[currentLbFilter]} ${unit}</div>
-          <div class="mt-3 h-10 rounded-xl bg-slate-200/80 flex items-center justify-center font-display font-extrabold text-slate-600 text-sm">#2</div>
+        <div class="eco-card min-w-0 bg-eco-card rounded-2xl p-2.5 sm:p-4 border border-eco-border text-center shadow-eco-sm">
+          <div class="text-lg sm:text-xl mb-1">🥈</div>
+          <div class="font-display font-extrabold text-sm sm:text-lg text-eco-deep truncate">${escapeHtml(second.name)}</div>
+          <div class="text-[11px] sm:text-xs font-bold text-eco-emerald mt-0.5 truncate">${second[currentLbFilter]} ${unit}</div>
+          <div class="mt-2.5 h-9 sm:h-10 rounded-xl bg-slate-200/80 flex items-center justify-center font-display font-extrabold text-slate-600 text-xs sm:text-sm">#2</div>
         </div>
-        <div class="eco-card bg-eco-deep text-white rounded-2xl p-4 border border-eco-leaf/50 text-center shadow-eco-md -mt-4">
-          <div class="text-2xl mb-1">🥇</div>
-          <div class="font-display font-extrabold text-lg sm:text-xl text-white">${first.name}</div>
-          <div class="text-xs font-bold text-emerald-300 mt-0.5">${first[currentLbFilter]} ${unit}</div>
-          <div class="mt-3 h-14 rounded-xl bg-amber-400/25 border border-amber-300/50 flex items-center justify-center font-display font-extrabold text-amber-300 text-base">#1</div>
+        <div class="eco-card min-w-0 bg-eco-deep text-white rounded-2xl p-2.5 sm:p-4 border border-eco-leaf/50 text-center shadow-eco-md -mt-4">
+          <div class="text-xl sm:text-2xl mb-1">🥇</div>
+          <div class="font-display font-extrabold text-base sm:text-xl text-white truncate">${escapeHtml(first.name)}</div>
+          <div class="text-[11px] sm:text-xs font-bold text-emerald-300 mt-0.5 truncate">${first[currentLbFilter]} ${unit}</div>
+          <div class="mt-2.5 h-12 sm:h-14 rounded-xl bg-amber-400/25 border border-amber-300/50 flex items-center justify-center font-display font-extrabold text-amber-300 text-sm sm:text-base">#1</div>
         </div>
-        <div class="eco-card bg-eco-card rounded-2xl p-4 border border-eco-border text-center shadow-eco-sm">
-          <div class="text-xl mb-1">🥉</div>
-          <div class="font-display font-extrabold text-base sm:text-lg text-eco-deep">${third.name}</div>
-          <div class="text-xs font-bold text-eco-emerald mt-0.5">${third[currentLbFilter]} ${unit}</div>
-          <div class="mt-3 h-8 rounded-xl bg-amber-100 flex items-center justify-center font-display font-extrabold text-amber-700 text-sm">#3</div>
+        <div class="eco-card min-w-0 bg-eco-card rounded-2xl p-2.5 sm:p-4 border border-eco-border text-center shadow-eco-sm">
+          <div class="text-lg sm:text-xl mb-1">🥉</div>
+          <div class="font-display font-extrabold text-sm sm:text-lg text-eco-deep truncate">${escapeHtml(third.name)}</div>
+          <div class="text-[11px] sm:text-xs font-bold text-eco-emerald mt-0.5 truncate">${third[currentLbFilter]} ${unit}</div>
+          <div class="mt-2.5 h-8 rounded-xl bg-amber-100 flex items-center justify-center font-display font-extrabold text-amber-700 text-xs sm:text-sm">#3</div>
         </div>
       `;
 
@@ -3473,44 +3772,150 @@
       });
     }
 
-    // ---------- ADMIN TAB 1: CLASSES CRUD ----------
+    // ---------- ADMIN TAB 1: CLASSES & STUDENTS CRUD ----------
     function renderAdminClasses() {
       const el = document.getElementById('admin-classes-list');
       if (!el) return;
-      el.innerHTML = classesData.map((cls) => `
-        <div class="bg-eco-card rounded-2xl p-4 sm:p-5 border border-eco-border shadow-eco-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="min-w-[140px]">
-            <div class="font-display font-extrabold text-lg text-eco-deep">${cls.name}</div>
-            <div class="text-xs text-eco-muted">${cls.captain}</div>
+
+      const stuClsSelect = document.getElementById('adm-stu-class-select');
+      if (stuClsSelect) {
+        const prevVal = stuClsSelect.value;
+        stuClsSelect.innerHTML = classesData.length === 0
+          ? `<option value="">Avval sinf qo‘shing</option>`
+          : classesData.map((c) => `<option value="${escapeHtml(c.id)}" class="bg-white text-slate-900">${escapeHtml(c.name)} sinf (${Array.isArray(c.students) ? c.students.length : 0} o‘quvchi)</option>`).join('');
+        if (prevVal && classesData.some((c) => c.id === prevVal)) {
+          stuClsSelect.value = prevVal;
+        }
+      }
+
+      el.innerHTML = classesData.map((cls) => {
+        const students = Array.isArray(cls.students) ? cls.students : [];
+        const safeId = escapeHtml(cls.id);
+        return `
+          <div class="bg-eco-card rounded-3xl p-4 sm:p-5 border border-eco-border shadow-eco-sm space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="min-w-[140px]">
+                <div class="font-display font-extrabold text-lg text-eco-deep">${escapeHtml(cls.name)}</div>
+                <div class="text-xs text-eco-muted">Sardor: ${escapeHtml(cls.captain)}</div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1">
+                <div>
+                  <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Maydon (m²)</label>
+                  <input id="edit-area-${safeId}" type="number" min="0" value="${escapeHtml(cls.totalArea)}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-deep" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Ko‘chatlar</label>
+                  <input id="edit-trees-${safeId}" type="number" min="0" value="${escapeHtml(cls.trees)}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-emerald" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Faollik balli</label>
+                  <input id="edit-score-${safeId}" type="number" min="0" max="100" value="${escapeHtml(cls.activityScore)}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-gold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Hudud (UZ)</label>
+                  <input id="edit-zone-${safeId}" type="text" value="${escapeHtml(cls.zone.uz)}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-xs font-semibold text-eco-ink" />
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="adminSaveClass('${safeId}')" class="px-3.5 py-2 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-bold transition-colors">
+                  Saqlash
+                </button>
+                <button type="button" onclick="adminDeleteClass('${safeId}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 transition-colors">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Per-Class Students Roster Manager -->
+            <div class="rounded-2xl bg-eco-canvas/90 border border-eco-border p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-eco-deep">🎓 ${escapeHtml(cls.name)} sinf o‘quvchilari (${students.length} nafar)</span>
+              </div>
+
+              ${students.length > 0 ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${students.map((st) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-eco-border text-xs font-semibold text-eco-ink">
+                      <span>👤 ${escapeHtml(st.name)}</span>
+                      ${st.role ? `<span class="text-[10px] text-eco-muted">(${escapeHtml(st.role)})</span>` : ''}
+                      <button type="button" onclick="adminRemoveStudentFromClass('${safeId}', '${escapeHtml(st.id)}')" class="text-red-500 hover:text-red-700 font-extrabold ml-0.5" title="O‘chirish">✕</button>
+                    </span>
+                  `).join('')}
+                </div>
+              ` : `<div class="text-[11px] text-eco-muted">Hozircha bu sinfga o‘quvchilar ro‘yxati kiritilmagan. Pastdan qo‘shing:</div>`}
+
+              <form onsubmit="adminAddStudentInline(event, '${safeId}')" class="flex flex-col sm:flex-row gap-2 pt-1">
+                <input id="inline-stu-name-${safeId}" type="text" placeholder="O‘quvchi F.I.Sh. (vergul bilan bir nechta yozish mumkin)" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white border border-eco-border text-xs text-slate-900 focus:outline-none focus:border-eco-emerald" required />
+                <input id="inline-stu-role-${safeId}" type="text" placeholder="Vazifasi (ixtiyoriy)" class="sm:w-44 px-3 py-1.5 rounded-xl bg-white border border-eco-border text-xs text-slate-900 focus:outline-none focus:border-eco-emerald" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white text-xs font-bold shrink-0 transition-colors">
+                  + O‘quvchi qo‘shish
+                </button>
+              </form>
+            </div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1">
-            <div>
-              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Maydon (m²)</label>
-              <input id="edit-area-${cls.id}" type="number" min="0" value="${cls.totalArea}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-deep" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Ko‘chatlar</label>
-              <input id="edit-trees-${cls.id}" type="number" min="0" value="${cls.trees}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-emerald" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Faollik balli</label>
-              <input id="edit-score-${cls.id}" type="number" min="0" max="100" value="${cls.activityScore}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-sm font-bold text-eco-gold" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-eco-muted mb-0.5">Hudud (UZ)</label>
-              <input id="edit-zone-${cls.id}" type="text" value="${cls.zone.uz}" class="w-full px-2.5 py-1.5 rounded-lg bg-eco-canvas border border-eco-border text-xs font-semibold text-eco-ink" />
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="adminSaveClass('${cls.id}')" class="px-3.5 py-2 rounded-xl bg-eco-deep hover:bg-eco-emerald text-white text-xs font-bold transition-colors">
-              Saqlash
-            </button>
-            <button type="button" onclick="adminDeleteClass('${cls.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200 transition-colors">
-              ✕
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    function addStudentsToClassById(classId, rawNames, roleText) {
+      if (!isAdminUnlocked) return 0;
+      const cls = classesData.find((c) => c.id === classId);
+      if (!cls) return 0;
+      if (!Array.isArray(cls.students)) cls.students = [];
+
+      const names = String(rawNames || '')
+        .split(/[,;\n]+/)
+        .map((n) => n.trim())
+        .filter(Boolean);
+
+      if (names.length === 0) return 0;
+
+      names.forEach((n, idx) => {
+        cls.students.push({
+          id: 'stu_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+          name: n,
+          role: String(roleText || '').trim()
+        });
+      });
+
+      saveLocalData();
+      return names.length;
+    }
+
+    function adminQuickAddStudent(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const classId = document.getElementById('adm-stu-class-select')?.value;
+      const rawNames = document.getElementById('adm-stu-name-input')?.value;
+      const roleText = document.getElementById('adm-stu-role-input')?.value;
+      const added = addStudentsToClassById(classId, rawNames, roleText);
+      if (added > 0) {
+        document.getElementById('adm-stu-name-input').value = '';
+        document.getElementById('adm-stu-role-input').value = '';
+        showToast(`${added} nafar o‘quvchi sinfga qo‘shildi!`, '🎓');
+      }
+    }
+
+    function adminAddStudentInline(e, classId) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const nameEl = document.getElementById(`inline-stu-name-${classId}`);
+      const roleEl = document.getElementById(`inline-stu-role-${classId}`);
+      const added = addStudentsToClassById(classId, nameEl?.value, roleEl?.value);
+      if (added > 0) {
+        if (nameEl) nameEl.value = '';
+        if (roleEl) roleEl.value = '';
+        showToast(`${added} nafar o‘quvchi qo‘shildi!`, '🎓');
+      }
+    }
+
+    function adminRemoveStudentFromClass(classId, studentId) {
+      if (!isAdminUnlocked) return;
+      const cls = classesData.find((c) => c.id === classId);
+      if (!cls || !Array.isArray(cls.students)) return;
+      cls.students = cls.students.filter((s) => s.id !== studentId);
+      saveLocalData();
+      showToast('O‘quvchi ro‘yxatdan o‘chirildi', '🗑️');
     }
 
     function adminSaveClass(id) {
@@ -3536,7 +3941,7 @@
       const gradeGroup = document.getElementById('new-cls-grade').value;
       const captain = document.getElementById('new-cls-captain').value.trim();
       const zoneUz = document.getElementById('new-cls-zone-uz').value.trim();
-      const zoneEn = document.getElementById('new-cls-zone-en').value.trim();
+      const zoneEn = document.getElementById('new-cls-zone-en').value.trim() || zoneUz;
       const totalArea = Number(document.getElementById('new-cls-area').value) || 0;
       const trees = Number(document.getElementById('new-cls-trees').value) || 0;
 
@@ -3545,6 +3950,7 @@
         name,
         gradeGroup,
         captain,
+        students: [],
         zone: { uz: zoneUz, en: zoneEn },
         totalArea,
         trees,
@@ -3816,6 +4222,7 @@
           classes: classesData,
           events: eventsData,
           gallery: galleryData,
+          moderatedCommentIds,
           ...(publicSupabaseConfig && publicSupabaseConfig.url && publicSupabaseConfig.anonKey
             ? { supabaseConfig: publicSupabaseConfig }
             : {})
@@ -3854,6 +4261,7 @@
         classes: classesData,
         events: eventsData,
         gallery: galleryData,
+        moderatedCommentIds,
         ...(publicSupabaseConfig && publicSupabaseConfig.url && publicSupabaseConfig.anonKey
           ? { supabaseConfig: publicSupabaseConfig }
           : {})
@@ -3943,15 +4351,13 @@
       const perm = notifSupported ? Notification.permission : 'unsupported';
 
       const headerInstallBtn = document.getElementById('header-install-btn');
-      const headerInstallLbl = document.getElementById('header-install-label');
-      if (headerInstallBtn && headerInstallLbl) {
-        if (installed) {
-          headerInstallBtn.classList.add('hidden');
-          headerInstallBtn.classList.remove('sm:inline-flex');
-        } else {
-          headerInstallBtn.classList.remove('hidden');
-          headerInstallBtn.classList.add('sm:inline-flex');
-        }
+      const mobileInstallBtn = document.getElementById('mobile-install-btn');
+      if (headerInstallBtn) {
+        headerInstallBtn.classList.toggle('hidden', installed);
+        headerInstallBtn.classList.toggle('inline-flex', !installed);
+      }
+      if (mobileInstallBtn) {
+        mobileInstallBtn.classList.toggle('hidden', installed);
       }
 
       const activeDot = document.getElementById('notif-active-dot');
@@ -4410,11 +4816,11 @@
         const meta = getRoleDisplayMeta(currentUserProfile.role, currentUserProfile.age);
         if (iconEl) iconEl.textContent = meta.icon;
         if (lblEl) lblEl.textContent = '@' + currentUserProfile.username;
-        if (mobLbl) mobLbl.textContent = `Kabinet (@${currentUserProfile.username})`;
+        if (mobLbl) mobLbl.textContent = '@' + currentUserProfile.username;
       } else {
         if (iconEl) iconEl.textContent = '👤';
         if (lblEl) lblEl.textContent = currentLang === 'uz' ? 'Kirish' : 'Sign In';
-        if (mobLbl) mobLbl.textContent = currentLang === 'uz' ? 'Shaxsiy kabinet / Kirish' : 'Personal Cabinet / Sign In';
+        if (mobLbl) mobLbl.textContent = currentLang === 'uz' ? 'Kabinet' : 'Cabinet';
       }
     }
 
@@ -5106,6 +5512,7 @@
           }
         });
 
+        await loadAllEventComments();
         await recordSiteVisitOncePerSession();
       } catch (e) {
         supabaseClient = null;
