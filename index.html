@@ -527,32 +527,36 @@
           </div>
         </div>
 
-        <!-- ==================== 3D VIRTUAL SCHOOL TOUR (ONLINE SAYOHAT) ==================== -->
+        <!-- ==================== 3D VIRTUAL SCHOOL TOUR (ONLINE SAYOHAT — REAL SATELLITE LAYOUT) ==================== -->
         <div id="campus-3d-tour" class="bg-eco-card rounded-3xl p-4 sm:p-7 border border-eco-border shadow-eco-lg space-y-5">
           <!-- Header & Mode Controls -->
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span data-i18n="tour3d_tag" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-eco-emerald bg-eco-moss border border-eco-border px-3.5 py-1 rounded-full mb-2.5">
-                🌐 3D Online Sayohat • Virtual Tur
+                🌐 Real 3D Maket • Online Sayohat
               </span>
               <h2 data-i18n="tour3d_title" class="font-display font-extrabold text-xl sm:text-3xl text-eco-ink leading-tight">
-                Oltinsoy Ixtisoslashtirilgan Maktabi bo‘ylab 3D sayr qiling
+                Oltinsoy Ixtisoslashtirilgan Maktabi — Real 3D Hudud va Sayohat
               </h2>
               <p data-i18n="tour3d_sub" class="mt-1.5 text-xs sm:text-sm text-eco-muted max-w-2xl leading-relaxed">
-                Maktabimiz hovlisi, stadioni, archa xiyoboni va eko-bog‘iga 3D shaklda kiring! Pastdagi maskanlarni tanlang yoki “Ichida yurish” tugmasini bosib erkin sayr qiling.
+                Sun’iy yo‘ldosh xaritasidagi haqiqiy joylashuv asosida yaratilgan 3D model: qizil chegara bo‘ylab maktab hududi, bosh bino, ko‘k bog‘lar va janubi-sharqiy stadion ichida erkin sayr qiling!
               </p>
             </div>
 
-            <!-- View Mode Switcher: Walk / 3D Orbit / Auto-Tour / Day-Evening / Fullscreen -->
+            <!-- View Mode Switcher: 3D Orbit / Walk / Zone Borders / Auto-Tour / Day-Evening / Fullscreen -->
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <div class="inline-flex p-1 rounded-2xl bg-eco-moss border border-eco-border">
                 <button type="button" id="tour-mode-orbit" onclick="setCampus3dCameraMode('orbit')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-eco-deep text-white shadow-sm transition-all">
-                  🦅 <span data-i18n="tour3d_mode_orbit">3D Ko‘rinish</span>
+                  🦅 <span data-i18n="tour3d_mode_orbit">3D Xarita</span>
                 </button>
                 <button type="button" id="tour-mode-walk" onclick="setCampus3dCameraMode('walk')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-eco-deep/80 hover:text-eco-deep transition-all">
                   🚶 <span data-i18n="tour3d_mode_walk">Ichida yurish</span>
                 </button>
               </div>
+
+              <button type="button" id="tour-zones-btn" onclick="toggleCampus3dZonesOverlay()" class="px-3 py-2 rounded-xl bg-eco-moss hover:bg-eco-border border border-eco-border text-eco-deep text-xs font-extrabold transition-colors" title="Chegara, Bog' va Stadion chiziqlarini ko'rsatish">
+                🗺️ Chegaralar
+              </button>
 
               <button type="button" id="tour-auto-btn" onclick="toggleCampus3dAutoTour()" class="px-3.5 py-2 rounded-xl bg-eco-emerald hover:bg-eco-deep text-white text-xs font-extrabold shadow-sm transition-colors">
                 ▶ <span id="tour-auto-label" data-i18n="tour3d_auto">Avto-sayohat</span>
@@ -568,8 +572,16 @@
             </div>
           </div>
 
+          <!-- Map Color Legend Strip (Matching Red Boundary / Blue Gardens / Green Stadium) -->
+          <div class="flex flex-wrap items-center gap-3 px-3.5 py-2 rounded-2xl bg-eco-canvas border border-eco-border text-[11px] font-bold text-eco-ink">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> Maktab chegarasi</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> Maktab bog‘lari (Mevali va eko-bog‘lar)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Maktab stadioni</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-700 inline-block"></span> O‘quv binolari va hovli</span>
+          </div>
+
           <!-- 3D WebGL Viewport Container -->
-          <div id="campus-3d-stage" class="relative w-full h-[390px] sm:h-[500px] lg:h-[540px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-eco-border bg-gradient-to-b from-sky-300 to-emerald-100 select-none touch-none">
+          <div id="campus-3d-stage" class="relative w-full h-[420px] sm:h-[530px] lg:h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-eco-border bg-gradient-to-b from-sky-300 to-emerald-100 select-none touch-none">
             <!-- WebGL Canvas mounts here -->
             <div id="campus-3d-canvas-wrap" class="absolute inset-0 w-full h-full"></div>
 
@@ -578,16 +590,17 @@
 
             <!-- Top-Left Controls Hint Pill -->
             <div id="campus-3d-hint" class="absolute top-3 left-3 z-10 max-w-[240px] sm:max-w-xs px-3 py-1.5 rounded-xl bg-eco-deep/80 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold border border-white/15 pointer-events-none">
-              👆 Ekranni surib aylantiring yoki maskanlar ustiga bosing
+              👆 Ekranni surib 360° aylantiring yoki maskanlar ustiga bosing
             </div>
 
-            <!-- Top-Right Zoom Buttons -->
+            <!-- Top-Right Zoom & Top-Down Satellite Angle Buttons -->
             <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
-              <button type="button" onclick="zoomCampus3d(-6)" class="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-eco-deep font-extrabold text-base shadow-md flex items-center justify-center border border-eco-border" aria-label="Zoom In">＋</button>
-              <button type="button" onclick="zoomCampus3d(6)" class="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-eco-deep font-extrabold text-base shadow-md flex items-center justify-center border border-eco-border" aria-label="Zoom Out">－</button>
+              <button type="button" onclick="zoomCampus3d(-12)" class="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-eco-deep font-extrabold text-base shadow-md flex items-center justify-center border border-eco-border" aria-label="Zoom In">＋</button>
+              <button type="button" onclick="zoomCampus3d(12)" class="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-eco-deep font-extrabold text-base shadow-md flex items-center justify-center border border-eco-border" aria-label="Zoom Out">－</button>
+              <button type="button" onclick="flyToCampusStop('overview')" class="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-eco-deep font-extrabold text-xs shadow-md flex items-center justify-center border border-eco-border" title="Tepadagi xarita ko'rinishi">🛰️</button>
             </div>
 
-            <!-- Bottom-Left On-Screen Walk D-Pad (Visible in Walk Mode & Mobile-friendly!) -->
+            <!-- Bottom-Left On-Screen Walk D-Pad -->
             <div id="campus-walk-pad" class="hidden absolute bottom-3 left-3 z-20 p-2 rounded-2xl bg-eco-deep/80 backdrop-blur-md border border-white/20 shadow-lg">
               <div class="grid grid-cols-3 gap-1 w-24 h-24">
                 <div></div>
@@ -603,13 +616,13 @@
             </div>
 
             <!-- Bottom-Right Active Stop Info Card -->
-            <div id="campus-stop-card" class="absolute bottom-3 right-3 left-3 sm:left-auto sm:w-80 z-10 p-3.5 rounded-2xl bg-white/92 backdrop-blur-md border border-eco-border shadow-eco-md transition-all">
+            <div id="campus-stop-card" class="absolute bottom-3 right-3 left-3 sm:left-auto sm:w-84 z-10 p-3.5 rounded-2xl bg-white/92 backdrop-blur-md border border-eco-border shadow-eco-md transition-all">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span id="c3d-card-icon" class="text-xl shrink-0">🏛️</span>
                   <div class="min-w-0">
-                    <div id="c3d-card-title" class="font-display font-extrabold text-xs sm:text-sm text-eco-deep truncate">Asosiy Bino va Gulzor</div>
-                    <div id="c3d-card-zone" class="text-[10px] font-extrabold text-eco-emerald truncate">11-"A" sinf eko-hududi</div>
+                    <div id="c3d-card-title" class="font-display font-extrabold text-xs sm:text-sm text-eco-deep truncate">Bosh O‘quv Binosi</div>
+                    <div id="c3d-card-zone" class="text-[10px] font-extrabold text-eco-emerald truncate">Oltinsoy tuman ixtisoslashtirilgan maktabi</div>
                   </div>
                 </div>
                 <button type="button" onclick="stepCampusTourStop(1)" class="px-2.5 py-1 rounded-lg bg-eco-moss hover:bg-eco-border text-eco-deep text-[11px] font-extrabold shrink-0">
@@ -617,7 +630,7 @@
                 </button>
               </div>
               <p id="c3d-card-desc" class="mt-1.5 text-[11px] text-eco-muted leading-snug line-clamp-2">
-                Oltinsoy ixtisoslashtirilgan maktabining 3 qavatli bosh o‘quv binosi va kirish gulzorlari.
+                3 qavatli cherepitsa tomli asosiy o‘quv korpusi, sport zali va kirish bog‘chalari.
               </p>
             </div>
           </div>
@@ -627,40 +640,47 @@
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-eco-muted mb-2" data-i18n="tour3d_places_label">
               📍 Tashrif buyuradigan maskanlar (bosib o‘sha joyga boring):
             </div>
-            <div id="campus-stops-bar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-              <button type="button" data-stop-id="building" onclick="flyToCampusStop('building')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border-2 border-eco-emerald bg-eco-moss text-left transition-all">
-                <span class="text-lg shrink-0">🏛️</span>
+            <div id="campus-stops-bar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              <button type="button" data-stop-id="overview" onclick="flyToCampusStop('overview')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border-2 border-eco-emerald bg-eco-moss text-left transition-all">
+                <span class="text-lg shrink-0">🛰️</span>
                 <div class="min-w-0">
-                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Asosiy Bino</div>
-                  <div class="text-[10px] text-eco-muted truncate">Old gulzor • 11-"A"</div>
+                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Umumiy Hudud</div>
+                  <div class="text-[10px] text-eco-muted truncate">Tepadan xarita</div>
                 </div>
               </button>
-              <button type="button" data-stop-id="alley" onclick="flyToCampusStop('alley')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
+              <button type="button" data-stop-id="building" onclick="flyToCampusStop('building')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
+                <span class="text-lg shrink-0">🏛️</span>
+                <div class="min-w-0">
+                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Bosh Bino</div>
+                  <div class="text-[10px] text-eco-muted truncate">Kirish bog‘i • 11-"A"</div>
+                </div>
+              </button>
+              <button type="button" data-stop-id="north_orchard" onclick="flyToCampusStop('north_orchard')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
+                <span class="text-lg shrink-0">🌳</span>
+                <div class="min-w-0">
+                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Shimoliy Bog‘</div>
+                  <div class="text-[10px] text-eco-muted truncate">Mevali bog‘ • 11-"B"</div>
+                </div>
+              </button>
+              <button type="button" data-stop-id="courtyard" onclick="flyToCampusStop('courtyard')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
+                <span class="text-lg shrink-0">🏫</span>
+                <div class="min-w-0">
+                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Ichki Hovli</div>
+                  <div class="text-[10px] text-eco-muted truncate">Sport zali va Oshxona</div>
+                </div>
+              </button>
+              <button type="button" data-stop-id="central_gardens" onclick="flyToCampusStop('central_gardens')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
                 <span class="text-lg shrink-0">🌲</span>
                 <div class="min-w-0">
-                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Archa Xiyoboni</div>
-                  <div class="text-[10px] text-eco-muted truncate">Markaziy yo‘lak • 10-"B"</div>
+                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Markaziy Bog‘lar</div>
+                  <div class="text-[10px] text-eco-muted truncate">3 ta eko-bog‘ • 10-"B"</div>
                 </div>
               </button>
               <button type="button" data-stop-id="stadium" onclick="flyToCampusStop('stadium')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
                 <span class="text-lg shrink-0">⚽</span>
                 <div class="min-w-0">
                   <div class="font-display font-extrabold text-xs text-eco-deep truncate">Maktab Stadioni</div>
-                  <div class="text-[10px] text-eco-muted truncate">Sport maydoni • 9-"A"</div>
-                </div>
-              </button>
-              <button type="button" data-stop-id="garden" onclick="flyToCampusStop('garden')" class="c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
-                <span class="text-lg shrink-0">🌳</span>
-                <div class="min-w-0">
-                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Maktab Eko-Bog‘i</div>
-                  <div class="text-[10px] text-eco-muted truncate">Bog‘ & Issiqxona • 11-"B"</div>
-                </div>
-              </button>
-              <button type="button" data-stop-id="library" onclick="flyToCampusStop('library')" class="c3d-stop-btn col-span-2 sm:col-span-1 flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all">
-                <span class="text-lg shrink-0">📚</span>
-                <div class="min-w-0">
-                  <div class="font-display font-extrabold text-xs text-eco-deep truncate">Kutubxona Bog‘i</div>
-                  <div class="text-[10px] text-eco-muted truncate">Ochiq dars maskani • 8-"B"</div>
+                  <div class="text-[10px] text-eco-muted truncate">Yashil maydon • 9-"A"</div>
                 </div>
               </button>
             </div>
@@ -5797,78 +5817,106 @@
       }
     }
 
-    // ---------- 3D INTERACTIVE VIRTUAL CAMPUS TOUR (THREE.JS) ----------
+    // ---------- REALISTIC SATELLITE-ACCURATE 3D CAMPUS DIGITAL TWIN (THREE.JS PBR) ----------
+    // Coordinate system matches uploaded satellite image 1:1 (-Z = North/Top, +Z = South/Bottom, -X = West/Left Highway, +X = East/Right Fields)
     const CAMPUS_3D_STOPS = [
       {
-        id: 'building',
-        icon: '🏛️',
-        pinPos: { x: 0, y: 14.2, z: -17 },
-        orbitTarget: { x: 0, y: 4.5, z: -14 },
-        orbitSpherical: { radius: 34, theta: 0.18, phi: 1.16 },
-        walkPos: { x: 0, y: 1.8, z: -3, yaw: 0 },
-        title: { uz: 'Asosiy O‘quv Binosi va Old Gulzor', en: 'Main School Building & Front Flowerbed' },
-        zone: { uz: '11-"A" sinf eko-hududi • Maktab oldi gulzori', en: 'Class 11-"A" Eco-Zone • Front Flowerbeds' },
+        id: 'overview',
+        icon: '🛰️',
+        pinPos: { x: 8, y: 18, z: 2 },
+        orbitTarget: { x: 10, y: 1, z: 4 },
+        orbitSpherical: { radius: 138, theta: -0.06, phi: 0.56 },
+        walkPos: { x: -43, y: 1.75, z: -13, yaw: -1.35 },
+        title: { uz: 'Maktab Umumiy Hududi (Sun’iy yo‘ldosh ko‘rinishi)', en: 'Full Campus Masterplan (Aerial View)' },
+        zone: { uz: 'Qizil chegara: Maktab hududi • Ko‘k: Bog‘lar • Yashil: Stadion', en: 'Red: Campus Boundary • Blue: Gardens • Green: Stadium' },
         desc: {
-          uz: 'Oltinsoy tuman ixtisoslashtirilgan maktabining 3 qavatli bosh o‘quv binosi, bayroq maydoni va mavsumiy gullar ekilgan kirish gulzori.',
-          en: '3-story main academic building of Oltinsoy Specialized School with the flagpole plaza and seasonal flowerbeds.'
+          uz: 'Oltinsoy tuman ixtisoslashtirilgan maktabining haqiqiy xaritadagi ko‘rinishi: chapda asfalt yo‘l, shimolda mevali bog‘, o‘rtada o‘quv korpuslari va janubi-sharqda stadion.',
+          en: 'True-to-satellite 3D campus replica featuring the western highway, northern orchard, terracotta-roofed academic block, central gardens, and southeastern stadium.'
         }
       },
       {
-        id: 'alley',
-        icon: '🌲',
-        pinPos: { x: 0, y: 8.5, z: 13 },
-        orbitTarget: { x: 0, y: 2.5, z: 12 },
-        orbitSpherical: { radius: 26, theta: -0.45, phi: 1.18 },
-        walkPos: { x: 0, y: 1.8, z: 25, yaw: 0 },
-        title: { uz: 'Markaziy Archa Xiyoboni', en: 'Central Evergreen Pine Alley' },
-        zone: { uz: '10-"B" sinf eko-hududi • 42 dona archa', en: 'Class 10-"B" Eco-Zone • 42 Pine Trees' },
+        id: 'building',
+        icon: '🏛️',
+        pinPos: { x: -19, y: 15.2, z: -18 },
+        orbitTarget: { x: -22, y: 5.0, z: -17 },
+        orbitSpherical: { radius: 46, theta: -1.12, phi: 1.15 },
+        walkPos: { x: -41, y: 1.75, z: -13.5, yaw: -1.32 },
+        title: { uz: '3 Qavatli Bosh O‘quv Binosi va Kirish Bog‘lari', en: '3-Story Main Academic Building & Gate Gardens' },
+        zone: { uz: '11-"A" sinf eko-hududi • Kirish yo‘lagi va gulzorlar', en: 'Class 11-"A" Eco-Zone • Main Gate Gardens' },
         desc: {
-          uz: 'Darvozadan bosh binogacha cho‘zilgan ko‘rkam archalar yo‘lagi, quyosh panelli eko-chiroqlar va o‘rindiqlar.',
-          en: 'Scenic pine-lined promenade leading from the main gate to the school building with solar eco-lamps and benches.'
+          uz: 'Qizg‘ish cherepitsa tomli 3 qavatli asosiy maktab binosi, katta yo‘ldan kiruvchi darvoza xiyoboni hamda ikki yondagi ko‘kalamzor gulzor bog‘chalar.',
+          en: 'Terracotta hipped-roof 3-story specialized school building with gated avenue and flanking flower gardens.'
+        }
+      },
+      {
+        id: 'north_orchard',
+        icon: '🌳',
+        pinPos: { x: -25, y: 8.5, z: -54 },
+        orbitTarget: { x: -25, y: 2.2, z: -52 },
+        orbitSpherical: { radius: 44, theta: -0.58, phi: 1.02 },
+        walkPos: { x: -34, y: 1.75, z: -36, yaw: -0.25 },
+        title: { uz: 'Shimoliy Katta Mevali Bog‘', en: 'Northern Fruit Orchard' },
+        zone: { uz: '11-"B" va 7-"A" sinflar eko-hududi • 60+ mevali daraxtlar', en: 'Classes 11-"B" & 7-"A" • 60+ Orchard Trees' },
+        desc: {
+          uz: 'Asosiy yo‘l bilan bosh o‘quv binosi oralig‘idagi uchburchak-trapetsiya shaklidagi katta mevali bog‘ va bino ortidagi daraxtzor yo‘lak.',
+          en: 'Expansive triangular fruit orchard stretching between the highway and the northern wing of the school building.'
+        }
+      },
+      {
+        id: 'courtyard',
+        icon: '🏫',
+        pinPos: { x: 2, y: 10.2, z: -2 },
+        orbitTarget: { x: -1, y: 3.5, z: -3 },
+        orbitSpherical: { radius: 42, theta: 0.35, phi: 1.08 },
+        walkPos: { x: -9, y: 1.75, z: 3, yaw: -1.1 },
+        title: { uz: 'Sport Zali, Saf Maydoni va Oshxona Korpusi', en: 'Gymnasium Wing, Courtyard & Canteen Pavilion' },
+        zone: { uz: '8-"B" sinf eko-hududi • Ichki hovli va ochiq dars maskani', en: 'Class 8-"B" Eco-Zone • Inner Courtyard' },
+        desc: {
+          uz: 'Bosh binoga tutash kulrang tomli sport/faollar zali, tantanali saf maydoni hamda piramida tomli kvadrat o‘quv-oshxona binosi.',
+          en: 'Corrugated-roof gymnasium hall attached to the main block, ceremonial plaza, and square hipped-roof pavilion.'
+        }
+      },
+      {
+        id: 'central_gardens',
+        icon: '🌲',
+        pinPos: { x: 18, y: 8.2, z: 17 },
+        orbitTarget: { x: 18, y: 1.8, z: 16 },
+        orbitSpherical: { radius: 42, theta: 0.18, phi: 1.04 },
+        walkPos: { x: 12, y: 1.75, z: 24, yaw: -0.85 },
+        title: { uz: 'Markaziy Eko-Bog‘lar va Archa Yo‘laklari', en: 'Central Eco-Gardens & Conifer Walkways' },
+        zone: { uz: '10-"B" sinf eko-hududi • 3 ta markaziy yashil bog‘', en: 'Class 10-"B" Eco-Zone • 3 Central Green Gardens' },
+        desc: {
+          uz: 'Ichki hovli bilan stadion oralig‘idagi 3 ta yam-yashil bog‘ maydoni va oq yo‘laklar bo‘ylab qator ekilgan manzarali archalar.',
+          en: 'Three lush green garden plots framed by white concrete walkways and neat rows of evergreen conifers.'
         }
       },
       {
         id: 'stadium',
         icon: '⚽',
-        pinPos: { x: -29, y: 7.5, z: 5 },
-        orbitTarget: { x: -29, y: 1.5, z: 5 },
-        orbitSpherical: { radius: 34, theta: 0.72, phi: 1.05 },
-        walkPos: { x: -16, y: 1.8, z: 5, yaw: 1.55 },
-        title: { uz: 'Maktab Stadioni va Sport Maydoni', en: 'School Football Stadium & Track' },
-        zone: { uz: '9-"A" sinf eko-hududi • Sport maydoni atrofi', en: 'Class 9-"A" Eco-Zone • Stadium Perimeter' },
+        pinPos: { x: 54, y: 8.5, z: 46 },
+        orbitTarget: { x: 53, y: 1.5, z: 46 },
+        orbitSpherical: { radius: 52, theta: -0.45, phi: 1.0 },
+        walkPos: { x: 35, y: 1.75, z: 34, yaw: -0.95 },
+        title: { uz: 'Maktab Stadioni va Janubi-Sharqiy Bog‘', en: 'School Football Stadium & SE Garden Belt' },
+        zone: { uz: '9-"A" sinf eko-hududi • Yashil stadion va archa qatori', en: 'Class 9-"A" Eco-Zone • Stadium & Tree Belt' },
         desc: {
-          uz: 'Yashil futbol maydoni, yugurish yo‘lakchasi, tomoshabinlar o‘rindig‘i va atrofni o‘rab turuvchi soya-salqin daraxtlar.',
-          en: 'Full green football pitch, running track, spectator bleachers, and shade trees maintained around the perimeter.'
-        }
-      },
-      {
-        id: 'garden',
-        icon: '🌳',
-        pinPos: { x: 28, y: 7.5, z: 9 },
-        orbitTarget: { x: 28, y: 2.0, z: 9 },
-        orbitSpherical: { radius: 30, theta: -0.68, phi: 1.1 },
-        walkPos: { x: 17, y: 1.8, z: 11, yaw: -1.35 },
-        title: { uz: 'Maktab Eko-Bog‘i va Issiqxona', en: 'School Eco-Orchard & Greenhouse' },
-        zone: { uz: '11-"B" va 7-"A" sinflar hududi • Mevali bog‘ va ko‘chatlar', en: 'Classes 11-"B" & 7-"A" • Orchard & Saplings' },
-        desc: {
-          uz: 'Mevali daraxtlar bog‘i, yosh nihollar parvarishlanadigan o‘quv eko-issiqxonasi va yashil sayr yo‘laklari.',
-          en: 'Fruit orchard, student botanical greenhouse for growing young saplings, and lush garden walkways.'
-        }
-      },
-      {
-        id: 'library',
-        icon: '📚',
-        pinPos: { x: 25, y: 7.2, z: -15 },
-        orbitTarget: { x: 25, y: 2.0, z: -15 },
-        orbitSpherical: { radius: 24, theta: -0.52, phi: 1.15 },
-        walkPos: { x: 18, y: 1.8, z: -9, yaw: -0.7 },
-        title: { uz: 'Kutubxona Bog‘chasi va Ochiq Eko-Dars', en: 'Library Garden & Open-Air Eco-Classroom' },
-        zone: { uz: '8-"B" sinf eko-hududi • Ochiq dars amfiteatri', en: 'Class 8-"B" Eco-Zone • Outdoor Classroom' },
-        desc: {
-          uz: 'Daraxtlar soyasidagi mutolaa ayvoni va ustozlar ochiq osmon ostida atrof-muhit darslarini o‘tadigan eko-maydoncha.',
-          en: 'Shaded reading pergola and outdoor amphitheater where teachers hold open-air environmental lessons.'
+          uz: 'Maktabning janubi-sharqiy qismidagi katta futbol stadioni, shimoli-g‘arbiy archalar xiyoboni va stadion ortidagi yashil bog‘ tasmasi.',
+          en: 'Large southeastern football stadium bordered by a conifer-lined avenue and the rear garden strip.'
         }
       }
+    ];
+
+    // Exact Campus Boundary Polygon matching the RED outline in the satellite photo
+    const CAMPUS_RED_POLYGON = [
+      [-24, -86], // V0: Sharp North Tip at Highway
+      [12, -52],  // V1: NE Canal Edge behind North Orchard
+      [48, -14],  // V2: NE Canal Edge past Gym & NE Garden
+      [86, 26],   // V3: NE Corner above Stadium
+      [95, 38],   // V4: Far East Tip behind Stadium
+      [54, 86],   // V5: Far South Tip below Stadium
+      [34, 72],   // V6: SW Stadium Base
+      [-16, 26],  // V7: SW Perimeter Wall
+      [-55, -6]   // V8: West Highway Bend
     ];
 
     let c3d = {
@@ -5876,35 +5924,39 @@
       scene: null,
       camera: null,
       renderer: null,
-      mode: 'orbit', // 'orbit' | 'walk'
+      mode: 'orbit',
       isEvening: false,
-      activeStopId: 'building',
+      showZones: true,
+      activeStopId: 'overview',
       autoTourTimer: null,
       orbit: {
-        target: { x: 0, y: 3, z: -4 },
-        goalTarget: { x: 0, y: 3, z: -4 },
-        radius: 52,
-        goalRadius: 52,
-        theta: 0.32,
-        goalTheta: 0.32,
-        phi: 1.08,
-        goalPhi: 1.08
+        target: { x: 10, y: 1, z: 4 },
+        goalTarget: { x: 10, y: 1, z: 4 },
+        radius: 138,
+        goalRadius: 138,
+        theta: -0.06,
+        goalTheta: -0.06,
+        phi: 0.56,
+        goalPhi: 0.56
       },
       walk: {
-        x: 0,
-        y: 1.8,
-        z: 24,
-        yaw: 0,
+        x: -41,
+        y: 1.75,
+        z: -13.5,
+        yaw: -1.32,
         pitch: 0.03,
         keys: { fwd: false, back: false, left: false, right: false }
       },
       pointer: { down: false, lastX: 0, lastY: 0, pinchDist: 0 },
       swayMeshes: [],
       clouds: [],
+      cars: [],
       lampBulbs: [],
       windowMats: [],
+      zoneOverlayGroup: null,
       hemiLight: null,
       dirLight: null,
+      skyDomeMat: null,
       pinEls: {}
     };
 
@@ -5913,6 +5965,180 @@
       setTimeout(() => {
         document.getElementById('campus-3d-tour')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 80);
+    }
+
+    // Point-in-polygon check so Walk Mode stays strictly inside the real Red Campus Boundary
+    function isInsideCampusPolygon(px, pz) {
+      let inside = false;
+      for (let i = 0, j = CAMPUS_RED_POLYGON.length - 1; i < CAMPUS_RED_POLYGON.length; j = i++) {
+        const xi = CAMPUS_RED_POLYGON[i][0], zi = CAMPUS_RED_POLYGON[i][1];
+        const xj = CAMPUS_RED_POLYGON[j][0], zj = CAMPUS_RED_POLYGON[j][1];
+        const intersect = ((zi > pz) !== (zj > pz)) && (px < (xj - xi) * (pz - zi) / (zj - zi + 0.00001) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    // ---------- PROCEDURAL HIGH-RES PBR TEXTURE GENERATORS ----------
+    function makeProceduralTexture(w, h, drawFn, repeatX = 1, repeatY = 1) {
+      const THREE = window.THREE;
+      const cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      const ctx = cv.getContext('2d');
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      if (tex.colorSpace !== undefined && THREE.SRGBColorSpace) {
+        tex.colorSpace = THREE.SRGBColorSpace;
+      }
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createTerracottaRoofTexture(repX, repY) {
+      return makeProceduralTexture(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#9E4B3B';
+        ctx.fillRect(0, 0, w, h);
+        // Vertical metal tile ribs + horizontal tile steps
+        for (let x = 0; x < w; x += 16) {
+          ctx.fillStyle = 'rgba(255,220,200,0.16)';
+          ctx.fillRect(x, 0, 4, h);
+          ctx.fillStyle = 'rgba(45,12,8,0.28)';
+          ctx.fillRect(x + 11, 0, 4, h);
+        }
+        for (let y = 0; y < h; y += 32) {
+          ctx.fillStyle = 'rgba(30,8,5,0.24)';
+          ctx.fillRect(0, y, w, 3);
+        }
+      }, repX, repY);
+    }
+
+    function createCorrugatedMetalTexture(baseHex, repX, repY) {
+      return makeProceduralTexture(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, w, h);
+        for (let x = 0; x < w; x += 12) {
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(x, 0, 3, h);
+          ctx.fillStyle = 'rgba(0,0,0,0.18)';
+          ctx.fillRect(x + 6, 0, 3, h);
+        }
+      }, repX, repY);
+    }
+
+    function createBuildingFacadeTexture(floors, cols, wallHex = '#EFECE4', trimHex = '#D7D0C1') {
+      return makeProceduralTexture(1024, 512, (ctx, w, h) => {
+        ctx.fillStyle = wallHex;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle stucco noise & horizontal floor cornices
+        ctx.fillStyle = '#7E786D';
+        ctx.fillRect(0, h - 38, w, 38); // stone plinth at bottom
+
+        const usableH = h - 54;
+        const floorH = usableH / floors;
+        for (let f = 0; f < floors; f++) {
+          const fy = 18 + f * floorH;
+          ctx.fillStyle = trimHex;
+          ctx.fillRect(0, fy - 5, w, 6);
+
+          const colW = w / cols;
+          for (let c = 0; c < cols; c++) {
+            const wx = c * colW + colW * 0.2;
+            const ww = colW * 0.6;
+            const wy = fy + floorH * 0.16;
+            const wh = floorH * 0.64;
+
+            // Recessed shadow & white PVC window frame
+            ctx.fillStyle = '#9E978B';
+            ctx.fillRect(wx - 3, wy - 3, ww + 6, wh + 8);
+            ctx.fillStyle = '#F9FAFB';
+            ctx.fillRect(wx, wy, ww, wh);
+
+            // Reflective dark sky-blue glass panes
+            const grad = ctx.createLinearGradient(wx, wy, wx + ww, wy + wh);
+            grad.addColorStop(0, '#2B4C65');
+            grad.addColorStop(0.5, '#4A7A9C');
+            grad.addColorStop(1, '#1D3549');
+            ctx.fillStyle = grad;
+            ctx.fillRect(wx + 4, wy + 4, ww - 8, wh - 8);
+
+            // Mullions (T-frame)
+            ctx.fillStyle = '#F3F4F6';
+            ctx.fillRect(wx + ww / 2 - 1.5, wy + 3, 3, wh - 6);
+            ctx.fillRect(wx + 3, wy + wh * 0.34, ww - 6, 2.5);
+          }
+        }
+      }, 1, 1);
+    }
+
+    function createNaturalGroundTexture(c1, c2, c3, repX, repY) {
+      return makeProceduralTexture(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = c1;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 2400; i++) {
+          const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * w;
+          const y = (Math.sin(i * 78.233) * 19341.123 % 1 + 1) % 1 * h;
+          const r = 3 + (i % 14);
+          ctx.fillStyle = i % 3 === 0 ? c2 : c3;
+          ctx.globalAlpha = 0.22;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }, repX, repY);
+    }
+
+    function createFarmlandStripesTexture() {
+      return makeProceduralTexture(512, 512, (ctx, w, h) => {
+        const bands = ['#4A6B3B', '#5A7D46', '#8D7B58', '#3F5E33', '#6E8852', '#A18E6B', '#486A39'];
+        const bh = h / bands.length;
+        bands.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(0, i * bh, w, bh + 1);
+          ctx.fillStyle = 'rgba(0,0,0,0.12)';
+          for (let r = 4; r < bh; r += 8) {
+            ctx.fillRect(0, i * bh + r, w, 2);
+          }
+        });
+      }, 6, 6);
+    }
+
+    function createStadiumPitchTexture() {
+      return makeProceduralTexture(1024, 512, (ctx, w, h) => {
+        // Realistic semi-arid Surxondaryo school stadium blend (natural turf edges + worn golden-earth center + crisp white lines)
+        for (let i = 0; i < 16; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#4B7F44' : '#558B4D';
+          ctx.fillRect((i * w) / 16, 0, w / 16 + 1, h);
+        }
+        // Subtle natural central wear patch like real satellite photo
+        const wearGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.42);
+        wearGrad.addColorStop(0, 'rgba(168, 142, 104, 0.52)');
+        wearGrad.addColorStop(0.65, 'rgba(148, 128, 92, 0.25)');
+        wearGrad.addColorStop(1, 'rgba(90, 138, 78, 0)');
+        ctx.fillStyle = wearGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // White Football Markings
+        ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+        ctx.lineWidth = 5;
+        const pad = 38;
+        ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+        ctx.beginPath();
+        ctx.moveTo(w / 2, pad);
+        ctx.lineTo(w / 2, h - pad);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, 62, 0, Math.PI * 2);
+        ctx.stroke();
+        // Penalty boxes
+        ctx.strokeRect(pad, h * 0.24, 120, h * 0.52);
+        ctx.strokeRect(w - pad - 120, h * 0.24, 120, h * 0.52);
+      }, 1, 1);
     }
 
     function createSignTexture(mainText, subText, bgColor = '#164A20', accentColor = '#A5D6A7') {
@@ -5926,15 +6152,88 @@
       ctx.lineWidth = 10;
       ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 54px Inter, sans-serif';
+      ctx.font = 'bold 52px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(mainText, canvas.width / 2, 92);
+      ctx.fillText(mainText, canvas.width / 2, 90);
       ctx.fillStyle = accentColor;
-      ctx.font = 'bold 34px Inter, sans-serif';
-      ctx.fillText(subText, canvas.width / 2, 148);
-      const tex = new THREE.CanvasTexture(canvas);
+      ctx.font = 'bold 33px Inter, sans-serif';
+      ctx.fillText(subText, canvas.width / 2, 146);
+      const tex = new window.THREE.CanvasTexture(canvas);
       tex.needsUpdate = true;
       return tex;
+    }
+
+    // Build a realistic 4-sloped Hipped Roof Geometry (Cherepitsa / Tunuka Tom)
+    function createHippedRoofMesh(width, length, height, ridgeRatio, mat) {
+      const THREE = window.THREE;
+      const hw = width / 2;
+      const hl = length / 2;
+      const rl = hl * ridgeRatio;
+
+      const positions = [
+        // Front slope (+X)
+        hw, 0, -hl,   hw, 0, hl,   0, height, rl,
+        hw, 0, -hl,   0, height, rl,   0, height, -rl,
+        // Back slope (-X)
+        -hw, 0, hl,  -hw, 0, -hl,  0, height, -rl,
+        -hw, 0, hl,   0, height, -rl,  0, height, rl,
+        // South hip (+Z)
+        hw, 0, hl,   -hw, 0, hl,   0, height, rl,
+        // North hip (-Z)
+        -hw, 0, -hl,  hw, 0, -hl,  0, height, -rl
+      ];
+      const uvs = [
+        0, 0,  1, 0,  0.8, 1,   0, 0,  0.8, 1,  0.2, 1,
+        0, 0,  1, 0,  0.8, 1,   0, 0,  0.8, 1,  0.2, 1,
+        0, 0,  1, 0,  0.5, 1,
+        0, 0,  1, 0,  0.5, 1
+      ];
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    // Build flat 2D Polygon Mesh on XZ plane (THREE.Shape is XY, rotated -PI/2 around X -> Y becomes -Z, so pass (x, -z))
+    function createGroundPolygonMesh(pts2d, yLevel, material) {
+      const THREE = window.THREE;
+      const shape = new THREE.Shape();
+      pts2d.forEach(([px, pz], idx) => {
+        if (idx === 0) shape.moveTo(px, -pz);
+        else shape.lineTo(px, -pz);
+      });
+      shape.closePath();
+      const geo = new THREE.ShapeGeometry(shape);
+      // Normalize UVs to world meters for crisp tiling
+      const pos = geo.attributes.position;
+      const uvArr = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uvArr[i * 2] = pos.getX(i) * 0.06;
+        uvArr[i * 2 + 1] = pos.getY(i) * 0.06;
+      }
+      geo.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+      const mesh = new THREE.Mesh(geo, material);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.y = yLevel;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    // Build 3D Zone Outline Ribbon for Red Boundary / Blue Gardens / Green Stadium
+    function createZoneBorderLine(pts2d, colorHex, yLevel = 0.28, closed = true) {
+      const THREE = window.THREE;
+      const points = pts2d.map(([x, z]) => new THREE.Vector3(x, yLevel, z));
+      if (closed && pts2d.length > 0) {
+        points.push(new THREE.Vector3(pts2d[0][0], yLevel, pts2d[0][1]));
+      }
+      const curve = new THREE.CatmullRomCurve3(points, closed, 'catmullrom', 0.06);
+      const tubeGeo = new THREE.TubeGeometry(curve, pts2d.length * 10, 0.34, 6, closed);
+      const tubeMat = new THREE.MeshBasicMaterial({ color: colorHex });
+      return new THREE.Mesh(tubeGeo, tubeMat);
     }
 
     function initCampus3dTour() {
@@ -5948,10 +6247,10 @@
       const h = Math.max(280, stage.clientHeight);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x9bd7f5);
-      scene.fog = new THREE.Fog(0x9bd7f5, 65, 165);
+      scene.background = new THREE.Color(0xbadcf2);
+      scene.fog = new THREE.FogExp2(0xc7e2f2, 0.0028);
 
-      const camera = new THREE.PerspectiveCamera(52, w / h, 0.3, 250);
+      const camera = new THREE.PerspectiveCamera(46, w / h, 0.4, 520);
 
       let renderer;
       try {
@@ -5964,6 +6263,13 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      if (THREE.ACESFilmicToneMapping !== undefined) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+      }
+      if (renderer.outputColorSpace !== undefined && THREE.SRGBColorSpace) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      }
       wrap.innerHTML = '';
       wrap.appendChild(renderer.domElement);
 
@@ -5972,420 +6278,686 @@
       c3d.renderer = renderer;
       c3d.initialized = true;
 
-      // Lights
-      const hemi = new THREE.HemisphereLight(0xe6f7ff, 0x3b6e3f, 0.95);
+      // Realistic Sunlight & Sky Hemisphere Lighting (shadows cast West-NW just like satellite photo!)
+      const hemi = new THREE.HemisphereLight(0xdff2ff, 0x6b6048, 0.9);
       scene.add(hemi);
       c3d.hemiLight = hemi;
 
-      const sun = new THREE.DirectionalLight(0xfff7e2, 1.18);
-      sun.position.set(36, 52, 28);
+      const sun = new THREE.DirectionalLight(0xfff4dc, 1.55);
+      sun.position.set(68, 88, 34);
       sun.castShadow = true;
-      sun.shadow.mapSize.width = 1024;
-      sun.shadow.mapSize.height = 1024;
-      sun.shadow.camera.left = -55;
-      sun.shadow.camera.right = 55;
-      sun.shadow.camera.top = 50;
-      sun.shadow.camera.bottom = -50;
+      sun.shadow.mapSize.width = 2048;
+      sun.shadow.mapSize.height = 2048;
+      sun.shadow.camera.near = 10;
+      sun.shadow.camera.far = 260;
+      sun.shadow.camera.left = -115;
+      sun.shadow.camera.right = 125;
+      sun.shadow.camera.top = 115;
+      sun.shadow.camera.bottom = -115;
+      sun.shadow.bias = -0.0005;
       scene.add(sun);
       c3d.dirLight = sun;
 
-      // Materials
-      const grassMat = new THREE.MeshLambertMaterial({ color: 0x4b9950 });
-      const outerGroundMat = new THREE.MeshLambertMaterial({ color: 0x76b078 });
-      const pathMat = new THREE.MeshLambertMaterial({ color: 0xd8dfd8 });
-      const asphaltMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
-      const wallMat = new THREE.MeshLambertMaterial({ color: 0xf5f7f0 });
-      const greenTrimMat = new THREE.MeshLambertMaterial({ color: 0x1a5b28 });
-      const roofMat = new THREE.MeshLambertMaterial({ color: 0x164a20 });
-      const glassMat = new THREE.MeshPhongMaterial({ color: 0x67b7e1, emissive: 0x092435, shininess: 85 });
-      c3d.windowMats.push(glassMat);
-      const woodMat = new THREE.MeshLambertMaterial({ color: 0x7c4d2b });
-      const pineDarkMat = new THREE.MeshLambertMaterial({ color: 0x1f6b2c });
-      const pineLightMat = new THREE.MeshLambertMaterial({ color: 0x338a3e });
-      const leafMat = new THREE.MeshLambertMaterial({ color: 0x4caf50 });
+      // ==================== SURROUNDING OLTINSOY LANDSCAPE & FARMLAND ====================
+      const farmlandTex = createFarmlandStripesTexture();
+      const surroundEarthTex = createNaturalGroundTexture('#A89576', '#968264', '#B9A688', 18, 18);
+      const orchardSoilTex = createNaturalGroundTexture('#4F7A42', '#686149', '#3D6834', 1, 1);
+      const lushGardenTex = createNaturalGroundTexture('#2E6F34', '#3B8441', '#245929', 1, 1);
+      const courtyardConcreteTex = createNaturalGroundTexture('#D5D4CE', '#C6C5BE', '#E2E1DC', 1, 1);
 
-      // Base Ground & Campus Turf
-      const outerGround = new THREE.Mesh(new THREE.PlaneGeometry(280, 280), outerGroundMat);
-      outerGround.rotation.x = -Math.PI / 2;
-      outerGround.position.y = -0.04;
-      scene.add(outerGround);
+      // Base Oltinsoy valley ground
+      const worldPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(520, 520),
+        new THREE.MeshStandardMaterial({ map: surroundEarthTex, roughness: 0.95 })
+      );
+      worldPlane.rotation.x = -Math.PI / 2;
+      worldPlane.position.y = -0.08;
+      worldPlane.receiveShadow = true;
+      scene.add(worldPlane);
 
-      const campusTurf = new THREE.Mesh(new THREE.PlaneGeometry(106, 82), grassMat);
-      campusTurf.rotation.x = -Math.PI / 2;
-      campusTurf.receiveShadow = true;
-      scene.add(campusTurf);
+      // Diagonal Striped Agricultural Fields to the North-East (exact match to top-right of satellite photo!)
+      const neFields = new THREE.Mesh(
+        new THREE.PlaneGeometry(240, 260),
+        new THREE.MeshStandardMaterial({ map: farmlandTex, roughness: 0.92 })
+      );
+      neFields.rotation.x = -Math.PI / 2;
+      neFields.rotation.z = -0.42;
+      neFields.position.set(118, -0.04, -55);
+      neFields.receiveShadow = true;
+      scene.add(neFields);
 
-      // Front Street Road outside Gate
-      const road = new THREE.Mesh(new THREE.PlaneGeometry(150, 10), asphaltMat);
-      road.rotation.x = -Math.PI / 2;
-      road.position.set(0, 0.01, 46);
-      scene.add(road);
+      // SW Crop Plots & White Arched Agricultural Greenhouse outside bottom-left fence (seen in satellite photo!)
+      const swFields = new THREE.Mesh(
+        new THREE.PlaneGeometry(140, 130),
+        new THREE.MeshStandardMaterial({ map: farmlandTex, roughness: 0.92 })
+      );
+      swFields.rotation.x = -Math.PI / 2;
+      swFields.rotation.z = 0.55;
+      swFields.position.set(-55, -0.03, 65);
+      scene.add(swFields);
 
-      // Walkways & Plazas
-      function addPavedPath(x, z, pw, pd) {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.08, pd), pathMat);
-        m.position.set(x, 0.04, z);
-        m.receiveShadow = true;
-        scene.add(m);
-      }
-      addPavedPath(0, 14, 7.2, 52);      // Central Pine Alley promenade
-      addPavedPath(0, -11, 30, 8);       // Main School Plaza
-      addPavedPath(-14, 5, 22, 3.2);     // Path to Stadium
-      addPavedPath(14, 9, 22, 3.2);      // Path to Eco-Garden
-      addPavedPath(20, -13, 12, 3.2);    // Path to Library Garden
+      const extGreenhouse = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.5, 4.5, 22, 12, 1, false, 0, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xebeef2, roughness: 0.35 })
+      );
+      extGreenhouse.rotation.z = Math.PI / 2;
+      extGreenhouse.rotation.y = -0.62;
+      extGreenhouse.position.set(-4, 0, 56);
+      scene.add(extGreenhouse);
 
-      // Helper: Evergreen Pine Tree
-      function addPineTree(x, z, scale = 1) {
-        const grp = new THREE.Group();
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * scale, 0.3 * scale, 1.8 * scale, 7), woodMat);
-        trunk.position.y = 0.9 * scale;
-        trunk.castShadow = true;
-        grp.add(trunk);
-
-        const tiers = [
-          { r: 1.65, h: 2.6, y: 2.5, mat: pineDarkMat },
-          { r: 1.32, h: 2.3, y: 3.9, mat: pineLightMat },
-          { r: 0.92, h: 1.9, y: 5.1, mat: pineDarkMat }
-        ];
-        tiers.forEach((t) => {
-          const cone = new THREE.Mesh(new THREE.ConeGeometry(t.r * scale, t.h * scale, 8), t.mat);
-          cone.position.y = t.y * scale;
-          cone.castShadow = true;
-          grp.add(cone);
-        });
-        grp.position.set(x, 0, z);
-        scene.add(grp);
-        c3d.swayMeshes.push({ mesh: grp, phase: x * 0.4 + z * 0.3 });
+      // Distant Surxondaryo Mountain Ridge Silhouette around Horizon
+      const mountainMat = new THREE.MeshStandardMaterial({ color: 0x8ba6bc, roughness: 1, fog: true });
+      for (let i = 0; i < 18; i++) {
+        const ang = (i / 18) * Math.PI * 2;
+        const dist = 225 + (i % 3) * 14;
+        const mh = 18 + (i * 7 % 20);
+        const mCone = new THREE.Mesh(new THREE.ConeGeometry(34 + (i % 4) * 8, mh, 5), mountainMat);
+        mCone.position.set(Math.cos(ang) * dist, mh * 0.42, Math.sin(ang) * dist);
+        scene.add(mCone);
       }
 
-      // Helper: Orchard / Shade Tree
-      function addRoundTree(x, z, scale = 1, withFruit = false) {
-        const grp = new THREE.Group();
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * scale, 0.28 * scale, 2.1 * scale, 7), woodMat);
-        trunk.position.y = 1.05 * scale;
-        trunk.castShadow = true;
-        grp.add(trunk);
-
-        const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.55 * scale, 1), leafMat);
-        crown.position.y = 2.95 * scale;
-        crown.castShadow = true;
-        grp.add(crown);
-
-        if (withFruit) {
-          const fruitMat = new THREE.MeshLambertMaterial({ color: 0xe53935 });
-          [[-0.8, 2.8, 0.7], [0.9, 3.1, 0.5], [0.2, 2.6, -0.9], [-0.5, 3.4, -0.6]].forEach(([fx, fy, fz]) => {
-            const apple = new THREE.Mesh(new THREE.SphereGeometry(0.14 * scale, 6, 6), fruitMat);
-            apple.position.set(fx * scale, fy * scale, fz * scale);
-            grp.add(apple);
-          });
+      // ==================== MAIN ASPHALT HIGHWAY (TOP-LEFT / WEST BORDER) ====================
+      // Runs through (-55, -6) and (-24, -86): angle atan2(31, -80) -> rotY = -0.369 rad
+      const roadAngle = -0.369;
+      const roadCenterX = -39.5 - 5.2;
+      const roadCenterZ = -46 - 2.0;
+      const asphaltTex = makeProceduralTexture(256, 512, (ctx, cw, ch) => {
+        ctx.fillStyle = '#52565E';
+        ctx.fillRect(0, 0, cw, ch);
+        for (let i = 0; i < 1200; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#626770' : '#43474E';
+          ctx.fillRect((i * 53) % cw, (i * 97) % ch, 2, 2);
         }
-        grp.position.set(x, 0, z);
-        scene.add(grp);
-        c3d.swayMeshes.push({ mesh: grp, phase: z * 0.5 + x * 0.2 });
+        // Shoulder lines & dashed center line
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillRect(14, 0, 5, ch);
+        ctx.fillRect(cw - 19, 0, 5, ch);
+        for (let y = 10; y < ch; y += 48) {
+          ctx.fillRect(cw / 2 - 2.5, y, 5, 26);
+        }
+      }, 1, 14);
+
+      const highway = new THREE.Mesh(
+        new THREE.PlaneGeometry(11.5, 250),
+        new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.85 })
+      );
+      highway.rotation.x = -Math.PI / 2;
+      highway.rotation.z = roadAngle;
+      highway.position.set(roadCenterX, 0.02, roadCenterZ);
+      highway.receiveShadow = true;
+      scene.add(highway);
+
+      // Subtle Moving Cars along the Oltinsoy Highway
+      [0xd97706, 0xf8fafc, 0x1e293b].forEach((carCol, idx) => {
+        const carGrp = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.8, 3.8), new THREE.MeshStandardMaterial({ color: carCol, roughness: 0.35 }));
+        body.position.y = 0.55;
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.65, 2.0), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.2 }));
+        cabin.position.set(0, 1.15, -0.2);
+        carGrp.add(body, cabin);
+        carGrp.rotation.y = roadAngle;
+        scene.add(carGrp);
+        c3d.cars.push({ mesh: carGrp, progress: idx * 0.34, dir: idx === 1 ? -1 : 1 });
+      });
+
+      // Neighboring Village Houses across the Highway & SW border (for authentic Oltinsoy surroundings!)
+      const houseWallMat = new THREE.MeshStandardMaterial({ color: 0xe6dec8, roughness: 0.9 });
+      const houseRoofMat = new THREE.MeshStandardMaterial({ color: 0x7f858c, roughness: 0.7 });
+      [[-76, -25, 11, 8, -0.37], [-66, -54, 13, 7, -0.37], [-58, -78, 10, 8, -0.37], [-36, 26, 12, 7, 0.75], [-18, 42, 10, 7, 0.75]].forEach(([hx, hz, hw, hd, hrot]) => {
+        const hg = new THREE.Group();
+        const hb = new THREE.Mesh(new THREE.BoxGeometry(hw, 3.4, hd), houseWallMat);
+        hb.position.y = 1.7;
+        hb.castShadow = true;
+        const hr = createHippedRoofMesh(hw + 0.8, hd + 0.8, 1.6, 0.5, houseRoofMat);
+        hr.position.y = 3.4;
+        hg.add(hb, hr);
+        hg.position.set(hx, 0, hz);
+        hg.rotation.y = hrot;
+        scene.add(hg);
+      });
+
+      // ==================== CAMPUS BASE GROUND & PERIMETER WALL (RED BOUNDARY) ====================
+      const campusBaseMat = new THREE.MeshStandardMaterial({
+        map: createNaturalGroundTexture('#C7BBA4', '#B7A990', '#D4C9B4', 1, 1),
+        roughness: 0.93
+      });
+      const campusGroundMesh = createGroundPolygonMesh(CAMPUS_RED_POLYGON, 0.01, campusBaseMat);
+      scene.add(campusGroundMesh);
+
+      // Perimeter Brick/Concrete Wall & Front Highway Wrought-Iron Fence
+      const wallConcreteMat = new THREE.MeshStandardMaterial({ color: 0xd9d6ce, roughness: 0.85 });
+      const pillarBrickMat = new THREE.MeshStandardMaterial({ color: 0x8d4a38, roughness: 0.8 });
+      const ironFenceMat = new THREE.MeshStandardMaterial({ color: 0x1e3a29, roughness: 0.5, metalness: 0.4 });
+
+      for (let i = 0; i < CAMPUS_RED_POLYGON.length; i++) {
+        const [x1, z1] = CAMPUS_RED_POLYGON[i];
+        const [x2, z2] = CAMPUS_RED_POLYGON[(i + 1) % CAMPUS_RED_POLYGON.length];
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const segLen = Math.hypot(dx, dz);
+        const midX = (x1 + x2) / 2;
+        const midZ = (z1 + z2) / 2;
+        const angle = Math.atan2(dx, dz);
+        const isHighwayFront = i === 8; // V8 -> V0 along highway
+
+        if (isHighwayFront) {
+          // Leave opening for main entrance gate around (-49, -21)
+          const wallLow = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.65, segLen), wallConcreteMat);
+          wallLow.position.set(midX, 0.32, midZ);
+          wallLow.rotation.y = angle;
+          scene.add(wallLow);
+
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, segLen), ironFenceMat);
+          rail.position.set(midX, 1.3, midZ);
+          rail.rotation.y = angle;
+          scene.add(rail);
+        } else {
+          const wallSeg = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.0, segLen), wallConcreteMat);
+          wallSeg.position.set(midX, 1.0, midZ);
+          wallSeg.rotation.y = angle;
+          wallSeg.castShadow = true;
+          scene.add(wallSeg);
+        }
+
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.65, 2.35, 0.65), pillarBrickMat);
+        post.position.set(x1, 1.17, z1);
+        post.castShadow = true;
+        scene.add(post);
       }
 
-      // Helper: Solar Eco-Lamp & Bench
-      function addSolarLamp(x, z) {
-        const poleMat = new THREE.MeshLambertMaterial({ color: 0x263238 });
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 4.2, 6), poleMat);
-        pole.position.set(x, 2.1, z);
-        scene.add(pole);
+      // Main Entrance Gate on West Highway (-50.5, -17.5) + Guardhouse
+      const gateGrp = new THREE.Group();
+      [-3.4, 3.4].forEach((gz) => {
+        const gp = new THREE.Mesh(new THREE.BoxGeometry(0.95, 3.8, 0.95), pillarBrickMat);
+        gp.position.set(0, 1.9, gz);
+        gp.castShadow = true;
+        gateGrp.add(gp);
+      });
+      const gateSign = new THREE.Mesh(
+        new THREE.BoxGeometry(0.45, 1.25, 7.8),
+        new THREE.MeshBasicMaterial({ map: createSignTexture('OLTINSOY IXTISOSLASHTIRILGAN MAKTABI', 'XUSH KELIBSIZ • ECO SCHOOL') })
+      );
+      gateSign.position.set(0, 4.15, 0);
+      gateGrp.add(gateSign);
+      gateGrp.position.set(-50.2, 0, -18.2);
+      gateGrp.rotation.y = roadAngle;
+      scene.add(gateGrp);
 
-        const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfff8c8 });
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 8), bulbMat);
-        bulb.position.set(x, 4.25, z);
+      // ==================== INTERNAL PAVED COURTYARDS, ALLEYS & CURBS ====================
+      const pathConcreteMat = new THREE.MeshStandardMaterial({ map: courtyardConcreteTex, roughness: 0.8 });
+
+      // Main Entrance Driveway (from Highway Gate to Main Building Front)
+      const entryDrive = createGroundPolygonMesh([
+        [-50, -21.5], [-26, -24], [-25, -16], [-52, -13.5]
+      ], 0.03, pathConcreteMat);
+      scene.add(entryDrive);
+
+      // Ceremonial Plaza / Saf Maydoni (between Main Building, Gym Hall & Square Building)
+      const mainPlaza = createGroundPolygonMesh([
+        [-22, -4], [-2, -7], [14, -4], [8, 17], [-14, 12]
+      ], 0.03, pathConcreteMat);
+      scene.add(mainPlaza);
+
+      // Diagonal Stadium Avenue (separating Central Blue Gardens from Green Stadium!)
+      const stadiumAve = createGroundPolygonMesh([
+        [10, 39], [52, 4], [56, 8], [14, 43]
+      ], 0.035, pathConcreteMat);
+      scene.add(stadiumAve);
+
+      // Central Walkway from Plaza down to Stadium Avenue
+      const centralSpinePath = createGroundPolygonMesh([
+        [-6, 11], [26, 31], [29, 27], [-3, 7]
+      ], 0.035, pathConcreteMat);
+      scene.add(centralSpinePath);
+
+      // NE Garden Connector Path
+      const neConnectorPath = createGroundPolygonMesh([
+        [10, -4], [36, 14], [39, 10], [13, -8]
+      ], 0.035, pathConcreteMat);
+      scene.add(neConnectorPath);
+
+      // ==================== REALISTIC ARCHITECTURAL BUILDINGS ====================
+      const bRot = -0.35; // Exact alignment parallel to West Highway in satellite photo
+
+      // 1. 3-STORY MAIN SPECIALIZED SCHOOL BUILDING (Terracotta Hipped Roof!)
+      const mainSchoolGrp = new THREE.Group();
+      const mainFacadeTex = createBuildingFacadeTexture(3, 15, '#F2EFE8', '#D8D0C0');
+      const sideFacadeTex = createBuildingFacadeTexture(3, 4, '#EAE6DC', '#D8D0C0');
+      const mainWallMat = new THREE.MeshStandardMaterial({ map: mainFacadeTex, roughness: 0.78 });
+      const sideWallMat = new THREE.MeshStandardMaterial({ map: sideFacadeTex, roughness: 0.8 });
+      const terracottaMat = new THREE.MeshStandardMaterial({
+        map: createTerracottaRoofTexture(12, 3),
+        roughness: 0.58,
+        metalness: 0.18
+      });
+      c3d.windowMats.push(mainWallMat);
+
+      // Main 54m x 12.4m x 11.2m 3-story body
+      const mainBodyMats = [mainWallMat, mainWallMat, sideWallMat, sideWallMat, sideWallMat, sideWallMat];
+      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(12.4, 11.2, 54), mainBodyMats);
+      mainBody.position.y = 5.6;
+      mainBody.castShadow = true;
+      mainBody.receiveShadow = true;
+      mainSchoolGrp.add(mainBody);
+
+      // Central Architectural Entrance Projection (Avant-corps) + Portico Canopy
+      const centerBay = new THREE.Mesh(
+        new THREE.BoxGeometry(14.6, 11.7, 11.5),
+        new THREE.MeshStandardMaterial({ map: createBuildingFacadeTexture(3, 4, '#F7F5F0', '#C5DEC8'), roughness: 0.75 })
+      );
+      centerBay.position.set(-0.6, 5.85, 0);
+      centerBay.castShadow = true;
+      mainSchoolGrp.add(centerBay);
+
+      const porticoCanopy = new THREE.Mesh(
+        new THREE.BoxGeometry(3.8, 0.55, 8.6),
+        new THREE.MeshStandardMaterial({ color: 0x164a20, roughness: 0.6 })
+      );
+      porticoCanopy.position.set(-8.6, 4.1, 0);
+      porticoCanopy.castShadow = true;
+      mainSchoolGrp.add(porticoCanopy);
+
+      [-3.2, 3.2].forEach((cz) => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 4.0, 12), wallConcreteMat);
+        col.position.set(-9.9, 2.0, cz);
+        col.castShadow = true;
+        mainSchoolGrp.add(col);
+      });
+
+      // Entrance Steps & Flagpole
+      const stairs = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.55, 8.2), wallConcreteMat);
+      stairs.position.set(-8.9, 0.27, 0);
+      mainSchoolGrp.add(stairs);
+
+      // Terracotta Hipped Roof + Central Cross-Hip Roof + White Eaves Cornice
+      const cornice = new THREE.Mesh(new THREE.BoxGeometry(13.3, 0.45, 55.0), wallConcreteMat);
+      cornice.position.y = 11.3;
+      mainSchoolGrp.add(cornice);
+
+      const mainHipRoof = createHippedRoofMesh(13.6, 55.4, 3.5, 0.76, terracottaMat);
+      mainHipRoof.position.y = 11.5;
+      mainSchoolGrp.add(mainHipRoof);
+
+      const centerHipRoof = createHippedRoofMesh(15.6, 12.4, 3.7, 0.38, terracottaMat);
+      centerHipRoof.position.set(-0.6, 11.7, 0);
+      mainSchoolGrp.add(centerHipRoof);
+
+      mainSchoolGrp.position.set(-20, 0, -21);
+      mainSchoolGrp.rotation.y = bRot;
+      scene.add(mainSchoolGrp);
+
+      // 2. ATTACHED REAR GYMNASIUM / ASSEMBLY HALL WING (Corrugated Silver-Grey Roof perpendicular to Main Block!)
+      const gymGrp = new THREE.Group();
+      const gymFacadeTex = createBuildingFacadeTexture(1, 6, '#EAE8E1', '#CFCBC0');
+      const gymBody = new THREE.Mesh(
+        new THREE.BoxGeometry(21, 7.6, 13.2),
+        new THREE.MeshStandardMaterial({ map: gymFacadeTex, roughness: 0.82 })
+      );
+      gymBody.position.y = 3.8;
+      gymBody.castShadow = true;
+      gymBody.receiveShadow = true;
+      gymGrp.add(gymBody);
+
+      const silverRoofMat = new THREE.MeshStandardMaterial({
+        map: createCorrugatedMetalTexture('#B8BEC6', 10, 4),
+        roughness: 0.45,
+        metalness: 0.38
+      });
+      const gymRoof = createHippedRoofMesh(22.0, 14.0, 2.2, 0.65, silverRoofMat);
+      gymRoof.rotation.y = Math.PI / 2;
+      gymRoof.position.y = 7.65;
+      gymGrp.add(gymRoof);
+
+      gymGrp.position.set(-3.5, 0, -15.5);
+      gymGrp.rotation.y = bRot;
+      scene.add(gymGrp);
+
+      // 3. SQUARE CANTEEN / STUDY PAVILION BUILDING (Beige Pyramid Hipped Roof at Center!)
+      const sqGrp = new THREE.Group();
+      const sqTex = createBuildingFacadeTexture(1, 5, '#EFECE2', '#D5CFC0');
+      const sqBody = new THREE.Mesh(
+        new THREE.BoxGeometry(15.6, 5.8, 15.6),
+        new THREE.MeshStandardMaterial({ map: sqTex, roughness: 0.82 })
+      );
+      sqBody.position.y = 2.9;
+      sqBody.castShadow = true;
+      sqBody.receiveShadow = true;
+      sqGrp.add(sqBody);
+
+      const beigeRoofMat = new THREE.MeshStandardMaterial({
+        map: createCorrugatedMetalTexture('#C8BFA8', 8, 8),
+        roughness: 0.62,
+        metalness: 0.15
+      });
+      const sqPyramidRoof = createHippedRoofMesh(16.8, 16.8, 3.1, 0.06, beigeRoofMat);
+      sqPyramidRoof.position.y = 5.85;
+      sqGrp.add(sqPyramidRoof);
+
+      sqGrp.position.set(4.5, 0, 5.5);
+      sqGrp.rotation.y = bRot;
+      scene.add(sqGrp);
+
+      // 4. SMALL AUXILIARY BUILDING & SAND VOLLEYBALL COURT (NE of Gym/Square Building, visible in satellite photo!)
+      const auxGrp = new THREE.Group();
+      const auxBody = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.8, 5.4), houseWallMat);
+      auxBody.position.y = 1.9;
+      auxBody.castShadow = true;
+      const auxRoof = createHippedRoofMesh(7.8, 6.0, 1.3, 0.5, silverRoofMat);
+      auxRoof.position.y = 3.8;
+      auxGrp.add(auxBody, auxRoof);
+      auxGrp.position.set(17, 0, -9);
+      auxGrp.rotation.y = bRot;
+      scene.add(auxGrp);
+
+      const sandCourt = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 11),
+        new THREE.MeshStandardMaterial({
+          map: createNaturalGroundTexture('#D2B48C', '#C4A47A', '#DEC39E', 1, 1),
+          roughness: 0.95
+        })
+      );
+      sandCourt.rotation.x = -Math.PI / 2;
+      sandCourt.rotation.z = -0.68;
+      sandCourt.position.set(23, 0.03, -18);
+      scene.add(sandCourt);
+
+      // ==================== ALL 9 BLUE GARDEN ZONES (MAKTAB BOG'LARI) ====================
+      const blueGardenPolygons = [
+        // 1. Big Northern Fruit Orchard (top-left between highway & main building)
+        [[-48, -22], [-25, -81], [-12, -68], [-27, -25]],
+        // 2. Behind Main Building North/NE Orchard Strip
+        [[-12, -67], [16, -42], [6, -30], [-23, -52]],
+        // 3. Front Gate North Garden Plot
+        [[-51, -22], [-31, -24], [-30, -33], [-47, -32]],
+        // 4. Front Gate South Flowerbed & Garden Plot (directly in front of Main Building!)
+        [[-45, -9], [-28, -11], [-25, 1], [-38, -2]],
+        // 5. SW Perimeter Garden Strip
+        [[-36, 1], [-15, 13], [-3, 29], [-15, 24]],
+        // 6. Central-SW Lush Green Garden Plot
+        [[-3, 14], [11, 23], [3, 35], [-10, 25]],
+        // 7. Central Middle Curved Lush Garden Plot (beside Square Pavilion)
+        [[14, 2], [29, 12], [19, 25], [7, 17]],
+        // 8. Central-NE Lush Garden Plot (beside NE Canal)
+        [[28, -7], [44, 5], [33, 17], [19, 7]],
+        // 9. Far SE Behind-Stadium Garden Strip
+        [[56, 82], [91, 38], [84, 31], [49, 75]]
+      ];
+
+      const orchardGroundMat = new THREE.MeshStandardMaterial({ map: orchardSoilTex, roughness: 0.92 });
+      const lushLawnMat = new THREE.MeshStandardMaterial({ map: lushGardenTex, roughness: 0.88 });
+      const curbMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 });
+
+      blueGardenPolygons.forEach((poly, idx) => {
+        const isOrchard = idx <= 1;
+        const gMesh = createGroundPolygonMesh(poly, 0.04, isOrchard ? orchardGroundMat : lushLawnMat);
+        scene.add(gMesh);
+      });
+
+      // ==================== THE GREEN STADIUM ZONE (MAKTAB STADIONI — SE) ====================
+      const stadCenterX = 50.0;
+      const stadCenterZ = 43.5;
+      const stadRotY = -0.805; // Exact SSW-NNE orientation flush with green outline & avenue!
+
+      const stadiumGroup = new THREE.Group();
+      // Outer Earth/Track apron
+      const stadApron = new THREE.Mesh(
+        new THREE.BoxGeometry(36, 0.1, 62),
+        new THREE.MeshStandardMaterial({
+          map: createNaturalGroundTexture('#B89F7D', '#A78E6C', '#C6AF8F', 2, 3),
+          roughness: 0.94
+        })
+      );
+      stadApron.position.y = 0.05;
+      stadApron.receiveShadow = true;
+      stadiumGroup.add(stadApron);
+
+      // Textured Football Pitch (57m long along stadium Z, 31.5m wide along stadium X)
+      const pitchMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(57, 31.5),
+        new THREE.MeshStandardMaterial({ map: createStadiumPitchTexture(), roughness: 0.88 })
+      );
+      pitchMesh.rotation.x = -Math.PI / 2;
+      pitchMesh.rotation.z = Math.PI / 2;
+      pitchMesh.position.y = 0.12;
+      pitchMesh.receiveShadow = true;
+      stadiumGroup.add(pitchMesh);
+
+      // Realistic Metal Football Goalposts + Netting at both ends
+      const goalMetalMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.5 });
+      const goalNetMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, wireframe: true, transparent: true, opacity: 0.42 });
+      [-26.2, 26.2].forEach((gz) => {
+        const gg = new THREE.Group();
+        const pL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.44, 10), goalMetalMat);
+        pL.position.set(-3.4, 1.22, 0);
+        const pR = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.44, 10), goalMetalMat);
+        pR.position.set(3.4, 1.22, 0);
+        const cBar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 6.9, 10), goalMetalMat);
+        cBar.rotation.z = Math.PI / 2;
+        cBar.position.set(0, 2.44, 0);
+        const backDepth = gz < 0 ? -1.3 : 1.3;
+        const netBox = new THREE.Mesh(new THREE.BoxGeometry(6.7, 2.38, Math.abs(backDepth)), goalNetMat);
+        netBox.position.set(0, 1.2, backDepth / 2);
+        gg.add(pL, pR, cBar, netBox);
+        gg.position.set(0, 0.1, gz);
+        stadiumGroup.add(gg);
+      });
+
+      stadiumGroup.position.set(stadCenterX, 0, stadCenterZ);
+      stadiumGroup.rotation.y = stadRotY;
+      scene.add(stadiumGroup);
+
+      // Green Stadium Polygon for Map Overlay
+      const stadiumGreenPoly = [
+        [17, 45], [53, 12], [82, 41], [47, 76]
+      ];
+
+      // ==================== TOGGLEABLE 3D SATELLITE ZONE BORDERS (RED / BLUE / GREEN) ====================
+      const zoneGrp = new THREE.Group();
+      zoneGrp.add(createZoneBorderLine(CAMPUS_RED_POLYGON, 0xef4444, 0.36, true));
+      blueGardenPolygons.forEach((poly) => {
+        zoneGrp.add(createZoneBorderLine(poly, 0x3b82f6, 0.26, true));
+      });
+      zoneGrp.add(createZoneBorderLine(stadiumGreenPoly, 0x22c55e, 0.31, true));
+      scene.add(zoneGrp);
+      c3d.zoneOverlayGroup = zoneGrp;
+
+      // ==================== REALISTIC MULTI-CROWN TREES, CONIFERS & POPLARS ====================
+      const barkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.95 });
+      const soilRingMat = new THREE.MeshStandardMaterial({ color: 0x4a3b2c, roughness: 1.0 });
+      const foliageMats = [
+        new THREE.MeshStandardMaterial({ color: 0x3a6b35, roughness: 0.86 }),
+        new THREE.MeshStandardMaterial({ color: 0x477d40, roughness: 0.86 }),
+        new THREE.MeshStandardMaterial({ color: 0x2e5a2b, roughness: 0.88 }),
+        new THREE.MeshStandardMaterial({ color: 0x538748, roughness: 0.85 })
+      ];
+      const coniferDarkMat = new THREE.MeshStandardMaterial({ color: 0x1d4d26, roughness: 0.84 });
+      const coniferMidMat = new THREE.MeshStandardMaterial({ color: 0x286332, roughness: 0.84 });
+
+      const trunkGeo = new THREE.CylinderGeometry(0.16, 0.25, 1.9, 7);
+      const branchGeo = new THREE.CylinderGeometry(0.07, 0.12, 1.2, 5);
+      const puffGeo = new THREE.IcosahedronGeometry(1.15, 1);
+      const ringGeo = new THREE.CircleGeometry(0.95, 10);
+      const coneGeo1 = new THREE.ConeGeometry(1.15, 2.2, 8);
+      const coneGeo2 = new THREE.ConeGeometry(0.92, 2.0, 8);
+      const coneGeo3 = new THREE.ConeGeometry(0.64, 1.7, 8);
+
+      // Realistic Multi-Cluster Orchard / Shade Tree
+      function addRealisticOrchardTree(x, z, scale = 1, seed = 0) {
+        const tg = new THREE.Group();
+
+        const ring = new THREE.Mesh(ringGeo, soilRingMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.055;
+        tg.add(ring);
+
+        const tr = new THREE.Mesh(trunkGeo, barkMat);
+        tr.position.y = 0.95 * scale;
+        tr.scale.setScalar(scale);
+        tr.castShadow = true;
+        tg.add(tr);
+
+        [-0.38, 0.42].forEach((ang, bi) => {
+          const br = new THREE.Mesh(branchGeo, barkMat);
+          br.position.set((bi === 0 ? -0.28 : 0.28) * scale, 1.75 * scale, 0);
+          br.rotation.z = ang;
+          tg.add(br);
+        });
+
+        const fMat = foliageMats[Math.abs(seed) % foliageMats.length];
+        const puffs = [
+          [0, 2.85, 0, 1.18],
+          [-0.78, 2.52, 0.42, 0.88],
+          [0.82, 2.56, -0.35, 0.9],
+          [0.25, 2.6, 0.76, 0.84],
+          [-0.3, 3.3, -0.45, 0.82]
+        ];
+        puffs.forEach(([px, py, pz, pr]) => {
+          const pf = new THREE.Mesh(puffGeo, fMat);
+          pf.position.set(px * scale, py * scale, pz * scale);
+          pf.scale.set(pr * scale, pr * 0.82 * scale, pr * scale);
+          pf.castShadow = true;
+          pf.receiveShadow = true;
+          tg.add(pf);
+        });
+
+        tg.position.set(x, 0, z);
+        tg.rotation.y = (seed * 1.7) % (Math.PI * 2);
+        scene.add(tg);
+        c3d.swayMeshes.push({ mesh: tg, phase: x * 0.2 + z * 0.2 });
+      }
+
+      // Realistic Pyramidal Thuja / Evergreen Pine (Archa)
+      function addRealisticConifer(x, z, scale = 1) {
+        const cg = new THREE.Group();
+        const tr = new THREE.Mesh(trunkGeo, barkMat);
+        tr.position.y = 0.7 * scale;
+        tr.scale.set(0.65 * scale, 0.7 * scale, 0.65 * scale);
+        cg.add(tr);
+
+        const c1 = new THREE.Mesh(coneGeo1, coniferDarkMat);
+        c1.position.y = 1.85 * scale;
+        c1.scale.setScalar(scale);
+        c1.castShadow = true;
+        const c2 = new THREE.Mesh(coneGeo2, coniferMidMat);
+        c2.position.y = 2.95 * scale;
+        c2.scale.setScalar(scale);
+        c2.castShadow = true;
+        const c3 = new THREE.Mesh(coneGeo3, coniferDarkMat);
+        c3.position.y = 3.95 * scale;
+        c3.scale.setScalar(scale);
+        c3.castShadow = true;
+
+        cg.add(c1, c2, c3);
+        cg.position.set(x, 0, z);
+        scene.add(cg);
+        c3d.swayMeshes.push({ mesh: cg, phase: x * 0.3 + z * 0.25 });
+      }
+
+      // Tall Surxondaryo Poplar Tree (Terak — along NE irrigation canal boundary!)
+      const poplarGeo = new THREE.CylinderGeometry(0.45, 1.05, 8.8, 7);
+      function addPoplarTree(x, z, scale = 1) {
+        const pg = new THREE.Group();
+        const tr = new THREE.Mesh(trunkGeo, barkMat);
+        tr.position.y = 1.1 * scale;
+        pg.add(tr);
+        const crown = new THREE.Mesh(poplarGeo, foliageMats[1]);
+        crown.position.y = 5.4 * scale;
+        crown.scale.setScalar(scale);
+        crown.castShadow = true;
+        pg.add(crown);
+        pg.position.set(x, 0, z);
+        scene.add(pg);
+      }
+
+      // Populate Northern Big Orchard (Grid rows matching satellite dots!)
+      let treeSeed = 1;
+      for (let row = 0; row < 10; row++) {
+        const zBase = -75 + row * 5.4;
+        const leftX = -25 - (row * 2.4);
+        const rightX = -15 - (row * 1.3);
+        for (let tx = leftX; tx <= rightX; tx += 4.8) {
+          if (isInsideCampusPolygon(tx, zBase)) {
+            addRealisticOrchardTree(tx + (treeSeed % 2) * 0.4, zBase, 0.88 + (treeSeed % 3) * 0.1, treeSeed++);
+          }
+        }
+      }
+
+      // Populate Behind-Main-Building NE Orchard Strip
+      [[-10, -56], [-4, -51], [2, -46], [8, -40], [-7, -47], [-1, -42], [5, -36]].forEach(([tx, tz]) => {
+        addRealisticOrchardTree(tx, tz, 0.95, treeSeed++);
+      });
+
+      // Populate Front Gate Gardens & Flowerbeds (Left & Right of Entrance Driveway)
+      [[-45, -27], [-39, -28], [-34, -29], [-41, -7], [-35, -6], [-30, -4]].forEach(([tx, tz]) => {
+        addRealisticConifer(tx, tz, 0.88);
+      });
+
+      // Colourful Rose & Seasonal Flower Rows in Front of Main Building
+      const roseColors = [0xdc2626, 0xf59e0b, 0xec4899, 0x9333ea];
+      const flowerGeo = new THREE.SphereGeometry(0.24, 5, 5);
+      for (let i = 0; i < 24; i++) {
+        const fm = new THREE.MeshStandardMaterial({ color: roseColors[i % roseColors.length], roughness: 0.7 });
+        const fb = new THREE.Mesh(flowerGeo, fm);
+        fb.position.set(-29 - (i % 4) * 1.4, 0.25, -26 + Math.floor(i / 4) * 4.2);
+        scene.add(fb);
+      }
+
+      // Populate SW Perimeter Garden Trees
+      [[-31, 4], [-25, 9], [-19, 14], [-13, 20], [-8, 25]].forEach(([tx, tz]) => {
+        addRealisticOrchardTree(tx, tz, 0.9, treeSeed++);
+      });
+
+      // Neat Conifer Rows along Central Walkways & Stadium Avenue (Exact dark-green tree rows in satellite photo!)
+      for (let i = 0; i < 12; i++) {
+        const t = i / 11;
+        // Row along NW edge of Stadium Avenue
+        addRealisticConifer(13 + t * 40, 38 - t * 33, 0.92);
+      }
+      for (let i = 0; i < 7; i++) {
+        const t = i / 6;
+        // Row along Central Spine Walkway
+        addRealisticConifer(-4 + t * 26, 12 + t * 17, 0.78);
+      }
+
+      // Trees inside the 3 Central Gardens & Far SE Behind-Stadium Garden
+      [[2, 23], [5, 28], [18, 13], [22, 17], [32, 3], [36, 7], [58, 74], [66, 65], [74, 55], [82, 45], [88, 37]].forEach(([tx, tz]) => {
+        addRealisticOrchardTree(tx, tz, 0.86, treeSeed++);
+      });
+
+      // Dense NE Canal Poplar & Willow Tree Line along V0 -> V4 (Exact green tree belt along upper-right edge!)
+      for (let i = 0; i <= 26; i++) {
+        const t = i / 26;
+        const px = -22 + t * 116;
+        const pz = -85 + t * 121;
+        addPoplarTree(px + 2.2, pz - 1.8, 0.9 + (i % 3) * 0.14);
+      }
+
+      // Solar Eco-Lamps along Entrance Driveway & Courtyards
+      function addCampusLamp(x, z) {
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.08, 0.11, 4.4, 6),
+          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 })
+        );
+        pole.position.set(x, 2.2, z);
+        scene.add(pole);
+        const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfff7cc });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), bulbMat);
+        bulb.position.set(x, 4.45, z);
         scene.add(bulb);
         c3d.lampBulbs.push(bulbMat);
       }
-
-      function addBench(x, z, rotY = 0) {
-        const b = new THREE.Group();
-        const seat = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.12, 0.65), woodMat);
-        seat.position.y = 0.48;
-        const back = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.5, 0.1), woodMat);
-        back.position.set(0, 0.78, -0.27);
-        b.add(seat, back);
-        b.position.set(x, 0, z);
-        b.rotation.y = rotY;
-        scene.add(b);
-      }
-
-      // ==================== 1. MAIN SPECIALIZED SCHOOL BUILDING & FLOWERBEDS ====================
-      const schoolGrp = new THREE.Group();
-      const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(30, 10.5, 9.5), wallMat);
-      mainBlock.position.set(0, 5.25, -21);
-      mainBlock.castShadow = true;
-      mainBlock.receiveShadow = true;
-      schoolGrp.add(mainBlock);
-
-      const mainRoof = new THREE.Mesh(new THREE.BoxGeometry(31, 0.75, 10.4), roofMat);
-      mainRoof.position.set(0, 10.85, -21);
-      schoolGrp.add(mainRoof);
-
-      // Left & Right Wings
-      [-17, 17].forEach((wx) => {
-        const wing = new THREE.Mesh(new THREE.BoxGeometry(7.5, 8.6, 12), wallMat);
-        wing.position.set(wx, 4.3, -18.5);
-        wing.castShadow = true;
-        wing.receiveShadow = true;
-        const wRoof = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.6, 12.6), roofMat);
-        wRoof.position.set(wx, 8.9, -18.5);
-        schoolGrp.add(wing, wRoof);
+      [[-46, -15], [-36, -16], [-27, -17], [-10, 0], [2, 15], [18, 33], [36, 18]].forEach(([lx, lz]) => {
+        addCampusLamp(lx, lz);
       });
 
-      // Central Emerald Entrance Portico & Columns
-      const portico = new THREE.Mesh(new THREE.BoxGeometry(7.6, 5.2, 3.2), greenTrimMat);
-      portico.position.set(0, 2.6, -15.4);
-      portico.castShadow = true;
-      schoolGrp.add(portico);
-
-      [-2.8, 2.8].forEach((cx) => {
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 4.8, 10), wallMat);
-        col.position.set(cx, 2.4, -13.9);
-        schoolGrp.add(col);
-      });
-
-      // Rooftop School Banner
-      const signTex = createSignTexture('ECO SCHOOL OLTINSOY', 'IXTISOSLASHTIRILGAN MAKTAB');
-      const signBoard = new THREE.Mesh(
-        new THREE.BoxGeometry(15, 2.5, 0.45),
-        new THREE.MeshBasicMaterial({ map: signTex })
-      );
-      signBoard.position.set(0, 12.4, -16.2);
-      schoolGrp.add(signBoard);
-
-      // Windows Grid (3 floors)
-      for (let floor = 0; floor < 3; floor++) {
-        for (let col = -5; col <= 5; col++) {
-          if (floor === 0 && Math.abs(col) <= 1) continue;
-          const win = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 1.85), glassMat);
-          win.position.set(col * 2.4, 2.3 + floor * 3.1, -16.21);
-          schoolGrp.add(win);
-        }
-      }
-      scene.add(schoolGrp);
-
-      // Front Flowerbeds (11-"A" Maktab oldi gulzori) + Flagpole
-      const flowerColors = [0xef4444, 0xfbbf24, 0xa855f7, 0xf43f5e];
-      [-8.5, 8.5].forEach((fx) => {
-        const bedBorder = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.35, 3.6), pathMat);
-        bedBorder.position.set(fx, 0.17, -11);
-        const soil = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.42, 3.0), new THREE.MeshLambertMaterial({ color: 0x4e342e }));
-        soil.position.set(fx, 0.21, -11);
-        scene.add(bedBorder, soil);
-
-        for (let r = -1; r <= 1; r++) {
-          for (let c = -3; c <= 3; c++) {
-            const flMat = new THREE.MeshLambertMaterial({ color: flowerColors[Math.abs(c + r) % flowerColors.length] });
-            const fl = new THREE.Mesh(new THREE.SphereGeometry(0.24, 6, 6), flMat);
-            fl.position.set(fx + c * 0.85, 0.52, -11 + r * 0.85);
-            scene.add(fl);
-          }
-        }
-      });
-
-      // Flagpole
-      const flagPole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 9.5, 8), pathMat);
-      flagPole.position.set(-4.6, 4.75, -10.5);
-      scene.add(flagPole);
-      const flagBlue = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 0.06), new THREE.MeshLambertMaterial({ color: 0x0099b5 }));
-      const flagWhite = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 0.06), new THREE.MeshLambertMaterial({ color: 0xffffff }));
-      const flagGreen = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 0.06), new THREE.MeshLambertMaterial({ color: 0x1eb53a }));
-      flagBlue.position.set(-3.55, 9.1, -10.5);
-      flagWhite.position.set(-3.55, 8.66, -10.5);
-      flagGreen.position.set(-3.55, 8.22, -10.5);
-      scene.add(flagBlue, flagWhite, flagGreen);
-
-      // ==================== 2. CENTRAL PINE ALLEY & ENTRANCE GATE ====================
-      for (let z = -3; z <= 33; z += 5.2) {
-        addPineTree(-5.4, z, 1.05);
-        addPineTree(5.4, z, 1.05);
-        if (z % 10 < 5) {
-          addSolarLamp(-4.1, z + 2.2);
-          addSolarLamp(4.1, z + 2.2);
-        }
-      }
-      addBench(-3.9, 8, Math.PI / 2);
-      addBench(3.9, 8, -Math.PI / 2);
-      addBench(-3.9, 20, Math.PI / 2);
-      addBench(3.9, 20, -Math.PI / 2);
-
-      // Entrance Arch Gate + Perimeter Fence
-      [-4.6, 4.6].forEach((gx) => {
-        const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.3, 5.4, 1.3), greenTrimMat);
-        pillar.position.set(gx, 2.7, 39.5);
-        scene.add(pillar);
-      });
-      const gateArchTex = createSignTexture('XUSH KELIBSIZ • OLTINSOY IM', 'YASHIL MAKTAB HUDUDI');
-      const gateBanner = new THREE.Mesh(
-        new THREE.BoxGeometry(11.2, 1.9, 0.6),
-        new THREE.MeshBasicMaterial({ map: gateArchTex })
-      );
-      gateBanner.position.set(0, 5.9, 39.5);
-      scene.add(gateBanner);
-
-      // Front Fence Segments
-      [-28, 28].forEach((fx) => {
-        const fence = new THREE.Mesh(new THREE.BoxGeometry(44, 1.7, 0.3), greenTrimMat);
-        fence.position.set(fx, 0.85, 39.5);
-        scene.add(fence);
-      });
-
-      // ==================== 3. SCHOOL FOOTBALL STADIUM (MAKTAB STADIONI) ====================
-      const stadX = -29;
-      const stadZ = 5;
-
-      // Running Track Base
-      const trackMat = new THREE.MeshLambertMaterial({ color: 0xc85a3b });
-      const trackMesh = new THREE.Mesh(new THREE.BoxGeometry(27, 0.1, 38), trackMat);
-      trackMesh.position.set(stadX, 0.05, stadZ);
-      trackMesh.receiveShadow = true;
-      scene.add(trackMesh);
-
-      // Pitch Turf + Stripes
-      const pitchMat1 = new THREE.MeshLambertMaterial({ color: 0x2e8b3c });
-      const pitchMat2 = new THREE.MeshLambertMaterial({ color: 0x389e47 });
-      for (let i = 0; i < 8; i++) {
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(20, 0.14, 4.0), i % 2 === 0 ? pitchMat1 : pitchMat2);
-        stripe.position.set(stadX, 0.08, stadZ - 14 + i * 4.0);
-        stripe.receiveShadow = true;
-        scene.add(stripe);
-      }
-
-      // White Pitch Markings
-      const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const midLine = new THREE.Mesh(new THREE.PlaneGeometry(19.6, 0.22), lineMat);
-      midLine.rotation.x = -Math.PI / 2;
-      midLine.position.set(stadX, 0.16, stadZ);
-      scene.add(midLine);
-
-      const centerRing = new THREE.Mesh(new THREE.RingGeometry(2.8, 3.02, 28), lineMat);
-      centerRing.rotation.x = -Math.PI / 2;
-      centerRing.position.set(stadX, 0.16, stadZ);
-      scene.add(centerRing);
-
-      // Perimeter Pitch Lines
-      [[-9.8, 0, 0.22, 31.6], [9.8, 0, 0.22, 31.6], [0, -15.8, 19.8, 0.22], [0, 15.8, 19.8, 0.22]].forEach(([lx, lz, lw, ld]) => {
-        const l = new THREE.Mesh(new THREE.PlaneGeometry(lw, ld), lineMat);
-        l.rotation.x = -Math.PI / 2;
-        l.position.set(stadX + lx, 0.16, stadZ + lz);
-        scene.add(l);
-      });
-
-      // 3D Football Goalposts (North & South)
-      [-15.8, 15.8].forEach((gz) => {
-        const goalGrp = new THREE.Group();
-        const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.5, 8), lineMat);
-        postL.position.set(-2.6, 1.25, 0);
-        const postR = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.5, 8), lineMat);
-        postR.position.set(2.6, 1.25, 0);
-        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 5.3, 8), lineMat);
-        bar.rotation.z = Math.PI / 2;
-        bar.position.set(0, 2.5, 0);
-        const netDepth = gz < 0 ? -1.1 : 1.1;
-        const net = new THREE.Mesh(
-          new THREE.BoxGeometry(5.1, 2.4, Math.abs(netDepth)),
-          new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.35 })
-        );
-        net.position.set(0, 1.22, netDepth / 2);
-        goalGrp.add(postL, postR, bar, net);
-        goalGrp.position.set(stadX, 0.15, stadZ + gz);
-        scene.add(goalGrp);
-      });
-
-      // Spectator Bleachers beside Stadium
-      for (let step = 0; step < 3; step++) {
-        const tier = new THREE.Mesh(
-          new THREE.BoxGeometry(1.3, 0.55 + step * 0.55, 18),
-          new THREE.MeshLambertMaterial({ color: step % 2 === 0 ? 0xe2e8f0 : 0x66bb6a })
-        );
-        tier.position.set(stadX - 15.2 - step * 1.35, (0.55 + step * 0.55) / 2, stadZ);
-        tier.castShadow = true;
-        scene.add(tier);
-      }
-
-      // Stadium Perimeter Trees (9-"A")
-      for (let tz = -15; tz <= 24; tz += 7.5) {
-        addRoundTree(stadX + 15.5, tz, 0.95, false);
-        addPineTree(stadX - 20, tz, 0.95);
-      }
-
-      // ==================== 4. ECO-GARDEN, ORCHARD & GREENHOUSE (MAKTAB EKO-BOG'I) ====================
-      const garX = 28;
-      const garZ = 9;
-
-      // Orchard Trees Grid with Fruits
-      for (let gx = -9; gx <= 9; gx += 6) {
-        for (let gz = -7; gz <= 13; gz += 6.5) {
-          if (gx === -9 && gz === -7) continue; // space for greenhouse
-          addRoundTree(garX + gx, garZ + gz, 1.0, true);
-        }
-      }
-
-      // Translucent Botanical Eco-Greenhouse (Issiqxona)
-      const ghGroup = new THREE.Group();
-      const ghBase = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.5, 12), pathMat);
-      ghBase.position.y = 0.25;
-      const ghGlassMat = new THREE.MeshPhongMaterial({
-        color: 0xb9f6ca,
-        transparent: true,
-        opacity: 0.52,
-        shininess: 100
-      });
-      const ghBody = new THREE.Mesh(new THREE.BoxGeometry(8.0, 2.8, 11.4), ghGlassMat);
-      ghBody.position.y = 1.9;
-      const ghRoof = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 11.4, 12, 1, false, 0, Math.PI), ghGlassMat);
-      ghRoof.rotation.z = Math.PI / 2;
-      ghRoof.rotation.y = Math.PI / 2;
-      ghRoof.position.y = 3.3;
-      const ghFrame = new THREE.Mesh(
-        new THREE.BoxGeometry(8.08, 2.85, 11.45),
-        new THREE.MeshBasicMaterial({ color: 0x1b5e20, wireframe: true })
-      );
-      ghFrame.position.y = 1.9;
-      ghGroup.add(ghBase, ghBody, ghRoof, ghFrame);
-      ghGroup.position.set(garX - 7.5, 0, garZ - 6);
-      scene.add(ghGroup);
-
-      // ==================== 5. LIBRARY GARDEN & OPEN ECO-CLASSROOM (KUTUBXONA BOG'I) ====================
-      const libX = 25;
-      const libZ = -15;
-
-      const libFloor = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 0.14, 24), pathMat);
-      libFloor.position.set(libX, 0.07, libZ);
-      scene.add(libFloor);
-
-      // Wooden Pergola Gazebo
-      [[-3.2, -3.2], [3.2, -3.2], [-3.2, 3.2], [3.2, 3.2]].forEach(([px, pz]) => {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.6, 0.32), woodMat);
-        post.position.set(libX + px, 1.8, libZ + pz);
-        scene.add(post);
-      });
-      const pergolaTop = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.28, 7.4), woodMat);
-      pergolaTop.position.set(libX, 3.7, libZ);
-      scene.add(pergolaTop);
-
-      // Open-Air Eco-Lesson Green Chalkboard + Student Benches
-      const boardTex = createSignTexture('OCHIQ EKO-DARS', 'Iqlim va Tabiatni Asrash');
-      const ecoBoard = new THREE.Mesh(
-        new THREE.BoxGeometry(4.6, 1.8, 0.2),
-        new THREE.MeshBasicMaterial({ map: boardTex })
-      );
-      ecoBoard.position.set(libX, 2.0, libZ - 3.0);
-      scene.add(ecoBoard);
-      addBench(libX - 1.5, libZ + 0.4, 0);
-      addBench(libX + 1.5, libZ + 0.4, 0);
-      addBench(libX, libZ + 2.1, 0);
-      addRoundTree(libX + 7.2, libZ - 3, 1.15, false);
-      addRoundTree(libX + 7.2, libZ + 4, 1.05, false);
-
-      // ==================== DRIFTING SKY CLOUDS ====================
-      const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
-      [[-35, 34, -30], [15, 38, -25], [40, 33, 15], [-20, 36, 28]].forEach(([cx, cy, cz]) => {
+      // Soft High-Altitude Cirrus/Cumulus Clouds
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.88 });
+      [[-70, 58, -60], [25, 64, -50], [85, 60, 20], [-30, 62, 55]].forEach(([cx, cy, cz]) => {
         const cg = new THREE.Group();
-        [[0, 0, 0, 3.2], [2.6, -0.4, 0.4, 2.4], [-2.5, -0.3, -0.2, 2.5]].forEach(([ox, oy, oz, r]) => {
+        [[0, 0, 0, 5.2], [4.4, -0.6, 0.8, 3.8], [-4.2, -0.4, -0.5, 4.0]].forEach(([ox, oy, oz, r]) => {
           const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 8), cloudMat);
           puff.position.set(ox, oy, oz);
+          puff.scale.y = 0.55;
           cg.add(puff);
         });
         cg.position.set(cx, cy, cz);
@@ -6393,14 +6965,25 @@
         c3d.clouds.push(cg);
       });
 
-      // Build Floating Crisp HTML Hotspot Pins in 3D Space
       buildCampus3dFloatingPins();
       bindCampus3dInputEvents(renderer.domElement);
-      flyToCampusStop('building', true);
+      flyToCampusStop('overview', true);
 
       window.addEventListener('resize', resizeCampus3d);
       document.addEventListener('fullscreenchange', () => setTimeout(resizeCampus3d, 60));
       requestAnimationFrame(animateCampus3d);
+    }
+
+    function toggleCampus3dZonesOverlay() {
+      if (!c3d.zoneOverlayGroup) return;
+      c3d.showZones = !c3d.showZones;
+      c3d.zoneOverlayGroup.visible = c3d.showZones;
+      const btn = document.getElementById('tour-zones-btn');
+      if (btn) {
+        btn.className = c3d.showZones
+          ? 'px-3 py-2 rounded-xl bg-eco-deep text-white text-xs font-extrabold transition-colors shadow-sm'
+          : 'px-3 py-2 rounded-xl bg-eco-moss hover:bg-eco-border border border-eco-border text-eco-deep text-xs font-extrabold transition-colors';
+      }
     }
 
     function buildCampus3dFloatingPins() {
@@ -6410,6 +6993,7 @@
       c3d.pinEls = {};
 
       CAMPUS_3D_STOPS.forEach((st) => {
+        if (st.id === 'overview') return;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => flyToCampusStop(st.id);
@@ -6421,7 +7005,6 @@
     }
 
     function bindCampus3dInputEvents(canvas) {
-      // Pointer / Touch look & orbit drag
       canvas.addEventListener('pointerdown', (e) => {
         c3d.pointer.down = true;
         c3d.pointer.lastX = e.clientX;
@@ -6441,22 +7024,20 @@
         c3d.pointer.lastY = e.clientY;
 
         if (c3d.mode === 'orbit') {
-          c3d.orbit.goalTheta -= dx * 0.0075;
-          c3d.orbit.goalPhi = Math.max(0.38, Math.min(1.46, c3d.orbit.goalPhi - dy * 0.006));
+          c3d.orbit.goalTheta -= dx * 0.007;
+          c3d.orbit.goalPhi = Math.max(0.28, Math.min(1.44, c3d.orbit.goalPhi - dy * 0.0055));
         } else {
-          c3d.walk.yaw -= dx * 0.0055;
-          c3d.walk.pitch = Math.max(-0.55, Math.min(0.65, c3d.walk.pitch - dy * 0.0045));
+          c3d.walk.yaw -= dx * 0.0052;
+          c3d.walk.pitch = Math.max(-0.55, Math.min(0.65, c3d.walk.pitch - dy * 0.0042));
         }
       });
 
-      // Mouse wheel zoom
       canvas.addEventListener('wheel', (e) => {
         if (c3d.mode !== 'orbit') return;
         e.preventDefault();
-        zoomCampus3d(e.deltaY * 0.03);
+        zoomCampus3d(e.deltaY * 0.05);
       }, { passive: false });
 
-      // Pinch zoom on mobile
       canvas.addEventListener('touchstart', (e) => {
         if (e.touches.length === 2) {
           const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -6471,13 +7052,12 @@
           const dy = e.touches[0].clientY - e.touches[1].clientY;
           const dist = Math.hypot(dx, dy);
           if (c3d.pointer.pinchDist > 0) {
-            zoomCampus3d((c3d.pointer.pinchDist - dist) * 0.12);
+            zoomCampus3d((c3d.pointer.pinchDist - dist) * 0.2);
           }
           c3d.pointer.pinchDist = dist;
         }
       }, { passive: true });
 
-      // Keyboard WASD / Arrow Keys for Walk Mode
       window.addEventListener('keydown', (e) => {
         if (c3d.mode !== 'walk' || currentPage !== 'about') return;
         const tag = document.activeElement?.tagName;
@@ -6497,7 +7077,6 @@
         if (k === 'd' || e.key === 'ArrowRight') c3d.walk.keys.right = false;
       });
 
-      // Mobile / On-Screen Walk D-Pad buttons
       document.querySelectorAll('.walk-pad-btn').forEach((btn) => {
         const dir = btn.getAttribute('data-walk-dir');
         const setPressed = (state) => {
@@ -6512,10 +7091,8 @@
     }
 
     function zoomCampus3d(delta) {
-      if (c3d.mode !== 'orbit') {
-        setCampus3dCameraMode('orbit');
-      }
-      c3d.orbit.goalRadius = Math.max(14, Math.min(78, c3d.orbit.goalRadius + delta));
+      if (c3d.mode !== 'orbit') setCampus3dCameraMode('orbit');
+      c3d.orbit.goalRadius = Math.max(18, Math.min(185, c3d.orbit.goalRadius + delta));
     }
 
     function setCampus3dCameraMode(mode) {
@@ -6541,10 +7118,10 @@
         c3d.walk.y = stop.walkPos.y;
         c3d.walk.z = stop.walkPos.z;
         c3d.walk.yaw = stop.walkPos.yaw;
-        c3d.walk.pitch = 0.04;
+        c3d.walk.pitch = 0.03;
         if (hint) {
           hint.textContent = currentLang === 'uz'
-            ? '🚶 Yurish rejimi: Chap pastdagi ▲▼◀▶ (yoki WASD) bilan yuring, ekranni surib atrofga qarang!'
+            ? '🚶 Yurish rejimi: ▲▼◀▶ (yoki WASD) bilan maktab ichida yuring, ekranni surib 360° qarang!'
             : '🚶 Walk Mode: Use ▲▼◀▶ pad (or WASD/Arrows) to walk, drag screen to look around!';
         }
       } else {
@@ -6560,23 +7137,19 @@
     }
 
     function flyToCampusStop(stopId, isInitial = false) {
-      const stop = CAMPUS_3D_STOPS.find((s) => s.id === stopId);
-      if (!stop) return;
+      const stop = CAMPUS_3D_STOPS.find((s) => s.id === stopId) || CAMPUS_3D_STOPS[0];
       c3d.activeStopId = stop.id;
 
-      // Update Stop Info Card
       document.getElementById('c3d-card-icon').textContent = stop.icon;
       document.getElementById('c3d-card-title').textContent = stop.title[currentLang] || stop.title.uz;
       document.getElementById('c3d-card-zone').textContent = stop.zone[currentLang] || stop.zone.uz;
       document.getElementById('c3d-card-desc').textContent = stop.desc[currentLang] || stop.desc.uz;
 
-      // Highlight selected button in bar
       document.querySelectorAll('.c3d-stop-btn').forEach((btn) => {
         const active = btn.getAttribute('data-stop-id') === stop.id;
-        const span2 = btn.getAttribute('data-stop-id') === 'library' ? 'col-span-2 sm:col-span-1 ' : '';
         btn.className = active
-          ? `c3d-stop-btn ${span2}flex items-center gap-2 px-3 py-2.5 rounded-2xl border-2 border-eco-emerald bg-eco-moss text-left shadow-sm transition-all`
-          : `c3d-stop-btn ${span2}flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all`;
+          ? 'c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border-2 border-eco-emerald bg-eco-moss text-left shadow-sm transition-all'
+          : 'c3d-stop-btn flex items-center gap-2 px-3 py-2.5 rounded-2xl border border-eco-border bg-eco-canvas hover:bg-eco-moss/60 text-left transition-all';
       });
 
       if (c3d.mode === 'walk') {
@@ -6586,9 +7159,15 @@
         c3d.walk.yaw = stop.walkPos.yaw;
       } else {
         c3d.orbit.goalTarget = { ...stop.orbitTarget };
-        c3d.orbit.goalRadius = isInitial ? 46 : stop.orbitSpherical.radius;
+        c3d.orbit.goalRadius = stop.orbitSpherical.radius;
         c3d.orbit.goalTheta = stop.orbitSpherical.theta;
         c3d.orbit.goalPhi = stop.orbitSpherical.phi;
+        if (isInitial) {
+          c3d.orbit.target = { ...stop.orbitTarget };
+          c3d.orbit.radius = stop.orbitSpherical.radius;
+          c3d.orbit.theta = stop.orbitSpherical.theta;
+          c3d.orbit.phi = stop.orbitSpherical.phi;
+        }
       }
     }
 
@@ -6609,7 +7188,7 @@
       stepCampusTourStop(1);
       c3d.autoTourTimer = setInterval(() => {
         stepCampusTourStop(1);
-      }, 4800);
+      }, 5000);
     }
 
     function stopCampus3dAutoTour() {
@@ -6628,21 +7207,21 @@
       if (btn) btn.textContent = c3d.isEvening ? '🌅' : '☀️';
 
       if (c3d.isEvening) {
-        c3d.scene.background.setHex(0x283655);
-        c3d.scene.fog.color.setHex(0x283655);
-        c3d.hemiLight.intensity = 0.48;
-        c3d.dirLight.color.setHex(0xffa96b);
-        c3d.dirLight.intensity = 0.72;
-        c3d.windowMats.forEach((m) => m.emissive.setHex(0xd99b26));
+        c3d.scene.background.setHex(0x23314d);
+        c3d.scene.fog.color.setHex(0x23314d);
+        c3d.hemiLight.intensity = 0.45;
+        c3d.dirLight.color.setHex(0xff9f5a);
+        c3d.dirLight.intensity = 0.85;
+        c3d.windowMats.forEach((m) => { m.emissive = new window.THREE.Color(0x553b10); });
         c3d.lampBulbs.forEach((m) => m.color.setHex(0xffdf5d));
       } else {
-        c3d.scene.background.setHex(0x9bd7f5);
-        c3d.scene.fog.color.setHex(0x9bd7f5);
-        c3d.hemiLight.intensity = 0.95;
-        c3d.dirLight.color.setHex(0xfff7e2);
-        c3d.dirLight.intensity = 1.18;
-        c3d.windowMats.forEach((m) => m.emissive.setHex(0x092435));
-        c3d.lampBulbs.forEach((m) => m.color.setHex(0xfff8c8));
+        c3d.scene.background.setHex(0xbadcf2);
+        c3d.scene.fog.color.setHex(0xc7e2f2);
+        c3d.hemiLight.intensity = 0.9;
+        c3d.dirLight.color.setHex(0xfff4dc);
+        c3d.dirLight.intensity = 1.55;
+        c3d.windowMats.forEach((m) => { m.emissive = new window.THREE.Color(0x000000); });
+        c3d.lampBulbs.forEach((m) => m.color.setHex(0xfff7cc));
       }
     }
 
@@ -6674,20 +7253,31 @@
 
       const t = (nowMs || 0) * 0.001;
 
-      // Subtle breeze on trees & drifting clouds
       c3d.swayMeshes.forEach((item) => {
-        item.mesh.rotation.z = Math.sin(t * 1.4 + item.phase) * 0.014;
+        item.mesh.rotation.z = Math.sin(t * 1.3 + item.phase) * 0.012;
       });
       c3d.clouds.forEach((cl, idx) => {
-        cl.position.x += 0.012 * (idx % 2 === 0 ? 1 : 0.7);
-        if (cl.position.x > 65) cl.position.x = -65;
+        cl.position.x += 0.015 * (idx % 2 === 0 ? 1 : 0.7);
+        if (cl.position.x > 130) cl.position.x = -130;
+      });
+      c3d.cars.forEach((car) => {
+        car.progress = (car.progress + 0.0009 * car.dir + 1) % 1;
+        const dist = -115 + car.progress * 230;
+        const laneOffset = car.dir > 0 ? 2.4 : -2.4;
+        const roadAng = -0.369;
+        const baseCx = -44.7, baseCz = -48.0;
+        car.mesh.position.set(
+          baseCx - Math.sin(roadAng) * dist + Math.cos(roadAng) * laneOffset,
+          0.03,
+          baseCz - Math.cos(roadAng) * dist - Math.sin(roadAng) * laneOffset
+        );
       });
 
       if (c3d.mode === 'orbit') {
         if (c3d.autoTourTimer) {
-          c3d.orbit.goalTheta += 0.0022;
+          c3d.orbit.goalTheta += 0.0018;
         }
-        const lerp = 0.065;
+        const lerp = 0.07;
         c3d.orbit.radius += (c3d.orbit.goalRadius - c3d.orbit.radius) * lerp;
         c3d.orbit.theta += (c3d.orbit.goalTheta - c3d.orbit.theta) * lerp;
         c3d.orbit.phi += (c3d.orbit.goalPhi - c3d.orbit.phi) * lerp;
@@ -6703,8 +7293,7 @@
         );
         c3d.camera.lookAt(c3d.orbit.target.x, c3d.orbit.target.y, c3d.orbit.target.z);
       } else {
-        // First-Person Walk Movement
-        const speed = 0.24;
+        const speed = 0.34;
         const turnSpeed = 0.032;
         if (c3d.walk.keys.left) c3d.walk.yaw += turnSpeed;
         if (c3d.walk.keys.right) c3d.walk.yaw -= turnSpeed;
@@ -6714,21 +7303,22 @@
         if (c3d.walk.keys.back) moveStep -= speed;
 
         if (moveStep !== 0) {
-          c3d.walk.x -= Math.sin(c3d.walk.yaw) * moveStep;
-          c3d.walk.z -= Math.cos(c3d.walk.yaw) * moveStep;
-          c3d.walk.x = Math.max(-47, Math.min(47, c3d.walk.x));
-          c3d.walk.z = Math.max(-13, Math.min(37, c3d.walk.z));
+          const nextX = c3d.walk.x - Math.sin(c3d.walk.yaw) * moveStep;
+          const nextZ = c3d.walk.z - Math.cos(c3d.walk.yaw) * moveStep;
+          if (isInsideCampusPolygon(nextX, nextZ)) {
+            c3d.walk.x = nextX;
+            c3d.walk.z = nextZ;
+          }
         }
 
-        const bob = moveStep !== 0 ? Math.sin(t * 9) * 0.045 : 0;
+        const bob = moveStep !== 0 ? Math.sin(t * 9.5) * 0.045 : 0;
         c3d.camera.position.set(c3d.walk.x, c3d.walk.y + bob, c3d.walk.z);
-        const lookX = c3d.walk.x - Math.sin(c3d.walk.yaw) * Math.cos(c3d.walk.pitch) * 10;
-        const lookY = c3d.walk.y + bob + Math.sin(c3d.walk.pitch) * 10;
-        const lookZ = c3d.walk.z - Math.cos(c3d.walk.yaw) * Math.cos(c3d.walk.pitch) * 10;
+        const lookX = c3d.walk.x - Math.sin(c3d.walk.yaw) * Math.cos(c3d.walk.pitch) * 12;
+        const lookY = c3d.walk.y + bob + Math.sin(c3d.walk.pitch) * 12;
+        const lookZ = c3d.walk.z - Math.cos(c3d.walk.yaw) * Math.cos(c3d.walk.pitch) * 12;
         c3d.camera.lookAt(lookX, lookY, lookZ);
       }
 
-      // Project 3D Floating Hotspot Labels onto 2D Viewport
       const stage = document.getElementById('campus-3d-stage');
       if (stage && window.THREE) {
         const sw = stage.clientWidth;
@@ -6737,9 +7327,9 @@
         CAMPUS_3D_STOPS.forEach((st) => {
           const el = c3d.pinEls[st.id];
           if (!el) return;
-          vec.set(st.pinPos.x, st.pinPos.y + Math.sin(t * 2.2 + st.pinPos.x) * 0.25, st.pinPos.z);
+          vec.set(st.pinPos.x, st.pinPos.y + Math.sin(t * 2.0 + st.pinPos.x) * 0.25, st.pinPos.z);
           vec.project(c3d.camera);
-          if (vec.z > 1 || vec.x < -1.1 || vec.x > 1.1 || vec.y < -1.1 || vec.y > 1.1) {
+          if (vec.z > 1 || vec.x < -1.08 || vec.x > 1.08 || vec.y < -1.08 || vec.y > 1.08) {
             el.style.display = 'none';
           } else {
             el.style.display = 'flex';
