@@ -20,7 +20,14 @@
       "summary": {
         "uz": "10-\"B\" sinfi ECO PATROLS hududining 20 m² qismini obodonlashtirdi.",
         "en": "Class 10-\"B\" maintained 20 m² of ECO PATROLS."
-      }
+      },
+      "students": [
+        {
+          "id": "stu_1798276174652_0_so4",
+          "name": "Jo'rayev Nurislom",
+          "role": "Eko-sardor"
+        }
+      ]
     }
   ],
   "events": [
@@ -73,6 +80,7 @@
       }
     }
   ],
+  "moderatedCommentIds": [],
   "supabaseConfig": {
     "url": "https://lfjrndnfmmuneglemscx.supabase.co",
     "anonKey": "sb_publishable_wnfAnfk_h1gwyaubbFrvfQ_ldDUdTGE"
